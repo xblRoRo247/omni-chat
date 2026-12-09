@@ -5,7 +5,7 @@
       "passHash": "h_fdc422fd",
       "rank": "Owner",
       "online": true,
-      "lastActive": 1796860151616,
+      "lastActive": 1796860171126,
       "createdAt": 1796860011672,
       "mutedUntil": null,
       "banned": false,
@@ -55,6 +55,16 @@
         "type": "system",
         "text": "Welcome to Omni Chat! Every new account starts as Member. Type / to browse commands for ranks above VIP.",
         "timestamp": 1796860011672
+      },
+      {
+        "id": "m_mlbmzce",
+        "type": "chat",
+        "author": "__wolfie__",
+        "rank": "Owner",
+        "text": "hello",
+        "imageUrl": null,
+        "imageName": null,
+        "timestamp": 1796860171126
       }
     ],
     "ch_vip-lounge": [],

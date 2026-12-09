@@ -1,0 +1,71 @@
+{
+  "users": {
+    "__wolfie__": {
+      "username": "__wolfie__",
+      "passHash": "h_fdc422fd",
+      "rank": "Owner",
+      "online": false,
+      "lastActive": 1796860011672,
+      "createdAt": 1796860011672,
+      "mutedUntil": null,
+      "banned": false,
+      "banReason": "",
+      "warnings": []
+    },
+    "limegreen": {
+      "username": "limegreen",
+      "passHash": "h_fdc422fd",
+      "rank": "Owner",
+      "online": false,
+      "lastActive": 1796860011672,
+      "createdAt": 1796860011672,
+      "mutedUntil": null,
+      "banned": false,
+      "banReason": "",
+      "warnings": []
+    }
+  },
+  "channels": [
+    {
+      "id": "general",
+      "name": "general",
+      "icon": "#",
+      "topic": "Main cosmic lounge — rules and rank perks apply.",
+      "permanent": true
+    },
+    {
+      "id": "vip-lounge",
+      "name": "vip-lounge",
+      "icon": "✨",
+      "topic": "Fast typing & pictures for VIPs and above.",
+      "permanent": true
+    },
+    {
+      "id": "staff-bridge",
+      "name": "staff-bridge",
+      "icon": "🛡️",
+      "topic": "Command deck for RIPs, Moderators, Admins & Owner.",
+      "permanent": true
+    }
+  ],
+  "messages": {
+    "ch_general": [
+      {
+        "id": "m_init_1",
+        "type": "system",
+        "text": "Welcome to Omni Chat! Every new account starts as Member. Type / to browse commands for ranks above VIP.",
+        "timestamp": 1796860011672
+      }
+    ],
+    "ch_vip-lounge": [],
+    "ch_staff-bridge": []
+  },
+  "modLog": [
+    {
+      "id": "log_init",
+      "actor": "system",
+      "text": "Omni Chat initialized with 2 Owners (__wolfie__ and limegreen).",
+      "timestamp": 1796860011672
+    }
+  ]
+}

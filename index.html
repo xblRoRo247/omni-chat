@@ -1,0 +1,3275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Omni Chat</title>
+  <style>
+    :root {
+      --bg-deep: #070913;
+      --bg-panel: rgba(14, 19, 38, 0.84);
+      --bg-card: rgba(23, 30, 58, 0.72);
+      --bg-hover: rgba(99, 102, 241, 0.16);
+      --border: rgba(148, 163, 184, 0.18);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #818cf8;
+      --accent-2: #c084fc;
+      --danger: #f87171;
+      --success: #34d399;
+      --warning: #fbbf24;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-deep);
+      color: var(--text);
+      overflow: hidden;
+    }
+
+    #nebula-bg {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Auth Gate */
+    .auth-gate {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-panel);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .auth-brand, .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .planet-orb {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #f0abfc, #818cf8 55%, #1e1b4b 100%);
+      box-shadow: 0 0 24px rgba(139, 92, 246, 0.65);
+      flex-shrink: 0;
+    }
+
+    .auth-brand h1, .brand-logo h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .first-owner-notice {
+      margin-top: 16px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: rgba(129, 140, 248, 0.12);
+      border: 1px solid rgba(129, 140, 248, 0.3);
+      font-size: 0.84rem;
+      line-height: 1.4;
+      color: #e2e8f0;
+    }
+
+    .gh-status-bar {
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+    }
+
+    .sync-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #fbbf24;
+      margin-right: 6px;
+    }
+
+    .sync-dot.connected {
+      background: var(--success);
+      box-shadow: 0 0 8px rgba(52, 211, 153, 0.75);
+    }
+
+    .sync-dot.error {
+      background: var(--danger);
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-top: 16px;
+      padding: 4px;
+      background: rgba(10, 14, 28, 0.75);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .auth-tab {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 9px 12px;
+      border-radius: 9px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .auth-tab.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+    }
+
+    .stack-form {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      margin-top: 16px;
+    }
+
+    .stack-form label {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      font-weight: 500;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(9, 13, 26, 0.85);
+      color: var(--text);
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.2);
+    }
+
+    .auth-footer {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* Buttons & Badges */
+    .btn-nebula {
+      background: linear-gradient(135deg, #6366f1, #a855f7);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .btn-nebula:hover {
+      opacity: 0.94;
+      transform: translateY(-1px);
+    }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-weight: 500;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn-glass:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-weight: 600;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      border-radius: 8px;
+    }
+
+    .btn-xs {
+      padding: 4px 8px;
+      font-size: 0.74rem;
+      border-radius: 7px;
+    }
+
+    .btn-mini {
+      background: rgba(129, 140, 248, 0.18);
+      color: #c7d2fe;
+      border: 1px solid rgba(129, 140, 248, 0.35);
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .full-width {
+      width: 100%;
+    }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: inline-grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.13);
+    }
+
+    .rank-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    .rank-member { background: rgba(148, 163, 184, 0.2); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.35); }
+    .rank-vip { background: rgba(250, 204, 21, 0.18); color: #fde047; border: 1px solid rgba(250, 204, 21, 0.4); }
+    .rank-rips { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.4); }
+    .rank-moderator { background: rgba(52, 211, 153, 0.18); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.4); }
+    .rank-admin { background: rgba(192, 132, 252, 0.2); color: #e9d5ff; border: 1px solid rgba(192, 132, 252, 0.45); }
+    .rank-owner { background: rgba(251, 113, 133, 0.22); color: #fda4af; border: 1px solid rgba(251, 113, 133, 0.5); }
+
+    /* App Layout */
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      height: 100vh;
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr) 245px;
+    }
+
+    .app-shell.roster-hidden {
+      grid-template-columns: 270px minmax(0, 1fr);
+    }
+
+    .sidebar-left, .sidebar-right {
+      background: var(--bg-panel);
+      backdrop-filter: blur(18px);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .sidebar-right {
+      border-right: none;
+      border-left: 1px solid var(--border);
+    }
+
+    .brand-header {
+      padding: 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .account-card {
+      margin: 12px;
+      padding: 12px;
+      border-radius: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+    }
+
+    .account-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .avatar-wrap {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #fff;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .status-dot {
+      position: absolute;
+      bottom: -2px;
+      right: -2px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--success);
+      border: 2px solid #0e1326;
+    }
+
+    .status-dot.offline {
+      background: #64748b;
+    }
+
+    .account-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .account-name-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .account-name {
+      font-weight: 700;
+      font-size: 0.92rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .account-perks {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .account-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .nav-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 6px 12px 14px;
+    }
+
+    .nav-section {
+      margin-bottom: 18px;
+    }
+
+    .nav-section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      padding: 6px 6px;
+    }
+
+    .dm-pic-pill {
+      font-size: 0.68rem;
+      color: #a5b4fc;
+      background: rgba(129, 140, 248, 0.14);
+      padding: 2px 6px;
+      border-radius: 999px;
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      color: #cbd5e1;
+      font-size: 0.88rem;
+      transition: background 0.12s ease;
+    }
+
+    .nav-item:hover {
+      background: var(--bg-hover);
+      color: #fff;
+    }
+
+    .nav-item.active {
+      background: linear-gradient(90deg, rgba(99, 102, 241, 0.28), rgba(168, 85, 247, 0.18));
+      color: #fff;
+      font-weight: 600;
+      border: 1px solid rgba(129, 140, 248, 0.35);
+    }
+
+    .nav-item-main {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .nav-item-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .owner-dock {
+      padding: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Center Chat */
+    .chat-main {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      min-width: 0;
+      background: rgba(8, 12, 24, 0.55);
+      backdrop-filter: blur(8px);
+    }
+
+    .chat-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-panel);
+      backdrop-filter: blur(18px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .chat-header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .chat-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chat-icon {
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 1.05rem;
+    }
+
+    .chat-title-row h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .chat-type-badge {
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(129, 140, 248, 0.16);
+      color: #c7d2fe;
+      border: 1px solid rgba(129, 140, 248, 0.3);
+    }
+
+    .chat-topic {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 2px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .chat-header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .perm-pill {
+      font-size: 0.74rem;
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: #e2e8f0;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .status-banner {
+      padding: 9px 16px;
+      font-size: 0.82rem;
+      background: rgba(251, 191, 36, 0.14);
+      border-bottom: 1px solid rgba(251, 191, 36, 0.35);
+      color: #fde68a;
+    }
+
+    .status-banner.banned {
+      background: rgba(239, 68, 68, 0.18);
+      border-bottom-color: rgba(239, 68, 68, 0.4);
+      color: #fecaca;
+    }
+
+    .message-feed {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .msg-row {
+      display: flex;
+      gap: 11px;
+      align-items: flex-start;
+      padding: 8px 10px;
+      border-radius: 12px;
+      transition: background 0.12s ease;
+    }
+
+    .msg-row:hover {
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .msg-row.system-msg {
+      background: rgba(129, 140, 248, 0.09);
+      border: 1px solid rgba(129, 140, 248, 0.2);
+      padding: 9px 12px;
+      font-size: 0.84rem;
+      color: #dbeafe;
+    }
+
+    .msg-row.action-msg {
+      background: rgba(56, 189, 248, 0.08);
+      border-left: 3px solid #38bdf8;
+      padding: 8px 12px;
+      font-style: italic;
+      color: #bae6fd;
+    }
+
+    .msg-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .msg-meta {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-bottom: 3px;
+    }
+
+    .msg-author {
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .msg-author:hover {
+      text-decoration: underline;
+    }
+
+    .msg-time {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .msg-del-btn {
+      margin-left: auto;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 0.78rem;
+      opacity: 0.65;
+    }
+
+    .msg-del-btn:hover {
+      opacity: 1;
+      color: var(--danger);
+    }
+
+    .msg-text {
+      font-size: 0.92rem;
+      line-height: 1.45;
+      color: #f1f5f9;
+      word-break: break-word;
+      white-space: pre-wrap;
+    }
+
+    .msg-img {
+      margin-top: 7px;
+      max-width: 300px;
+      max-height: 220px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      display: block;
+    }
+
+    /* Attachment Preview */
+    .attachment-preview {
+      margin: 0 18px 8px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .attachment-preview img {
+      width: 48px;
+      height: 48px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .attachment-preview-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      font-size: 0.84rem;
+    }
+
+    /* Composer & Command Autocomplete */
+    .composer-wrap {
+      position: relative;
+      padding: 10px 18px 16px;
+      background: var(--bg-panel);
+      backdrop-filter: blur(18px);
+      border-top: 1px solid var(--border);
+    }
+
+    .cmd-suggestions {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      bottom: 100%;
+      margin-bottom: 8px;
+      max-height: 240px;
+      overflow-y: auto;
+      background: rgba(15, 21, 44, 0.97);
+      border: 1px solid rgba(129, 140, 248, 0.45);
+      border-radius: 14px;
+      padding: 6px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6);
+      z-index: 20;
+    }
+
+    .cmd-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-size: 0.84rem;
+    }
+
+    .cmd-item:hover, .cmd-item.selected {
+      background: rgba(129, 140, 248, 0.22);
+    }
+
+    .cmd-syntax {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: #c4b5fd;
+      font-weight: 600;
+    }
+
+    .cmd-desc {
+      color: var(--muted);
+      font-size: 0.78rem;
+      text-align: right;
+    }
+
+    .composer-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+      font-size: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .cooldown-indicator {
+      color: #6ee7b7;
+      font-weight: 600;
+    }
+
+    .cooldown-indicator.waiting {
+      color: #fbbf24;
+    }
+
+    .composer-hint {
+      color: var(--muted);
+    }
+
+    .composer-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .composer-input {
+      flex: 1;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(9, 13, 26, 0.88);
+      color: var(--text);
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .composer-input:focus {
+      border-color: var(--accent);
+    }
+
+    .send-btn {
+      padding: 11px 18px;
+      border-radius: 12px;
+    }
+
+    /* Right Roster */
+    .members-header {
+      padding: 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .members-header h3 {
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .count-pill {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .members-roster {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .member-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 9px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+
+    .member-row:hover {
+      background: var(--bg-hover);
+    }
+
+    .member-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .member-name {
+      font-size: 0.86rem;
+      font-weight: 600;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Toasts */
+    .toast-container {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 340px;
+    }
+
+    .toast {
+      background: rgba(16, 22, 46, 0.96);
+      border: 1px solid rgba(129, 140, 248, 0.4);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(3, 6, 15, 0.72);
+      backdrop-filter: blur(6px);
+      display: grid;
+      place-items: center;
+      padding: 18px;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 520px;
+      max-height: 86vh;
+      display: flex;
+      flex-direction: column;
+      background: rgba(15, 20, 41, 0.97);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+      overflow: hidden;
+    }
+
+    .modal-wide {
+      max-width: 820px;
+    }
+
+    .modal-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-header h3 {
+      font-size: 1rem;
+    }
+
+    .modal-body {
+      padding: 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .rule-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .rule-card h4 {
+      margin-bottom: 10px;
+      font-size: 0.92rem;
+    }
+
+    .rule-card ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.82rem;
+      line-height: 1.4;
+      color: #cbd5e1;
+    }
+
+    code {
+      background: rgba(9, 13, 26, 0.9);
+      border: 1px solid var(--border);
+      padding: 1px 5px;
+      border-radius: 5px;
+      font-size: 0.78rem;
+      color: #e9d5ff;
+    }
+
+    .sticker-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+      gap: 10px;
+    }
+
+    .sticker-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px;
+      cursor: pointer;
+      color: var(--text);
+      font-size: 0.78rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sticker-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .sticker-btn img {
+      width: 100%;
+      height: 78px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .lightbox-img {
+      max-width: 100%;
+      max-height: 68vh;
+      border-radius: 12px;
+    }
+
+    .center-body {
+      align-items: center;
+    }
+
+    .owner-section {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .owner-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+    }
+
+    .helper-note {
+      font-size: 0.8rem;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    .mobile-only {
+      display: none;
+    }
+
+    @media (max-width: 900px) {
+      .app-shell,
+      .app-shell.roster-hidden {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar-left, .sidebar-right {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        z-index: 30;
+        width: 270px;
+        transform: translateX(-100%);
+        transition: transform 0.2s ease;
+      }
+
+      .sidebar-right {
+        right: 0;
+        left: auto;
+        transform: translateX(100%);
+      }
+
+      .sidebar-left.open, .sidebar-right.open {
+        transform: translateX(0);
+      }
+
+      .mobile-only {
+        display: inline-grid;
+      }
+
+      .perm-pill {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="nebula-bg" aria-hidden="true"></canvas>
+
+  <!-- Authentication Gate -->
+  <div id="auth-gate" class="auth-gate">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <span class="planet-orb"></span>
+        <div>
+          <h1>Omni Chat</h1>
+          <span class="brand-sub">GitHub-Synced Cosmic Chat</span>
+        </div>
+      </div>
+
+      <div class="first-owner-notice">
+        🚀 Every new account starts as <strong>Member</strong>, and <strong>only one account</strong> can exist per username.
+      </div>
+
+      <div class="gh-status-bar">
+        <span id="auth-gh-status"><span class="sync-dot" id="auth-sync-dot"></span>Local Storage Mode</span>
+        <button type="button" id="btn-auth-gh" class="btn-mini">☁️ GitHub Sync</button>
+      </div>
+
+      <div class="auth-tabs">
+        <button id="tab-login" class="auth-tab active" type="button">Log In</button>
+        <button id="tab-register" class="auth-tab" type="button">Create Account</button>
+      </div>
+
+      <form id="login-form" class="stack-form">
+        <label>
+          Username
+          <input type="text" id="login-username" placeholder="Your unique username" maxlength="20" required autocomplete="username" />
+        </label>
+        <label>
+          Password
+          <input type="password" id="login-password" placeholder="Your password" required autocomplete="current-password" />
+        </label>
+        <button type="submit" class="btn-nebula full-width">Log In to Omni Chat</button>
+      </form>
+
+      <form id="register-form" class="stack-form hidden">
+        <label>
+          Unique Username (2–20 chars: letters, numbers, _ . -)
+          <input type="text" id="reg-username" placeholder="e.g. StarWalker_99" maxlength="20" required autocomplete="username" />
+        </label>
+        <label>
+          Password (min 4 characters)
+          <input type="password" id="reg-password" placeholder="Create a password" minlength="4" required autocomplete="new-password" />
+        </label>
+        <label>
+          Confirm Password
+          <input type="password" id="reg-password-confirm" placeholder="Repeat password" minlength="4" required autocomplete="new-password" />
+        </label>
+        <button type="submit" id="btn-register-submit" class="btn-nebula full-width">Create Account</button>
+      </form>
+
+      <div class="auth-footer">
+        <button type="button" id="btn-auth-rules" class="btn-glass btn-sm full-width">📜 View Chat Rules, Ranks &amp; Commands</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main App Shell -->
+  <div id="app" class="app-shell hidden">
+    <aside class="sidebar-left" id="sidebar-left">
+      <div class="brand-header">
+        <div class="brand-logo">
+          <span class="planet-orb"></span>
+          <div>
+            <h1>Omni Chat</h1>
+            <span class="brand-sub">GitHub Pages Network</span>
+          </div>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button id="btn-gh-sync" class="icon-btn" type="button" title="GitHub Repository Sync">☁️</button>
+          <button id="btn-rules" class="icon-btn" type="button" title="Rules, Ranks &amp; Commands">📜</button>
+        </div>
+      </div>
+
+      <section class="account-card" id="account-card">
+        <div class="account-top">
+          <div class="avatar-wrap" id="current-avatar"></div>
+          <div class="account-meta">
+            <div class="account-name-row">
+              <span id="current-username" class="account-name"></span>
+              <span id="current-rank-badge" class="rank-badge"></span>
+            </div>
+            <div id="current-perks-line" class="account-perks"></div>
+          </div>
+        </div>
+        <div class="account-actions">
+          <button id="btn-account-settings" class="btn-glass btn-sm" type="button">⚙️ Account</button>
+          <button id="btn-logout" class="btn-glass btn-sm" type="button">Log Out</button>
+        </div>
+      </section>
+
+      <div class="nav-scroll">
+        <div class="nav-section">
+          <div class="nav-section-header">
+            <span>PERMANENT CHATS</span>
+            <button id="btn-new-chat" class="btn-mini hidden" type="button" title="Owner Only: Create Permanent New Chat">+ New</button>
+          </div>
+          <ul id="channel-list" class="nav-list"></ul>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-header">
+            <span>DIRECT MESSAGES</span>
+            <span class="dm-pic-pill" title="Everyone can send pictures in DMs!">📷 All Ranks</span>
+          </div>
+          <ul id="dm-list" class="nav-list"></ul>
+        </div>
+      </div>
+
+      <div id="owner-dock" class="owner-dock hidden">
+        <button id="btn-owner-panel" class="btn-nebula full-width" type="button">👑 Owner Command Center</button>
+      </div>
+    </aside>
+
+    <main class="chat-main">
+      <header class="chat-header">
+        <div class="chat-header-left">
+          <button id="btn-mobile-menu" class="icon-btn mobile-only" type="button" title="Toggle Channels">☰</button>
+          <div class="chat-title-block">
+            <div class="chat-title-row">
+              <span id="active-chat-icon" class="chat-icon">#</span>
+              <h2 id="active-chat-name">general</h2>
+              <span id="active-chat-badge" class="chat-type-badge">Permanent Chat</span>
+            </div>
+            <p id="active-chat-topic" class="chat-topic"></p>
+          </div>
+        </div>
+        <div class="chat-header-right">
+          <div id="gh-header-pill" class="perm-pill" title="Click to configure GitHub Sync">☁️ Local</div>
+          <div id="pic-permission-pill" class="perm-pill"></div>
+          <div id="speed-permission-pill" class="perm-pill"></div>
+          <button id="btn-toggle-members" class="icon-btn" type="button" title="Toggle Members">👥</button>
+        </div>
+      </header>
+
+      <div id="status-banner" class="status-banner hidden"></div>
+
+      <div id="message-feed" class="message-feed" aria-live="polite"></div>
+
+      <div id="attachment-preview" class="attachment-preview hidden">
+        <img id="attachment-preview-img" alt="Image attachment preview" />
+        <div class="attachment-preview-info">
+          <span id="attachment-preview-name">image.png</span>
+          <button id="btn-remove-attachment" class="btn-glass btn-xs" type="button">Remove</button>
+        </div>
+      </div>
+
+      <footer class="composer-wrap">
+        <div id="cmd-suggestions" class="cmd-suggestions hidden"></div>
+
+        <div class="composer-meta">
+          <span id="cooldown-indicator" class="cooldown-indicator">Ready to transmit</span>
+          <span id="composer-hint" class="composer-hint">Type <code>/</code> for rank commands · Rules enforced</span>
+        </div>
+
+        <form id="message-form" class="composer-bar">
+          <input type="file" id="image-file-input" accept="image/*" hidden />
+          <button type="button" id="btn-attach-image" class="icon-btn composer-btn" title="Attach Picture">📷</button>
+          <button type="button" id="btn-cosmic-stickers" class="icon-btn composer-btn" title="Send Cosmic Picture">🌌</button>
+
+          <input
+            type="text"
+            id="message-input"
+            class="composer-input"
+            placeholder="Transmit a message or /command..."
+            autocomplete="off"
+            maxlength="500"
+          />
+
+          <button type="submit" id="btn-send" class="btn-nebula send-btn">Send</button>
+        </form>
+      </footer>
+    </main>
+
+    <aside class="sidebar-right" id="sidebar-right">
+      <div class="members-header">
+        <h3>MEMBERS</h3>
+        <span id="member-count" class="count-pill">0</span>
+      </div>
+      <div id="members-roster" class="members-roster"></div>
+    </aside>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Modal Backdrop -->
+  <div id="modal-backdrop" class="modal-backdrop hidden">
+    <!-- GitHub Sync Modal -->
+    <div id="modal-github" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3>☁️ GitHub Pages Live Database Sync</h3>
+        <button class="icon-btn modal-close" type="button">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="owner-section">
+          <div class="owner-row">
+            <strong>Connection Status:</strong>
+            <span id="gh-modal-status">Not connected (using browser localStorage)</span>
+          </div>
+          <p class="helper-note">
+            Connect a GitHub repository so all players on your GitHub Pages site share real-time accounts, ranks, channels, and messages via a JSON file in your repo.
+            Create a <strong>Fine-Grained Personal Access Token</strong> with <strong>Contents: Read &amp; Write</strong> on your repo.
+          </p>
+        </div>
+
+        <form id="gh-config-form" class="stack-form">
+          <label>
+            GitHub Username / Owner
+            <input type="text" id="gh-owner" placeholder="e.g. xblroro247" required />
+          </label>
+          <label>
+            Repository Name
+            <input type="text" id="gh-repo" placeholder="e.g. omni-chat" required />
+          </label>
+          <label>
+            Branch
+            <input type="text" id="gh-branch" value="main" required />
+          </label>
+          <label>
+            Database File Path
+            <input type="text" id="gh-path" value="db.json" required />
+          </label>
+          <label>
+            GitHub Personal Access Token (stored in your browser only)
+            <input type="password" id="gh-token" placeholder="github_pat_..." required />
+          </label>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="submit" class="btn-nebula" style="flex:1;">Connect &amp; Sync Now</button>
+            <button type="button" id="btn-gh-pull" class="btn-glass">Pull Latest</button>
+            <button type="button" id="btn-gh-disconnect" class="btn-danger">Disconnect</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Rules Modal -->
+    <div id="modal-rules" class="modal modal-wide hidden" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3>📜 Omni Chat Rules, Ranks &amp; Commands</h3>
+        <button class="icon-btn modal-close" type="button">✕</button>
+      </div>
+      <div class="modal-body rules-body">
+        <div class="rules-grid">
+          <div class="rule-card">
+            <h4>🏆 Ranks &amp; Powers</h4>
+            <ul>
+              <li><span class="rank-badge rank-member">Member</span> Starting rank. 5s cooldown; pictures in DMs only.</li>
+              <li><span class="rank-badge rank-vip">VIP</span> 1s cooldown + pictures in public chats &amp; DMs.</li>
+              <li><span class="rank-badge rank-rips">RIPs</span> Legacy rank. Fast typing, pictures everywhere, immune to 30-day inactivity demotion.</li>
+              <li><span class="rank-badge rank-moderator">Moderator</span> Fast typing + pictures. Can promote Member → VIP and demote VIP → Member.</li>
+              <li><span class="rank-badge rank-admin">Admin</span> Fast typing + pictures. Can promote up to Moderator and demote Moderator/VIP.</li>
+              <li><span class="rank-badge rank-owner">Owner</span> Full control: any rank, permanent chats, mute, ban, delete messages, inactivity immunity.</li>
+            </ul>
+          </div>
+          <div class="rule-card">
+            <h4>⚡ Commands (All Ranks Above VIP)</h4>
+            <ul>
+              <li><span class="rank-badge rank-rips">RIPs+</span> <code>/cmds</code>, <code>/help</code>, <code>/whois &lt;user&gt;</code>, <code>/me &lt;action&gt;</code>, <code>/legacy</code>, <code>/staff</code></li>
+              <li><span class="rank-badge rank-moderator">Moderator+</span> <code>/promote &lt;user&gt;</code> (Member→VIP), <code>/demote &lt;user&gt;</code> (VIP→Member), <code>/modlist</code></li>
+              <li><span class="rank-badge rank-admin">Admin+</span> <code>/promote &lt;user&gt; [VIP|Moderator]</code>, <code>/demote &lt;user&gt; [Member|VIP]</code>, <code>/warn &lt;user&gt; [reason]</code>, <code>/modlog</code></li>
+              <li><span class="rank-badge rank-owner">Owner</span> <code>/setrank &lt;user&gt; &lt;rank&gt;</code>, <code>/newchat &lt;name&gt; [topic]</code>, <code>/delchat &lt;name&gt;</code>, <code>/mute &lt;user&gt; [5m|1h|24h|forever]</code>, <code>/unmute &lt;user&gt;</code>, <code>/ban &lt;user&gt; [reason]</code>, <code>/unban &lt;user&gt;</code>, <code>/clear</code>, <code>/checkinactive</code></li>
+            </ul>
+          </div>
+          <div class="rule-card">
+            <h4>🛡️ Strictly Enforced Rules</h4>
+            <ul>
+              <li><strong>One account per name:</strong> Unique usernames (case-insensitive); new accounts start as <strong>Member</strong>.</li>
+              <li><strong>No racism:</strong> Racist slurs &amp; hate speech are blocked automatically.</li>
+              <li><strong>No chocolate meme:</strong> <em>"chocolate chunker wunker bunkers now with even bigger chunks of chocolate chunks"</em> is blocked.</li>
+              <li><strong>Picture rules:</strong> Public chats require <strong>VIP+</strong>; DMs allow all ranks.</li>
+              <li><strong>30-day inactivity:</strong> Inactive accounts are demoted after 30 days, except <strong>Owner</strong> and <strong>RIPs</strong>.</li>
+              <li><strong>No banned brainrot:</strong> <code>triple t</code>, <code>bombordini</code>, <code>balerini</code>, <code>tralaleo</code>, <code>bananini</code>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="modal-account" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3>⚙️ My Account</h3>
+        <button class="icon-btn modal-close" type="button">✕</button>
+      </div>
+      <div id="modal-account-body" class="modal-body"></div>
+    </div>
+
+    <div id="modal-user" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3 id="modal-user-title">Member Profile</h3>
+        <button class="icon-btn modal-close" type="button">✕</button>
+      </div>
+      <div id="modal-user-body" class="modal-body"></div>
+    </div>
+
+    <div id="modal-new-chat" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3>👑 Create Permanent New Chat</h3>
+        <button class="icon-btn modal-close" type="button">✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="new-chat-form" class="stack-form">
+          <label>
+            Channel Name
+            <input type="text" id="new-chat-name" placeholder="e.g. starlight-art" maxlength="26" required />
+          </label>
+          <label>
+            Icon (Emoji)
+            <input type="text" id="new-chat-icon" value="✨" maxlength="4" required />
+          </label>
+          <label>
+            Topic / Description
+            <input type="text" id="new-chat-topic" placeholder="What is this permanent chat for?" maxlength="100" required />
+          </label>
+          <button type="submit" class="btn-nebula">Create Permanent Chat</button>
+        </form>
+      </div>
+    </div>
+
+    <div id="modal-owner" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3>👑 Owner Command Center</h3>
+        <button class="icon-btn modal-close" type="button">✕</button>
+      </div>
+      <div id="modal-owner-body" class="modal-body"></div>
+    </div>
+
+    <div id="modal-stickers" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3>🌌 Send a Cosmic Picture</h3>
+        <button class="icon-btn modal-close" type="button">✕</button>
+      </div>
+      <div id="modal-stickers-body" class="modal-body"></div>
+    </div>
+
+    <div id="modal-lightbox" class="modal modal-wide hidden" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3 id="lightbox-caption">Image</h3>
+        <button class="icon-btn modal-close" type="button">✕</button>
+      </div>
+      <div class="modal-body center-body">
+        <img id="lightbox-img" class="lightbox-img" alt="Full size image" />
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = "omni_chat_singlefile_v1";
+      const SESSION_KEY = "omni_chat_session_v1";
+      const GH_CONFIG_KEY = "omni_chat_github_cfg_v1";
+
+      const RANK_LEVEL = {
+        Member: 0,
+        VIP: 1,
+        RIPs: 2,
+        Moderator: 3,
+        Admin: 4,
+        Owner: 5
+      };
+
+      const ALL_RANKS = ["Member", "VIP", "RIPs", "Moderator", "Admin", "Owner"];
+
+      const BANNED_BRAINROT = [
+        "triple t",
+        "bombordini",
+        "balerini",
+        "tralaleo",
+        "bananini"
+      ];
+
+      const RACIST_TERMS = [
+        "nigger",
+        "nigga",
+        "chink",
+        "spic",
+        "kike",
+        "wetback",
+        "coon",
+        "gook",
+        "raghead"
+      ];
+
+      const COSMIC_STICKERS = [
+        {
+          label: "Nebula Core",
+          dataUrl: "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="240" height="160"><defs><radialGradient id="g" cx="50%" cy="50%" r="65%"><stop offset="0%" stop-color="#f472b6"/><stop offset="45%" stop-color="#818cf8"/><stop offset="100%" stop-color="#090d1a"/></radialGradient></defs><rect width="240" height="160" fill="url(#g)"/><circle cx="120" cy="80" r="34" fill="#fff" opacity="0.25"/><text x="120" y="142" text-anchor="middle" fill="#fff" font-family="sans-serif" font-size="15" font-weight="bold">NEBULA CORE</text></svg>`)
+        },
+        {
+          label: "Supernova",
+          dataUrl: "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="240" height="160"><defs><radialGradient id="s" cx="50%" cy="50%" r="60%"><stop offset="0%" stop-color="#fef08a"/><stop offset="50%" stop-color="#fb7185"/><stop offset="100%" stop-color="#090d1a"/></radialGradient></defs><rect width="240" height="160" fill="url(#s)"/><polygon points="120,24 134,64 176,64 142,88 155,128 120,104 85,128 98,88 64,64 106,64" fill="#fff" opacity="0.85"/></svg>`)
+        },
+        {
+          label: "Orbit Ring",
+          dataUrl: "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="240" height="160"><rect width="240" height="160" fill="#0b1024"/><circle cx="120" cy="80" r="32" fill="#38bdf8"/><ellipse cx="120" cy="80" rx="68" ry="18" fill="none" stroke="#c084fc" stroke-width="5" transform="rotate(-18 120 80)"/></svg>`)
+        }
+      ];
+
+      function hashPass(str) {
+        let h = 2166136261;
+        for (let i = 0; i < str.length; i++) {
+          h ^= str.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return "h_" + (h >>> 0).toString(16);
+      }
+
+      function colorForName(name) {
+        const hues = [225, 265, 315, 165, 195, 35, 345];
+        let sum = 0;
+        for (let i = 0; i < name.length; i++) sum += name.charCodeAt(i);
+        const h = hues[sum % hues.length];
+        return `linear-gradient(135deg, hsl(${h}, 78%, 55%), hsl(${(h + 45) % 360}, 78%, 45%))`;
+      }
+
+      function createConfiguredOwners(now) {
+        return {
+          __wolfie__: {
+            username: "__wolfie__",
+            passHash: hashPass("1234"),
+            rank: "Owner",
+            online: false,
+            lastActive: now,
+            createdAt: now,
+            mutedUntil: null,
+            banned: false,
+            banReason: "",
+            warnings: []
+          },
+          limegreen: {
+            username: "limegreen",
+            passHash: hashPass("1234"),
+            rank: "Owner",
+            online: false,
+            lastActive: now,
+            createdAt: now,
+            mutedUntil: null,
+            banned: false,
+            banReason: "",
+            warnings: []
+          }
+        };
+      }
+
+      function defaultState() {
+        const now = Date.now();
+        return {
+          users: createConfiguredOwners(now),
+          channels: [
+            { id: "general", name: "general", icon: "#", topic: "Main cosmic lounge — rules and rank perks apply.", permanent: true },
+            { id: "vip-lounge", name: "vip-lounge", icon: "✨", topic: "Fast typing & pictures for VIPs and above.", permanent: true },
+            { id: "staff-bridge", name: "staff-bridge", icon: "🛡️", topic: "Command deck for RIPs, Moderators, Admins & Owner.", permanent: true }
+          ],
+          messages: {
+            "ch_general": [
+              {
+                id: "m_init_1",
+                type: "system",
+                text: "Welcome to Omni Chat! Every new account starts as Member. Type / to browse commands for ranks above VIP.",
+                timestamp: now
+              }
+            ],
+            "ch_vip-lounge": [],
+            "ch_staff-bridge": []
+          },
+          modLog: [
+            {
+              id: "log_init",
+              actor: "system",
+              text: "Omni Chat initialized with 2 Owners (__wolfie__ and limegreen).",
+              timestamp: now
+            }
+          ]
+        };
+      }
+
+      function ensureOwners(data) {
+        const now = Date.now();
+        if (!data.users) data.users = {};
+        if (!data.channels) data.channels = defaultState().channels;
+        if (!data.messages) data.messages = {};
+        if (!data.modLog) data.modLog = [];
+        if (data.users.nova_owner) {
+          delete data.users.nova_owner;
+        }
+        const owners = createConfiguredOwners(now);
+        for (const [uname, def] of Object.entries(owners)) {
+          const existingKey = Object.keys(data.users).find(k => k.toLowerCase() === uname.toLowerCase());
+          if (!existingKey) {
+            data.users[uname] = def;
+          } else {
+            data.users[existingKey].rank = "Owner";
+          }
+        }
+        return data;
+      }
+
+      // GitHub Sync Engine
+      let ghConfig = loadGhConfig();
+      let ghFileSha = null;
+      let ghSyncState = ghConfig ? "connecting" : "local";
+      let ghIsPushing = false;
+      let ghPendingPush = false;
+
+      function loadGhConfig() {
+        try {
+          const raw = localStorage.getItem(GH_CONFIG_KEY);
+          if (!raw) return null;
+          const cfg = JSON.parse(raw);
+          if (!cfg.owner || !cfg.repo || !cfg.token) return null;
+          return {
+            owner: cfg.owner.trim(),
+            repo: cfg.repo.trim(),
+            branch: (cfg.branch || "main").trim(),
+            path: (cfg.path || "db.json").trim().replace(/^\/+/, ""),
+            token: cfg.token.trim()
+          };
+        } catch {
+          return null;
+        }
+      }
+
+      function encodeBase64Utf8(str) {
+        const bytes = new TextEncoder().encode(str);
+        let bin = "";
+        for (let i = 0; i < bytes.length; i++) {
+          bin += String.fromCharCode(bytes[i]);
+        }
+        return btoa(bin);
+      }
+
+      function decodeBase64Utf8(b64) {
+        const clean = b64.replace(/\s+/g, "");
+        const bin = atob(clean);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) {
+          bytes[i] = bin.charCodeAt(i);
+        }
+        return new TextDecoder().decode(bytes);
+      }
+
+      function ghApiUrl() {
+        const encodedPath = ghConfig.path.split("/").map(encodeURIComponent).join("/");
+        return `https://api.github.com/repos/${encodeURIComponent(ghConfig.owner)}/${encodeURIComponent(ghConfig.repo)}/contents/${encodedPath}`;
+      }
+
+      function ghHeaders() {
+        return {
+          "Accept": "application/vnd.github+json",
+          "Authorization": `Bearer ${ghConfig.token}`,
+          "X-GitHub-Api-Version": "2022-11-28",
+          "Content-Type": "application/json"
+        };
+      }
+
+      function updateGhStatusUI() {
+        const authStatus = document.getElementById("auth-gh-status");
+        const authDot = document.getElementById("auth-sync-dot");
+        const headerPill = document.getElementById("gh-header-pill");
+        const modalStatus = document.getElementById("gh-modal-status");
+
+        if (!ghConfig) {
+          if (authDot) authDot.className = "sync-dot";
+          if (authStatus) authStatus.innerHTML = `<span class="sync-dot"></span>Local Storage Mode`;
+          if (headerPill) headerPill.textContent = "☁️ Local Mode";
+          if (modalStatus) modalStatus.textContent = "Not connected (using browser localStorage)";
+          return;
+        }
+
+        const repoLabel = `${ghConfig.owner}/${ghConfig.repo}`;
+        if (ghSyncState === "connected") {
+          if (authStatus) authStatus.innerHTML = `<span class="sync-dot connected"></span>GitHub: ${escapeHTML(repoLabel)}`;
+          if (headerPill) headerPill.textContent = `☁️ GitHub Live`;
+          if (modalStatus) modalStatus.textContent = `Connected to ${repoLabel} (${ghConfig.branch}/${ghConfig.path})`;
+        } else if (ghSyncState === "error") {
+          if (authStatus) authStatus.innerHTML = `<span class="sync-dot error"></span>GitHub Error (${escapeHTML(repoLabel)})`;
+          if (headerPill) headerPill.textContent = "⚠️ Sync Error";
+          if (modalStatus) modalStatus.textContent = `Sync error on ${repoLabel} — check repo name & token permissions`;
+        } else {
+          if (authStatus) authStatus.innerHTML = `<span class="sync-dot"></span>Connecting ${escapeHTML(repoLabel)}...`;
+          if (headerPill) headerPill.textContent = "☁️ Syncing...";
+          if (modalStatus) modalStatus.textContent = `Connecting to ${repoLabel}...`;
+        }
+      }
+
+      function mergeStates(remote, local) {
+        const merged = ensureOwners(JSON.parse(JSON.stringify(remote)));
+        // Preserve local user online/lastActive updates and any newly created local records
+        for (const [uname, uObj] of Object.entries(local.users || {})) {
+          if (!merged.users[uname]) {
+            merged.users[uname] = uObj;
+          } else if (currentUser && uname.toLowerCase() === currentUser.toLowerCase()) {
+            merged.users[uname].online = uObj.online;
+            merged.users[uname].lastActive = Math.max(merged.users[uname].lastActive || 0, uObj.lastActive || 0);
+          }
+        }
+        return merged;
+      }
+
+      async function pullFromGitHub(silent = true) {
+        if (!ghConfig) return false;
+        try {
+          const url = `${ghApiUrl()}?ref=${encodeURIComponent(ghConfig.branch)}&_t=${Date.now()}`;
+          const res = await fetch(url, { headers: ghHeaders() });
+
+          if (res.status === 404) {
+            ghFileSha = null;
+            await pushToGitHub(true);
+            return true;
+          }
+
+          if (!res.ok) {
+            ghSyncState = "error";
+            updateGhStatusUI();
+            if (!silent) toast(`GitHub pull failed (${res.status}). Check repo & token.`);
+            return false;
+          }
+
+          const payload = await res.json();
+          ghFileSha = payload.sha;
+          const decoded = JSON.parse(decodeBase64Utf8(payload.content));
+          state = mergeStates(decoded, state);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          ghSyncState = "connected";
+          updateGhStatusUI();
+          renderAll();
+          if (!silent) toast("Synced latest data from GitHub!");
+          return true;
+        } catch (err) {
+          ghSyncState = "error";
+          updateGhStatusUI();
+          if (!silent) toast("Network error reaching GitHub API.");
+          return false;
+        }
+      }
+
+      async function pushToGitHub(isRetry = false) {
+        if (!ghConfig) return;
+        if (ghIsPushing && !isRetry) {
+          ghPendingPush = true;
+          return;
+        }
+        ghIsPushing = true;
+
+        try {
+          const body = {
+            message: `Omni Chat sync (${new Date().toISOString()})`,
+            content: encodeBase64Utf8(JSON.stringify(state, null, 2)),
+            branch: ghConfig.branch
+          };
+          if (ghFileSha) body.sha = ghFileSha;
+
+          const res = await fetch(ghApiUrl(), {
+            method: "PUT",
+            headers: ghHeaders(),
+            body: JSON.stringify(body)
+          });
+
+          if (res.status === 409 && !isRetry) {
+            // SHA conflict: fetch latest remote SHA, merge, and retry once
+            const latestRes = await fetch(`${ghApiUrl()}?ref=${encodeURIComponent(ghConfig.branch)}&_t=${Date.now()}`, {
+              headers: ghHeaders()
+            });
+            if (latestRes.ok) {
+              const latestPayload = await latestRes.json();
+              ghFileSha = latestPayload.sha;
+              const remoteData = JSON.parse(decodeBase64Utf8(latestPayload.content));
+              // Merge messages by ID so neither message is lost
+              for (const [cid, msgs] of Object.entries(remoteData.messages || {})) {
+                const localMsgs = state.messages[cid] || [];
+                const seen = new Set(localMsgs.map(m => m.id));
+                const combined = [...localMsgs];
+                msgs.forEach(m => {
+                  if (!seen.has(m.id)) combined.push(m);
+                });
+                combined.sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
+                state.messages[cid] = combined;
+              }
+              ghIsPushing = false;
+              await pushToGitHub(true);
+              return;
+            }
+          }
+
+          if (!res.ok) {
+            ghSyncState = "error";
+            updateGhStatusUI();
+            return;
+          }
+
+          const result = await res.json();
+          if (result.content && result.content.sha) {
+            ghFileSha = result.content.sha;
+          }
+          ghSyncState = "connected";
+          updateGhStatusUI();
+        } catch {
+          ghSyncState = "error";
+          updateGhStatusUI();
+        } finally {
+          ghIsPushing = false;
+          if (ghPendingPush) {
+            ghPendingPush = false;
+            pushToGitHub(false);
+          }
+        }
+      }
+
+      let state = loadState();
+      let currentUser = sessionStorage.getItem(SESSION_KEY) || null;
+      let activeChatId = "ch_general";
+      let pendingAttachment = null;
+      let lastMessageAt = 0;
+      let cmdIndex = 0;
+      let filteredCmds = [];
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          const parsed = JSON.parse(raw);
+          if (!parsed.users || !parsed.channels || !parsed.messages) return defaultState();
+          return ensureOwners(parsed);
+        } catch {
+          return defaultState();
+        }
+      }
+
+      function saveState(syncRemote = true) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        if (syncRemote && ghConfig) {
+          pushToGitHub(false);
+        }
+      }
+
+      saveState(false);
+
+      function getUser(username) {
+        if (!username) return null;
+        const key = Object.keys(state.users).find(k => k.toLowerCase() === username.toLowerCase());
+        return key ? state.users[key] : null;
+      }
+
+      function getMe() {
+        return getUser(currentUser);
+      }
+
+      function toast(msg) {
+        const box = document.getElementById("toast-container");
+        const el = document.createElement("div");
+        el.className = "toast";
+        el.textContent = msg;
+        box.appendChild(el);
+        setTimeout(() => el.remove(), 3400);
+      }
+
+      function formatTime(ts) {
+        return new Date(ts).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      }
+
+      function rankBadgeHTML(rank) {
+        const cls = "rank-" + String(rank || "Member").toLowerCase();
+        return `<span class="rank-badge ${cls}">${escapeHTML(rank)}</span>`;
+      }
+
+      function escapeHTML(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function parseMuteDuration(raw, now) {
+        const token = (raw || "1h").toLowerCase();
+        if (token === "forever" || token === "perm") {
+          return { until: now + 100 * 365 * 24 * 60 * 60 * 1000, label: "forever", valid: true };
+        }
+        const match = token.match(/^(\d+)([mhd])$/);
+        if (!match) return { until: null, label: token, valid: false };
+        const amount = Number(match[1]);
+        if (!amount || amount <= 0) return { until: null, label: token, valid: false };
+        const unit = match[2];
+        const mult = unit === "m" ? 60 * 1000 : unit === "h" ? 60 * 60 * 1000 : 24 * 60 * 60 * 1000;
+        return { until: now + amount * mult, label: token, valid: true };
+      }
+
+      function runInactivityCheck(silent = true) {
+        const thirtyDaysMs = 30 * 24 * 60 * 60 * 1000;
+        const now = Date.now();
+        let demotedCount = 0;
+
+        Object.values(state.users).forEach(u => {
+          if (u.rank === "Owner" || u.rank === "RIPs" || u.rank === "Member") return;
+          if (now - (u.lastActive || now) >= thirtyDaysMs) {
+            u.rank = "Member";
+            demotedCount++;
+            state.modLog.unshift({
+              id: "log_" + Math.random().toString(36).slice(2, 8),
+              actor: "system",
+              text: `${u.username} was demoted to Member after 30 days of inactivity.`,
+              timestamp: now
+            });
+          }
+        });
+
+        if (demotedCount > 0) saveState(true);
+        if (!silent) {
+          toast(demotedCount > 0 ? `Demoted ${demotedCount} inactive account(s) to Member.` : "No eligible inactive accounts found.");
+        }
+        return demotedCount;
+      }
+
+      function checkMessageRules(text, isDM, user) {
+        const lower = text.toLowerCase();
+        if (lower.includes("chocolate chunker wunker bunkers now with even bigger chunks of chocolate chunks")) {
+          return "Blocked: Chocolate chunker meme is not allowed.";
+        }
+        for (const term of BANNED_BRAINROT) {
+          if (lower.includes(term)) {
+            return `Blocked: Banned brainrot term ("${term}") is not allowed.`;
+          }
+        }
+        for (const term of RACIST_TERMS) {
+          const re = new RegExp(`\\b${term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i");
+          if (re.test(lower)) {
+            return "Blocked: Racism and hate speech are not allowed.";
+          }
+        }
+        if (pendingAttachment && !isDM && RANK_LEVEL[user.rank] < RANK_LEVEL.VIP) {
+          return "Only VIP and above can send pictures in public chats. You can still send pictures in DMs!";
+        }
+        return null;
+      }
+
+      const COMMANDS = [
+        { cmd: "/cmds", syntax: "/cmds", minRank: "RIPs", desc: "List commands available to your rank" },
+        { cmd: "/help", syntax: "/help", minRank: "RIPs", desc: "Show rank & command summary" },
+        { cmd: "/whois", syntax: "/whois <user>", minRank: "RIPs", desc: "Inspect a member's rank & status" },
+        { cmd: "/me", syntax: "/me <action>", minRank: "RIPs", desc: "Perform an action message" },
+        { cmd: "/legacy", syntax: "/legacy", minRank: "RIPs", desc: "View RIPs & inactivity immunity info" },
+        { cmd: "/staff", syntax: "/staff", minRank: "RIPs", desc: "List VIP+, RIPs, Moderators, Admins & Owner" },
+
+        { cmd: "/promote", syntax: "/promote <user> [VIP|Moderator]", minRank: "Moderator", desc: "Promote Member→VIP (Mod) or up to Mod (Admin)" },
+        { cmd: "/demote", syntax: "/demote <user> [Member|VIP]", minRank: "Moderator", desc: "Demote VIP→Member (Mod) or Mod/VIP (Admin)" },
+        { cmd: "/modlist", syntax: "/modlist", minRank: "Moderator", desc: "List active Moderators & Admins" },
+
+        { cmd: "/warn", syntax: "/warn <user> [reason]", minRank: "Admin", desc: "Issue a warning to a user" },
+        { cmd: "/modlog", syntax: "/modlog", minRank: "Admin", desc: "View recent moderation actions" },
+
+        { cmd: "/setrank", syntax: "/setrank <user> <Member|VIP|RIPs|Moderator|Admin|Owner>", minRank: "Owner", desc: "Set any user's rank directly" },
+        { cmd: "/newchat", syntax: "/newchat <name> [topic]", minRank: "Owner", desc: "Create a permanent chat channel" },
+        { cmd: "/delchat", syntax: "/delchat <name>", minRank: "Owner", desc: "Delete a custom permanent chat" },
+        { cmd: "/mute", syntax: "/mute <user> [5m|1h|24h|forever]", minRank: "Owner", desc: "Mute a user" },
+        { cmd: "/unmute", syntax: "/unmute <user>", minRank: "Owner", desc: "Unmute a user" },
+        { cmd: "/ban", syntax: "/ban <user> [reason]", minRank: "Owner", desc: "Ban a user from Omni Chat" },
+        { cmd: "/unban", syntax: "/unban <user>", minRank: "Owner", desc: "Unban a user" },
+        { cmd: "/clear", syntax: "/clear", minRank: "Owner", desc: "Clear messages in the active chat" },
+        { cmd: "/checkinactive", syntax: "/checkinactive", minRank: "Owner", desc: "Run 30-day inactivity demotion check" }
+      ];
+
+      function appendSystemMessage(chatId, text, type = "system") {
+        if (!state.messages[chatId]) state.messages[chatId] = [];
+        state.messages[chatId].push({
+          id: "m_" + Math.random().toString(36).slice(2, 9),
+          type,
+          text,
+          timestamp: Date.now()
+        });
+      }
+
+      function logModAction(actor, text) {
+        state.modLog.unshift({
+          id: "log_" + Math.random().toString(36).slice(2, 9),
+          actor,
+          text,
+          timestamp: Date.now()
+        });
+        if (state.modLog.length > 80) state.modLog.length = 80;
+      }
+
+      function handleSlashCommand(rawInput, me) {
+        const parts = rawInput.trim().split(/\s+/);
+        const cmdName = parts[0].toLowerCase();
+        const args = parts.slice(1);
+
+        const def = COMMANDS.find(c => c.cmd === cmdName);
+        if (!def) {
+          appendSystemMessage(activeChatId, `Unknown command "${cmdName}". Type /cmds to see available commands.`);
+          saveState(true);
+          renderMessages(me);
+          return;
+        }
+
+        if (RANK_LEVEL[me.rank] < RANK_LEVEL[def.minRank]) {
+          appendSystemMessage(
+            activeChatId,
+            `Permission denied: ${cmdName} requires ${def.minRank} or higher (your rank is ${me.rank}).`
+          );
+          saveState(true);
+          renderMessages(me);
+          return;
+        }
+
+        const now = Date.now();
+
+        switch (cmdName) {
+          case "/cmds":
+          case "/help": {
+            const allowed = COMMANDS.filter(c => RANK_LEVEL[me.rank] >= RANK_LEVEL[c.minRank]);
+            const lines = allowed.map(c => `${c.syntax} [${c.minRank}] — ${c.desc}`).join("\n");
+            appendSystemMessage(activeChatId, `Commands for ${me.rank}:\n${lines}`);
+            break;
+          }
+
+          case "/whois": {
+            const target = getUser(args[0]);
+            if (!target) {
+              appendSystemMessage(activeChatId, `User "${args[0] || ""}" not found.`);
+              break;
+            }
+            const muted = target.mutedUntil && target.mutedUntil > now ? `Muted until ${formatTime(target.mutedUntil)}` : "Not muted";
+            const status = target.banned ? `Banned (${target.banReason || "no reason"})` : muted;
+            appendSystemMessage(
+              activeChatId,
+              `Whois ${target.username}: Rank=${target.rank}, Online=${target.online ? "Yes" : "No"}, Status=${status}, Warnings=${(target.warnings || []).length}`
+            );
+            break;
+          }
+
+          case "/me": {
+            const actionText = args.join(" ").trim();
+            if (!actionText) {
+              appendSystemMessage(activeChatId, "Usage: /me <action>");
+              break;
+            }
+            if (!state.messages[activeChatId]) state.messages[activeChatId] = [];
+            state.messages[activeChatId].push({
+              id: "m_" + Math.random().toString(36).slice(2, 9),
+              type: "action",
+              author: me.username,
+              rank: me.rank,
+              text: `* ${me.username} ${actionText}`,
+              timestamp: now
+            });
+            break;
+          }
+
+          case "/legacy": {
+            const ripsUsers = Object.values(state.users).filter(u => u.rank === "RIPs").map(u => u.username);
+            appendSystemMessage(
+              activeChatId,
+              `Legacy / RIPs info: RIPs and Owner are immune to 30-day inactivity demotion. Current RIPs: ${ripsUsers.length ? ripsUsers.join(", ") : "None yet"}.`
+            );
+            break;
+          }
+
+          case "/staff": {
+            const staff = Object.values(state.users)
+              .filter(u => RANK_LEVEL[u.rank] >= RANK_LEVEL.VIP)
+              .sort((a, b) => RANK_LEVEL[b.rank] - RANK_LEVEL[a.rank])
+              .map(u => `${u.username} (${u.rank})`);
+            appendSystemMessage(activeChatId, `VIP & Above (${staff.length}): ${staff.join(", ") || "None"}`);
+            break;
+          }
+
+          case "/modlist": {
+            const mods = Object.values(state.users)
+              .filter(u => RANK_LEVEL[u.rank] >= RANK_LEVEL.Moderator)
+              .sort((a, b) => RANK_LEVEL[b.rank] - RANK_LEVEL[a.rank])
+              .map(u => `${u.username} [${u.rank}]`);
+            appendSystemMessage(activeChatId, `Moderators & Above: ${mods.join(", ") || "None"}`);
+            break;
+          }
+
+          case "/promote": {
+            const target = getUser(args[0]);
+            if (!target) {
+              appendSystemMessage(activeChatId, "Usage: /promote <username> [rank]");
+              break;
+            }
+            if (target.username === me.username) {
+              appendSystemMessage(activeChatId, "You cannot promote yourself.");
+              break;
+            }
+
+            if (me.rank === "Moderator") {
+              if (target.rank !== "Member") {
+                appendSystemMessage(activeChatId, "Moderators can only promote Members to VIP.");
+                break;
+              }
+              target.rank = "VIP";
+              appendSystemMessage(activeChatId, `${me.username} promoted ${target.username} from Member to VIP.`);
+              logModAction(me.username, `Promoted ${target.username} to VIP`);
+            } else if (me.rank === "Admin") {
+              const requested = args[1] ? ALL_RANKS.find(r => r.toLowerCase() === args[1].toLowerCase()) : null;
+              const desiredRank = requested || (target.rank === "Member" ? "VIP" : "Moderator");
+              if (!["VIP", "Moderator"].includes(desiredRank) || RANK_LEVEL[target.rank] >= RANK_LEVEL.Moderator) {
+                appendSystemMessage(activeChatId, "Admins can promote up to Moderator (VIP or Moderator only).");
+                break;
+              }
+              const prev = target.rank;
+              target.rank = desiredRank;
+              appendSystemMessage(activeChatId, `${me.username} promoted ${target.username} (${prev} → ${desiredRank}).`);
+              logModAction(me.username, `Promoted ${target.username} from ${prev} to ${desiredRank}`);
+            } else if (me.rank === "Owner") {
+              const idx = ALL_RANKS.indexOf(target.rank);
+              const nextRank = args[1]
+                ? ALL_RANKS.find(r => r.toLowerCase() === args[1].toLowerCase())
+                : ALL_RANKS[Math.min(idx + 1, ALL_RANKS.length - 1)];
+              if (!nextRank || RANK_LEVEL[nextRank] <= RANK_LEVEL[target.rank]) {
+                appendSystemMessage(activeChatId, "Specify a higher rank or leave blank to step up one rank.");
+                break;
+              }
+              const prev = target.rank;
+              target.rank = nextRank;
+              appendSystemMessage(activeChatId, `👑 ${me.username} promoted ${target.username} (${prev} → ${nextRank}).`);
+              logModAction(me.username, `Promoted ${target.username} from ${prev} to ${nextRank}`);
+            }
+            break;
+          }
+
+          case "/demote": {
+            const target = getUser(args[0]);
+            if (!target) {
+              appendSystemMessage(activeChatId, "Usage: /demote <username> [rank]");
+              break;
+            }
+            if (target.username === me.username) {
+              appendSystemMessage(activeChatId, "You cannot demote yourself.");
+              break;
+            }
+            if (target.rank === "Owner" && me.rank !== "Owner") {
+              appendSystemMessage(activeChatId, "Cannot demote Owner.");
+              break;
+            }
+
+            if (me.rank === "Moderator") {
+              if (target.rank !== "VIP") {
+                appendSystemMessage(activeChatId, "Moderators can only demote VIPs to Member.");
+                break;
+              }
+              target.rank = "Member";
+              appendSystemMessage(activeChatId, `${me.username} demoted ${target.username} from VIP to Member.`);
+              logModAction(me.username, `Demoted ${target.username} from VIP to Member`);
+            } else if (me.rank === "Admin") {
+              if (!["VIP", "Moderator"].includes(target.rank)) {
+                appendSystemMessage(activeChatId, "Admins can only demote Moderators or VIPs.");
+                break;
+              }
+              const requested = args[1] ? ALL_RANKS.find(r => r.toLowerCase() === args[1].toLowerCase()) : null;
+              const nextRank = requested || (target.rank === "Moderator" ? "VIP" : "Member");
+              if (!["VIP", "Member"].includes(nextRank) || RANK_LEVEL[nextRank] >= RANK_LEVEL[target.rank]) {
+                appendSystemMessage(activeChatId, "Choose a lower rank (VIP or Member).");
+                break;
+              }
+              const prev = target.rank;
+              target.rank = nextRank;
+              appendSystemMessage(activeChatId, `${me.username} demoted ${target.username} (${prev} → ${nextRank}).`);
+              logModAction(me.username, `Demoted ${target.username} from ${prev} to ${nextRank}`);
+            } else if (me.rank === "Owner") {
+              const idx = ALL_RANKS.indexOf(target.rank);
+              const nextRank = args[1]
+                ? ALL_RANKS.find(r => r.toLowerCase() === args[1].toLowerCase())
+                : ALL_RANKS[Math.max(idx - 1, 0)];
+              if (!nextRank || RANK_LEVEL[nextRank] >= RANK_LEVEL[target.rank]) {
+                appendSystemMessage(activeChatId, "Specify a lower rank or leave blank to step down one rank.");
+                break;
+              }
+              const prev = target.rank;
+              target.rank = nextRank;
+              appendSystemMessage(activeChatId, `👑 ${me.username} demoted ${target.username} (${prev} → ${nextRank}).`);
+              logModAction(me.username, `Demoted ${target.username} from ${prev} to ${nextRank}`);
+            }
+            break;
+          }
+
+          case "/warn": {
+            const target = getUser(args[0]);
+            if (!target) {
+              appendSystemMessage(activeChatId, "Usage: /warn <username> [reason]");
+              break;
+            }
+            const reason = args.slice(1).join(" ").trim() || "Rule violation";
+            target.warnings = target.warnings || [];
+            target.warnings.push({ by: me.username, reason, at: now });
+            appendSystemMessage(activeChatId, `⚠️ ${target.username} warned by ${me.username}: ${reason}`);
+            logModAction(me.username, `Warned ${target.username}: ${reason}`);
+            break;
+          }
+
+          case "/modlog": {
+            const entries = state.modLog.slice(0, 8).map(l => `[${formatTime(l.timestamp)}] ${l.text}`);
+            appendSystemMessage(activeChatId, `Recent Mod Log:\n${entries.join("\n") || "No entries."}`);
+            break;
+          }
+
+          case "/setrank": {
+            const target = getUser(args[0]);
+            const newRank = args[1] ? ALL_RANKS.find(r => r.toLowerCase() === args[1].toLowerCase()) : null;
+            if (!target || !newRank) {
+              appendSystemMessage(activeChatId, `Usage: /setrank <user> <${ALL_RANKS.join("|")}>`);
+              break;
+            }
+            const prev = target.rank;
+            target.rank = newRank;
+            appendSystemMessage(activeChatId, `👑 ${me.username} set ${target.username}'s rank: ${prev} → ${newRank}.`);
+            logModAction(me.username, `Set ${target.username} rank ${prev} → ${newRank}`);
+            break;
+          }
+
+          case "/newchat": {
+            const rawName = (args[0] || "").toLowerCase().replace(/[^a-z0-9-_]/g, "");
+            if (!rawName) {
+              appendSystemMessage(activeChatId, "Usage: /newchat <channel-name> [topic]");
+              break;
+            }
+            if (state.channels.some(c => c.id === rawName)) {
+              appendSystemMessage(activeChatId, `Channel #${rawName} already exists.`);
+              break;
+            }
+            const topic = args.slice(1).join(" ").trim() || "Permanent chat created by Owner.";
+            state.channels.push({ id: rawName, name: rawName, icon: "✨", topic, permanent: true });
+            state.messages["ch_" + rawName] = [];
+            appendSystemMessage(activeChatId, `👑 Created permanent channel #${rawName}.`);
+            logModAction(me.username, `Created channel #${rawName}`);
+            break;
+          }
+
+          case "/delchat": {
+            const targetName = (args[0] || "").toLowerCase().replace(/^#/, "");
+            if (!targetName || targetName === "general") {
+              appendSystemMessage(activeChatId, "Specify a custom channel to delete (#general cannot be deleted).");
+              break;
+            }
+            const idx = state.channels.findIndex(c => c.id === targetName);
+            if (idx === -1) {
+              appendSystemMessage(activeChatId, `Channel #${targetName} not found.`);
+              break;
+            }
+            state.channels.splice(idx, 1);
+            delete state.messages["ch_" + targetName];
+            if (activeChatId === "ch_" + targetName) activeChatId = "ch_general";
+            appendSystemMessage(activeChatId, `👑 Deleted channel #${targetName}.`);
+            logModAction(me.username, `Deleted channel #${targetName}`);
+            break;
+          }
+
+          case "/mute": {
+            const target = getUser(args[0]);
+            if (!target) {
+              appendSystemMessage(activeChatId, "Usage: /mute <user> [5m|1h|24h|forever]");
+              break;
+            }
+            if (target.username === me.username) {
+              appendSystemMessage(activeChatId, "You cannot mute yourself.");
+              break;
+            }
+            const parsed = parseMuteDuration(args[1], now);
+            if (!parsed.valid) {
+              appendSystemMessage(activeChatId, "Invalid mute duration. Use e.g. 5m, 1h, 24h, or forever.");
+              break;
+            }
+            target.mutedUntil = parsed.until;
+            appendSystemMessage(activeChatId, `🔇 ${target.username} muted (${parsed.label}) by ${me.username}.`);
+            logModAction(me.username, `Muted ${target.username} (${parsed.label})`);
+            break;
+          }
+
+          case "/unmute": {
+            const target = getUser(args[0]);
+            if (!target) {
+              appendSystemMessage(activeChatId, "Usage: /unmute <user>");
+              break;
+            }
+            target.mutedUntil = null;
+            appendSystemMessage(activeChatId, `🔊 ${target.username} unmuted by ${me.username}.`);
+            logModAction(me.username, `Unmuted ${target.username}`);
+            break;
+          }
+
+          case "/ban": {
+            const target = getUser(args[0]);
+            if (!target) {
+              appendSystemMessage(activeChatId, "Usage: /ban <user> [reason]");
+              break;
+            }
+            if (target.username === me.username) {
+              appendSystemMessage(activeChatId, "You cannot ban yourself.");
+              break;
+            }
+            const reason = args.slice(1).join(" ").trim() || "Banned by Owner";
+            target.banned = true;
+            target.banReason = reason;
+            target.online = false;
+            appendSystemMessage(activeChatId, `🔨 ${target.username} was banned by ${me.username} (${reason}).`);
+            logModAction(me.username, `Banned ${target.username}: ${reason}`);
+            break;
+          }
+
+          case "/unban": {
+            const target = getUser(args[0]);
+            if (!target) {
+              appendSystemMessage(activeChatId, "Usage: /unban <user>");
+              break;
+            }
+            target.banned = false;
+            target.banReason = "";
+            appendSystemMessage(activeChatId, `✅ ${target.username} was unbanned by ${me.username}.`);
+            logModAction(me.username, `Unbanned ${target.username}`);
+            break;
+          }
+
+          case "/clear": {
+            state.messages[activeChatId] = [];
+            appendSystemMessage(activeChatId, `🧹 Chat cleared by ${me.username}.`);
+            logModAction(me.username, `Cleared chat ${activeChatId}`);
+            break;
+          }
+
+          case "/checkinactive": {
+            const count = runInactivityCheck(false);
+            appendSystemMessage(activeChatId, `Checked 30-day inactivity (${count} demoted).`);
+            break;
+          }
+        }
+
+        saveState(true);
+        renderAll();
+      }
+
+      function renderAll() {
+        updateGhStatusUI();
+        const me = getMe();
+        if (!me) {
+          document.getElementById("auth-gate").classList.remove("hidden");
+          document.getElementById("app").classList.add("hidden");
+          return;
+        }
+
+        document.getElementById("auth-gate").classList.add("hidden");
+        document.getElementById("app").classList.remove("hidden");
+
+        const avatarEl = document.getElementById("current-avatar");
+        avatarEl.style.background = colorForName(me.username);
+        avatarEl.innerHTML = `${escapeHTML(me.username.slice(0, 2).toUpperCase())}<span class="status-dot"></span>`;
+
+        document.getElementById("current-username").textContent = me.username;
+        const badgeEl = document.getElementById("current-rank-badge");
+        badgeEl.className = "rank-badge rank-" + me.rank.toLowerCase();
+        badgeEl.textContent = me.rank;
+
+        const isFast = RANK_LEVEL[me.rank] >= RANK_LEVEL.VIP;
+        const isImm = me.rank === "RIPs" || me.rank === "Owner";
+        document.getElementById("current-perks-line").textContent =
+          `${isFast ? "1s fast typing" : "5s typing"} · ${isImm ? "Inactivity-immune" : "30d inactivity rule"}`;
+
+        const isOwner = me.rank === "Owner";
+        document.getElementById("btn-new-chat").classList.toggle("hidden", !isOwner);
+        document.getElementById("owner-dock").classList.toggle("hidden", !isOwner);
+
+        renderChannels();
+        renderDMs(me);
+        renderHeader(me);
+        renderStatusBanner(me);
+        renderMessages(me);
+        renderRoster();
+      }
+
+      function renderChannels() {
+        const list = document.getElementById("channel-list");
+        list.innerHTML = "";
+        state.channels.forEach(ch => {
+          const cid = "ch_" + ch.id;
+          const li = document.createElement("li");
+          li.className = "nav-item" + (activeChatId === cid ? " active" : "");
+          li.innerHTML = `
+            <span class="nav-item-main">
+              <span>${escapeHTML(ch.icon)}</span>
+              <span class="nav-item-label">${escapeHTML(ch.name)}</span>
+            </span>
+          `;
+          li.addEventListener("click", () => {
+            activeChatId = cid;
+            closeMobileDrawers();
+            renderAll();
+          });
+          list.appendChild(li);
+        });
+      }
+
+      function dmIdFor(a, b) {
+        return "dm_" + [a.toLowerCase(), b.toLowerCase()].sort().join("__");
+      }
+
+      function renderDMs(me) {
+        const list = document.getElementById("dm-list");
+        list.innerHTML = "";
+        const others = Object.values(state.users).filter(u => u.username !== me.username);
+        if (!others.length) {
+          const empty = document.createElement("li");
+          empty.className = "nav-item";
+          empty.style.color = "var(--muted)";
+          empty.style.cursor = "default";
+          empty.textContent = "Create another account to DM";
+          list.appendChild(empty);
+          return;
+        }
+        others.forEach(u => {
+          const did = dmIdFor(me.username, u.username);
+          const li = document.createElement("li");
+          li.className = "nav-item" + (activeChatId === did ? " active" : "");
+          li.innerHTML = `
+            <span class="nav-item-main">
+              <span>💬</span>
+              <span class="nav-item-label">${escapeHTML(u.username)}</span>
+            </span>
+            ${rankBadgeHTML(u.rank)}
+          `;
+          li.addEventListener("click", () => {
+            activeChatId = did;
+            closeMobileDrawers();
+            renderAll();
+          });
+          list.appendChild(li);
+        });
+      }
+
+      function renderHeader(me) {
+        const isDM = activeChatId.startsWith("dm_");
+        const picPill = document.getElementById("pic-permission-pill");
+        const speedPill = document.getElementById("speed-permission-pill");
+
+        if (isDM) {
+          const partnerSlug = activeChatId.replace("dm_", "").split("__").find(n => n !== me.username.toLowerCase()) || "";
+          const partnerUser = getUser(partnerSlug);
+          const partnerLabel = partnerUser ? partnerUser.username : (partnerSlug || "DM");
+          document.getElementById("active-chat-icon").textContent = "💬";
+          document.getElementById("active-chat-name").textContent = partnerLabel;
+          document.getElementById("active-chat-badge").textContent = "Direct Message";
+          document.getElementById("active-chat-topic").textContent = "Private DM — all ranks can send pictures here.";
+          picPill.textContent = "📷 Pics Allowed";
+        } else {
+          const slug = activeChatId.replace("ch_", "");
+          const ch = state.channels.find(c => c.id === slug) || state.channels[0];
+          if (ch) {
+            activeChatId = "ch_" + ch.id;
+            document.getElementById("active-chat-icon").textContent = ch.icon;
+            document.getElementById("active-chat-name").textContent = ch.name;
+            document.getElementById("active-chat-badge").textContent = "Permanent Chat";
+            document.getElementById("active-chat-topic").textContent = ch.topic;
+          }
+          const canPic = RANK_LEVEL[me.rank] >= RANK_LEVEL.VIP;
+          picPill.textContent = canPic ? "📷 Pics Allowed" : "🔒 Pics: VIP+";
+        }
+
+        const fast = RANK_LEVEL[me.rank] >= RANK_LEVEL.VIP;
+        speedPill.textContent = fast ? "⚡ 1s Cooldown" : "🐢 5s Cooldown";
+      }
+
+      function renderStatusBanner(me) {
+        const banner = document.getElementById("status-banner");
+        const now = Date.now();
+        if (me.banned) {
+          banner.className = "status-banner banned";
+          banner.textContent = `Your account is banned (${me.banReason || "Rule violation"}).`;
+          banner.classList.remove("hidden");
+          return;
+        }
+        if (me.mutedUntil && me.mutedUntil > now) {
+          banner.className = "status-banner";
+          banner.textContent = `You are muted until ${formatTime(me.mutedUntil)}.`;
+          banner.classList.remove("hidden");
+          return;
+        }
+        banner.classList.add("hidden");
+      }
+
+      function renderMessages(me = getMe()) {
+        const feed = document.getElementById("message-feed");
+        const wasAtBottom = feed.scrollHeight - feed.scrollTop - feed.clientHeight < 60;
+        const list = state.messages[activeChatId] || [];
+        feed.innerHTML = "";
+
+        if (!list.length) {
+          const empty = document.createElement("div");
+          empty.className = "msg-row system-msg";
+          empty.textContent = "No messages here yet. Start the conversation!";
+          feed.appendChild(empty);
+          return;
+        }
+
+        const canDeleteAny = me && me.rank === "Owner";
+
+        list.forEach(m => {
+          const row = document.createElement("div");
+          if (m.type === "system") {
+            row.className = "msg-row system-msg";
+            row.innerHTML = `<div class="msg-text">${escapeHTML(m.text)}</div>`;
+            feed.appendChild(row);
+            return;
+          }
+          if (m.type === "action") {
+            row.className = "msg-row action-msg";
+            row.innerHTML = `<div class="msg-text">${escapeHTML(m.text)} <span class="msg-time">· ${formatTime(m.timestamp)}</span></div>`;
+            feed.appendChild(row);
+            return;
+          }
+
+          const liveAuthor = getUser(m.author);
+          const displayRank = liveAuthor ? liveAuthor.rank : (m.rank || "Member");
+          row.className = "msg-row";
+
+          const av = document.createElement("div");
+          av.className = "avatar-wrap";
+          av.style.background = colorForName(m.author || "User");
+          av.textContent = (m.author || "U").slice(0, 2).toUpperCase();
+
+          const content = document.createElement("div");
+          content.className = "msg-content";
+
+          const meta = document.createElement("div");
+          meta.className = "msg-meta";
+          meta.innerHTML = `
+            <span class="msg-author">${escapeHTML(m.author)}</span>
+            ${rankBadgeHTML(displayRank)}
+            <span class="msg-time">${formatTime(m.timestamp)}</span>
+          `;
+
+          meta.querySelector(".msg-author").addEventListener("click", () => openUserModal(m.author));
+
+          if (canDeleteAny || (me && me.username === m.author)) {
+            const del = document.createElement("button");
+            del.className = "msg-del-btn";
+            del.type = "button";
+            del.title = "Delete message";
+            del.textContent = "✕";
+            del.addEventListener("click", () => {
+              state.messages[activeChatId] = (state.messages[activeChatId] || []).filter(item => item.id !== m.id);
+              saveState(true);
+              renderMessages(me);
+            });
+            meta.appendChild(del);
+          }
+
+          content.appendChild(meta);
+
+          if (m.text) {
+            const txt = document.createElement("div");
+            txt.className = "msg-text";
+            txt.textContent = m.text;
+            content.appendChild(txt);
+          }
+
+          if (m.imageUrl) {
+            const img = document.createElement("img");
+            img.className = "msg-img";
+            img.src = m.imageUrl;
+            img.alt = m.imageName || "Attachment";
+            img.addEventListener("click", () => openLightbox(m.imageUrl, m.imageName || `Sent by ${m.author}`));
+            content.appendChild(img);
+          }
+
+          row.appendChild(av);
+          row.appendChild(content);
+          feed.appendChild(row);
+        });
+
+        if (wasAtBottom) {
+          feed.scrollTop = feed.scrollHeight;
+        }
+      }
+
+      function renderRoster() {
+        const roster = document.getElementById("members-roster");
+        const all = Object.values(state.users).sort((a, b) => {
+          const rDiff = RANK_LEVEL[b.rank] - RANK_LEVEL[a.rank];
+          if (rDiff !== 0) return rDiff;
+          return a.username.localeCompare(b.username);
+        });
+
+        document.getElementById("member-count").textContent = String(all.length);
+        roster.innerHTML = "";
+
+        all.forEach(u => {
+          const row = document.createElement("div");
+          row.className = "member-row";
+          row.innerHTML = `
+            <div class="member-left">
+              <div class="avatar-wrap" style="width:32px;height:32px;font-size:0.78rem;background:${colorForName(u.username)}">
+                ${escapeHTML(u.username.slice(0, 2).toUpperCase())}
+                <span class="status-dot ${u.online ? "" : "offline"}"></span>
+              </div>
+              <span class="member-name">${escapeHTML(u.username)}</span>
+            </div>
+            ${rankBadgeHTML(u.rank)}
+          `;
+          row.addEventListener("click", () => openUserModal(u.username));
+          roster.appendChild(row);
+        });
+      }
+
+      // GitHub Modal Handlers
+      function openGithubModal() {
+        updateGhStatusUI();
+        if (ghConfig) {
+          document.getElementById("gh-owner").value = ghConfig.owner;
+          document.getElementById("gh-repo").value = ghConfig.repo;
+          document.getElementById("gh-branch").value = ghConfig.branch;
+          document.getElementById("gh-path").value = ghConfig.path;
+          document.getElementById("gh-token").value = ghConfig.token;
+        }
+        openModal("modal-github");
+      }
+
+      document.getElementById("btn-auth-gh").addEventListener("click", openGithubModal);
+      document.getElementById("btn-gh-sync").addEventListener("click", openGithubModal);
+      document.getElementById("gh-header-pill").addEventListener("click", openGithubModal);
+
+      document.getElementById("gh-config-form").addEventListener("submit", async e => {
+        e.preventDefault();
+        ghConfig = {
+          owner: document.getElementById("gh-owner").value.trim(),
+          repo: document.getElementById("gh-repo").value.trim(),
+          branch: document.getElementById("gh-branch").value.trim() || "main",
+          path: document.getElementById("gh-path").value.trim().replace(/^\/+/, "") || "db.json",
+          token: document.getElementById("gh-token").value.trim()
+        };
+        localStorage.setItem(GH_CONFIG_KEY, JSON.stringify(ghConfig));
+        ghSyncState = "connecting";
+        updateGhStatusUI();
+        const ok = await pullFromGitHub(false);
+        if (ok) closeModals();
+      });
+
+      document.getElementById("btn-gh-pull").addEventListener("click", async () => {
+        if (!ghConfig) {
+          toast("Save your GitHub settings first.");
+          return;
+        }
+        await pullFromGitHub(false);
+      });
+
+      document.getElementById("btn-gh-disconnect").addEventListener("click", () => {
+        ghConfig = null;
+        ghFileSha = null;
+        ghSyncState = "local";
+        localStorage.removeItem(GH_CONFIG_KEY);
+        updateGhStatusUI();
+        toast("Disconnected from GitHub. Using local browser storage.");
+        closeModals();
+      });
+
+      // Auth Handlers
+      document.getElementById("tab-login").addEventListener("click", () => {
+        document.getElementById("tab-login").classList.add("active");
+        document.getElementById("tab-register").classList.remove("active");
+        document.getElementById("login-form").classList.remove("hidden");
+        document.getElementById("register-form").classList.add("hidden");
+      });
+
+      document.getElementById("tab-register").addEventListener("click", () => {
+        document.getElementById("tab-register").classList.add("active");
+        document.getElementById("tab-login").classList.remove("active");
+        document.getElementById("register-form").classList.remove("hidden");
+        document.getElementById("login-form").classList.add("hidden");
+      });
+
+      document.getElementById("login-form").addEventListener("submit", async e => {
+        e.preventDefault();
+        if (ghConfig) await pullFromGitHub(true);
+        const uname = document.getElementById("login-username").value.trim();
+        const pass = document.getElementById("login-password").value;
+        const user = getUser(uname);
+        if (!user || user.passHash !== hashPass(pass)) {
+          toast("Invalid username or password.");
+          return;
+        }
+        user.online = true;
+        user.lastActive = Date.now();
+        runInactivityCheck(true);
+        currentUser = user.username;
+        sessionStorage.setItem(SESSION_KEY, currentUser);
+        saveState(true);
+        toast(`Welcome back, ${user.username}!`);
+        renderAll();
+      });
+
+      document.getElementById("register-form").addEventListener("submit", async e => {
+        e.preventDefault();
+        if (ghConfig) await pullFromGitHub(true);
+        const uname = document.getElementById("reg-username").value.trim();
+        const pass = document.getElementById("reg-password").value;
+        const confirmPass = document.getElementById("reg-password-confirm").value;
+
+        if (!/^[a-zA-Z0-9_.-]{2,20}$/.test(uname)) {
+          toast("Username must be 2–20 chars (letters, numbers, _ . -).");
+          return;
+        }
+        if (getUser(uname)) {
+          toast("That username is already taken. Only one account per username is allowed.");
+          return;
+        }
+        if (pass.length < 4) {
+          toast("Password must be at least 4 characters.");
+          return;
+        }
+        if (pass !== confirmPass) {
+          toast("Passwords do not match.");
+          return;
+        }
+
+        const now = Date.now();
+        state.users[uname] = {
+          username: uname,
+          passHash: hashPass(pass),
+          rank: "Member",
+          online: true,
+          lastActive: now,
+          createdAt: now,
+          mutedUntil: null,
+          banned: false,
+          banReason: "",
+          warnings: []
+        };
+        currentUser = uname;
+        sessionStorage.setItem(SESSION_KEY, currentUser);
+        saveState(true);
+        toast(`Account created! ${uname} starts as Member.`);
+        renderAll();
+      });
+
+      document.getElementById("btn-logout").addEventListener("click", () => {
+        const me = getMe();
+        if (me) me.online = false;
+        currentUser = null;
+        sessionStorage.removeItem(SESSION_KEY);
+        saveState(true);
+        renderAll();
+      });
+
+      // Message Sending & Slash Command Autocomplete
+      const msgInput = document.getElementById("message-input");
+      const cmdBox = document.getElementById("cmd-suggestions");
+
+      function updateCmdSuggestions() {
+        const me = getMe();
+        const val = msgInput.value;
+        if (!me || !val.startsWith("/")) {
+          cmdBox.classList.add("hidden");
+          filteredCmds = [];
+          return;
+        }
+        const token = val.split(/\s+/)[0].toLowerCase();
+        filteredCmds = COMMANDS.filter(
+          c => RANK_LEVEL[me.rank] >= RANK_LEVEL[c.minRank] && c.cmd.startsWith(token)
+        );
+        if (!filteredCmds.length) {
+          cmdBox.classList.add("hidden");
+          return;
+        }
+        cmdIndex = Math.min(cmdIndex, filteredCmds.length - 1);
+        cmdBox.innerHTML = "";
+        filteredCmds.forEach((c, idx) => {
+          const item = document.createElement("div");
+          item.className = "cmd-item" + (idx === cmdIndex ? " selected" : "");
+          item.innerHTML = `
+            <span><span class="cmd-syntax">${escapeHTML(c.syntax)}</span> ${rankBadgeHTML(c.minRank)}</span>
+            <span class="cmd-desc">${escapeHTML(c.desc)}</span>
+          `;
+          item.addEventListener("mousedown", e => {
+            e.preventDefault();
+            msgInput.value = c.cmd + " ";
+            cmdBox.classList.add("hidden");
+            msgInput.focus();
+          });
+          cmdBox.appendChild(item);
+        });
+        cmdBox.classList.remove("hidden");
+      }
+
+      msgInput.addEventListener("input", () => {
+        cmdIndex = 0;
+        updateCmdSuggestions();
+      });
+
+      msgInput.addEventListener("keydown", e => {
+        if (cmdBox.classList.contains("hidden")) return;
+        if (e.key === "ArrowDown") {
+          e.preventDefault();
+          cmdIndex = (cmdIndex + 1) % filteredCmds.length;
+          updateCmdSuggestions();
+        } else if (e.key === "ArrowUp") {
+          e.preventDefault();
+          cmdIndex = (cmdIndex - 1 + filteredCmds.length) % filteredCmds.length;
+          updateCmdSuggestions();
+        } else if (e.key === "Tab" && filteredCmds[cmdIndex]) {
+          e.preventDefault();
+          msgInput.value = filteredCmds[cmdIndex].cmd + " ";
+          cmdBox.classList.add("hidden");
+        }
+      });
+
+      msgInput.addEventListener("blur", () => {
+        setTimeout(() => cmdBox.classList.add("hidden"), 120);
+      });
+
+      document.getElementById("message-form").addEventListener("submit", e => {
+        e.preventDefault();
+        const me = getMe();
+        if (!me) return;
+
+        const now = Date.now();
+        me.lastActive = now;
+        me.online = true;
+
+        if (me.banned) {
+          toast("Your account is banned.");
+          return;
+        }
+        if (me.mutedUntil && me.mutedUntil > now) {
+          toast(`You are muted until ${formatTime(me.mutedUntil)}.`);
+          return;
+        }
+
+        const text = msgInput.value.trim();
+        if (!text && !pendingAttachment) return;
+
+        if (text.startsWith("/") && !pendingAttachment) {
+          msgInput.value = "";
+          cmdBox.classList.add("hidden");
+          handleSlashCommand(text, me);
+          return;
+        }
+
+        const cooldownMs = RANK_LEVEL[me.rank] >= RANK_LEVEL.VIP ? 1000 : 5000;
+        const elapsed = now - lastMessageAt;
+        if (elapsed < cooldownMs) {
+          const waitSec = ((cooldownMs - elapsed) / 1000).toFixed(1);
+          toast(`Slow down! Wait ${waitSec}s before sending another message.`);
+          return;
+        }
+
+        const isDM = activeChatId.startsWith("dm_");
+        const ruleErr = checkMessageRules(text, isDM, me);
+        if (ruleErr) {
+          toast(ruleErr);
+          return;
+        }
+
+        if (!state.messages[activeChatId]) state.messages[activeChatId] = [];
+        state.messages[activeChatId].push({
+          id: "m_" + Math.random().toString(36).slice(2, 9),
+          type: "chat",
+          author: me.username,
+          rank: me.rank,
+          text,
+          imageUrl: pendingAttachment ? pendingAttachment.dataUrl : null,
+          imageName: pendingAttachment ? pendingAttachment.name : null,
+          timestamp: now
+        });
+
+        lastMessageAt = now;
+        msgInput.value = "";
+        clearAttachment();
+        saveState(true);
+        renderMessages(me);
+        const feed = document.getElementById("message-feed");
+        feed.scrollTop = feed.scrollHeight;
+      });
+
+      setInterval(() => {
+        const me = getMe();
+        const ind = document.getElementById("cooldown-indicator");
+        if (!me || !ind) return;
+        const cooldownMs = RANK_LEVEL[me.rank] >= RANK_LEVEL.VIP ? 1000 : 5000;
+        const rem = cooldownMs - (Date.now() - lastMessageAt);
+        if (rem > 0) {
+          ind.textContent = `Cooldown: ${(rem / 1000).toFixed(1)}s`;
+          ind.className = "cooldown-indicator waiting";
+        } else {
+          ind.textContent = "Ready to transmit";
+          ind.className = "cooldown-indicator";
+        }
+      }, 150);
+
+      // Background GitHub Polling (every 4s when connected)
+      setInterval(() => {
+        if (ghConfig && !ghIsPushing && !document.hidden) {
+          pullFromGitHub(true);
+        }
+      }, 4000);
+
+      // Attachments & Stickers
+      function clearAttachment() {
+        pendingAttachment = null;
+        document.getElementById("image-file-input").value = "";
+        document.getElementById("attachment-preview").classList.add("hidden");
+      }
+
+      document.getElementById("btn-attach-image").addEventListener("click", () => {
+        const me = getMe();
+        if (!me) return;
+        if (!activeChatId.startsWith("dm_") && RANK_LEVEL[me.rank] < RANK_LEVEL.VIP) {
+          toast("Only VIP and above can attach pictures in public chats. Try a DM!");
+          return;
+        }
+        document.getElementById("image-file-input").click();
+      });
+
+      document.getElementById("image-file-input").addEventListener("change", e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          pendingAttachment = { name: file.name, dataUrl: reader.result };
+          document.getElementById("attachment-preview-img").src = reader.result;
+          document.getElementById("attachment-preview-name").textContent = file.name;
+          document.getElementById("attachment-preview").classList.remove("hidden");
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById("btn-remove-attachment").addEventListener("click", clearAttachment);
+
+      document.getElementById("btn-cosmic-stickers").addEventListener("click", () => {
+        const me = getMe();
+        if (!me) return;
+        if (!activeChatId.startsWith("dm_") && RANK_LEVEL[me.rank] < RANK_LEVEL.VIP) {
+          toast("Only VIP and above can send cosmic pictures in public chats. Try a DM!");
+          return;
+        }
+        const grid = document.createElement("div");
+        grid.className = "sticker-grid";
+        COSMIC_STICKERS.forEach(s => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "sticker-btn";
+          btn.innerHTML = `<img src="${s.dataUrl}" alt="${escapeHTML(s.label)}" /><span>${escapeHTML(s.label)}</span>`;
+          btn.addEventListener("click", () => {
+            pendingAttachment = { name: s.label + ".svg", dataUrl: s.dataUrl };
+            document.getElementById("attachment-preview-img").src = s.dataUrl;
+            document.getElementById("attachment-preview-name").textContent = s.label + ".svg";
+            document.getElementById("attachment-preview").classList.remove("hidden");
+            closeModals();
+          });
+          grid.appendChild(btn);
+        });
+        const body = document.getElementById("modal-stickers-body");
+        body.innerHTML = "";
+        body.appendChild(grid);
+        openModal("modal-stickers");
+      });
+
+      // Modals
+      const backdrop = document.getElementById("modal-backdrop");
+      const allModals = Array.from(document.querySelectorAll(".modal"));
+
+      function openModal(id) {
+        allModals.forEach(m => m.classList.add("hidden"));
+        document.getElementById(id).classList.remove("hidden");
+        backdrop.classList.remove("hidden");
+      }
+
+      function closeModals() {
+        backdrop.classList.add("hidden");
+        allModals.forEach(m => m.classList.add("hidden"));
+      }
+
+      document.querySelectorAll(".modal-close").forEach(btn => btn.addEventListener("click", closeModals));
+      backdrop.addEventListener("click", e => {
+        if (e.target === backdrop) closeModals();
+      });
+
+      document.getElementById("btn-rules").addEventListener("click", () => openModal("modal-rules"));
+      document.getElementById("btn-auth-rules").addEventListener("click", () => openModal("modal-rules"));
+
+      document.getElementById("btn-account-settings").addEventListener("click", () => {
+        const me = getMe();
+        if (!me) return;
+        const body = document.getElementById("modal-account-body");
+        body.innerHTML = `
+          <div class="owner-section">
+            <div class="owner-row"><strong>Username:</strong> <span>${escapeHTML(me.username)}</span></div>
+            <div class="owner-row"><strong>Rank:</strong> ${rankBadgeHTML(me.rank)}</div>
+            <div class="owner-row"><strong>Warnings:</strong> <span>${(me.warnings || []).length}</span></div>
+          </div>
+          <form id="change-pass-form" class="stack-form">
+            <label>
+              New Password (min 4 chars)
+              <input type="password" id="new-pass-input" minlength="4" required />
+            </label>
+            <button type="submit" class="btn-nebula">Update Password</button>
+          </form>
+        `;
+        body.querySelector("#change-pass-form").addEventListener("submit", ev => {
+          ev.preventDefault();
+          const p = document.getElementById("new-pass-input").value;
+          me.passHash = hashPass(p);
+          saveState(true);
+          toast("Password updated.");
+          closeModals();
+        });
+        openModal("modal-account");
+      });
+
+      function openUserModal(username) {
+        const target = getUser(username);
+        const me = getMe();
+        if (!target || !me) return;
+        document.getElementById("modal-user-title").textContent = target.username;
+        const body = document.getElementById("modal-user-body");
+        body.innerHTML = `
+          <div class="owner-section">
+            <div class="owner-row"><strong>Rank:</strong> ${rankBadgeHTML(target.rank)}</div>
+            <div class="owner-row"><strong>Status:</strong> <span>${target.banned ? "Banned" : (target.online ? "Online" : "Offline")}</span></div>
+            <div class="owner-row"><strong>Warnings:</strong> <span>${(target.warnings || []).length}</span></div>
+          </div>
+        `;
+
+        if (target.username !== me.username) {
+          const dmBtn = document.createElement("button");
+          dmBtn.type = "button";
+          dmBtn.className = "btn-glass full-width";
+          dmBtn.textContent = `💬 Open Direct Message with ${target.username}`;
+          dmBtn.addEventListener("click", () => {
+            activeChatId = dmIdFor(me.username, target.username);
+            closeModals();
+            renderAll();
+          });
+          body.appendChild(dmBtn);
+        }
+
+        if (me.rank === "Owner") {
+          const rankBox = document.createElement("div");
+          rankBox.className = "owner-section";
+          rankBox.innerHTML = `
+            <label>Set Rank (Owner)
+              <select id="owner-user-rank-select">
+                ${ALL_RANKS.map(r => `<option value="${r}" ${target.rank === r ? "selected" : ""}>${r}</option>`).join("")}
+              </select>
+            </label>
+          `;
+          const applyBtn = document.createElement("button");
+          applyBtn.type = "button";
+          applyBtn.className = "btn-nebula btn-sm";
+          applyBtn.textContent = "Save Rank";
+          applyBtn.addEventListener("click", () => {
+            const next = document.getElementById("owner-user-rank-select").value;
+            handleSlashCommand(`/setrank ${target.username} ${next}`, me);
+            openUserModal(target.username);
+          });
+          rankBox.appendChild(applyBtn);
+          body.appendChild(rankBox);
+        }
+
+        openModal("modal-user");
+      }
+
+      document.getElementById("btn-new-chat").addEventListener("click", () => openModal("modal-new-chat"));
+
+      document.getElementById("new-chat-form").addEventListener("submit", e => {
+        e.preventDefault();
+        const me = getMe();
+        if (!me || me.rank !== "Owner") return;
+        const name = document.getElementById("new-chat-name").value.trim().toLowerCase().replace(/[^a-z0-9-_]/g, "");
+        const icon = document.getElementById("new-chat-icon").value.trim() || "✨";
+        const topic = document.getElementById("new-chat-topic").value.trim() || "Permanent chat.";
+        if (!name) return;
+        if (state.channels.some(c => c.id === name)) {
+          toast("That channel already exists.");
+          return;
+        }
+        state.channels.push({ id: name, name, icon, topic, permanent: true });
+        state.messages["ch_" + name] = [];
+        logModAction(me.username, `Created permanent chat #${name}`);
+        saveState(true);
+        closeModals();
+        activeChatId = "ch_" + name;
+        renderAll();
+      });
+
+      function renderOwnerPanelBody() {
+        const me = getMe();
+        if (!me || me.rank !== "Owner") return;
+        const body = document.getElementById("modal-owner-body");
+        body.innerHTML = "";
+
+        const quick = document.createElement("div");
+        quick.className = "owner-section";
+        quick.innerHTML = `<strong>Owner Tools</strong>`;
+        const row = document.createElement("div");
+        row.className = "owner-row";
+
+        const inactiveBtn = document.createElement("button");
+        inactiveBtn.type = "button";
+        inactiveBtn.className = "btn-glass btn-sm";
+        inactiveBtn.textContent = "Run 30d Inactivity Check";
+        inactiveBtn.addEventListener("click", () => {
+          handleSlashCommand("/checkinactive", me);
+          renderOwnerPanelBody();
+        });
+
+        const clearBtn = document.createElement("button");
+        clearBtn.type = "button";
+        clearBtn.className = "btn-danger btn-sm";
+        clearBtn.textContent = "Clear Active Chat";
+        clearBtn.addEventListener("click", () => {
+          handleSlashCommand("/clear", me);
+          closeModals();
+        });
+
+        row.appendChild(inactiveBtn);
+        row.appendChild(clearBtn);
+        quick.appendChild(row);
+        body.appendChild(quick);
+
+        Object.values(state.users).forEach(u => {
+          const box = document.createElement("div");
+          box.className = "owner-section";
+          box.innerHTML = `
+            <div class="owner-row">
+              <strong>${escapeHTML(u.username)}</strong>
+              ${rankBadgeHTML(u.rank)}
+              <span>${u.banned ? "BANNED" : "Active"}</span>
+            </div>
+          `;
+          const controls = document.createElement("div");
+          controls.className = "owner-row";
+
+          const sel = document.createElement("select");
+          sel.style.maxWidth = "150px";
+          ALL_RANKS.forEach(r => {
+            const opt = document.createElement("option");
+            opt.value = r;
+            opt.textContent = r;
+            if (u.rank === r) opt.selected = true;
+            sel.appendChild(opt);
+          });
+          sel.addEventListener("change", () => {
+            handleSlashCommand(`/setrank ${u.username} ${sel.value}`, me);
+            renderOwnerPanelBody();
+          });
+
+          controls.appendChild(sel);
+
+          if (u.username !== me.username) {
+            const banBtn = document.createElement("button");
+            banBtn.type = "button";
+            banBtn.className = "btn-danger btn-xs";
+            banBtn.textContent = u.banned ? "Unban" : "Ban";
+            banBtn.addEventListener("click", () => {
+              handleSlashCommand(u.banned ? `/unban ${u.username}` : `/ban ${u.username}`, me);
+              renderOwnerPanelBody();
+            });
+            controls.appendChild(banBtn);
+          }
+
+          box.appendChild(controls);
+          body.appendChild(box);
+        });
+      }
+
+      document.getElementById("btn-owner-panel").addEventListener("click", () => {
+        renderOwnerPanelBody();
+        openModal("modal-owner");
+      });
+
+      function openLightbox(src, caption) {
+        document.getElementById("lightbox-img").src = src;
+        document.getElementById("lightbox-caption").textContent = caption;
+        openModal("modal-lightbox");
+      }
+
+      // Mobile Drawers & Roster Toggle
+      function closeMobileDrawers() {
+        document.getElementById("sidebar-left").classList.remove("open");
+        document.getElementById("sidebar-right").classList.remove("open");
+      }
+
+      document.getElementById("btn-mobile-menu").addEventListener("click", e => {
+        e.stopPropagation();
+        document.getElementById("sidebar-left").classList.toggle("open");
+        document.getElementById("sidebar-right").classList.remove("open");
+      });
+
+      document.getElementById("btn-toggle-members").addEventListener("click", e => {
+        e.stopPropagation();
+        if (window.innerWidth <= 900) {
+          document.getElementById("sidebar-right").classList.toggle("open");
+          document.getElementById("sidebar-left").classList.remove("open");
+        } else {
+          document.getElementById("app").classList.toggle("roster-hidden");
+          document.getElementById("sidebar-right").classList.toggle("hidden");
+        }
+      });
+
+      // Nebula Background Canvas
+      const canvas = document.getElementById("nebula-bg");
+      const ctx = canvas.getContext("2d");
+      let stars = [];
+
+      function initStars() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        stars = Array.from({ length: 85 }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 1.6 + 0.4,
+          v: Math.random() * 0.25 + 0.05,
+          a: Math.random() * 0.7 + 0.2
+        }));
+      }
+
+      function drawStars() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        const grad = ctx.createRadialGradient(
+          canvas.width * 0.25,
+          canvas.height * 0.2,
+          20,
+          canvas.width * 0.5,
+          canvas.height * 0.5,
+          Math.max(canvas.width, canvas.height)
+        );
+        grad.addColorStop(0, "rgba(99, 102, 241, 0.16)");
+        grad.addColorStop(0.5, "rgba(168, 85, 247, 0.07)");
+        grad.addColorStop(1, "rgba(7, 9, 19, 0)");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        stars.forEach(s => {
+          s.y -= s.v;
+          if (s.y < 0) {
+            s.y = canvas.height;
+            s.x = Math.random() * canvas.width;
+          }
+          ctx.fillStyle = `rgba(241, 245, 249, ${s.a})`;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        requestAnimationFrame(drawStars);
+      }
+
+      window.addEventListener("resize", () => {
+        initStars();
+        if (window.innerWidth > 900) {
+          closeMobileDrawers();
+        }
+      });
+
+      initStars();
+      drawStars();
+      runInactivityCheck(true);
+      renderAll();
+      if (ghConfig) {
+        pullFromGitHub(true);
+      }
+    })();
+  </script>
+</body>
+</html>

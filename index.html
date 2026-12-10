@@ -739,11 +739,11 @@
             <span id="gh-modal-status">Checking sync...</span>
           </div>
           <p id="gh-lock-note" class="helper-note">
-            Sync settings are locked so other users cannot edit or disconnect your repository connection. Only an Owner can unlock and edit them.
+            Sync settings are hidden and locked for non-owners. Only an Owner can view or edit them.
           </p>
         </div>
 
-        <form id="gh-config-form" class="stack-form">
+        <form id="gh-config-form" class="stack-form hidden">
           <label>
             GitHub Username / Owner
             <input type="text" id="gh-owner" required />
@@ -884,7 +884,7 @@
 
   <script>
     (() => {
-      // Set LOCK_SYNC_FOR_OTHERS = true so only an Owner can edit or disconnect sync settings.
+      // Set LOCK_SYNC_FOR_OTHERS = true so only an Owner can view, edit, or disconnect sync settings.
       const LOCK_SYNC_FOR_OTHERS = true;
 
       // Default shared sync config applied automatically on load (including inside iframes).
@@ -1078,27 +1078,35 @@
 
       function updateGhStatusUI() {
         const authStatus = document.getElementById("auth-gh-status");
-        const authDot = document.getElementById("auth-sync-dot");
         const headerPill = document.getElementById("gh-header-pill");
         const modalStatus = document.getElementById("gh-modal-status");
+        const editable = canCurrentUserEditSync();
         const repoLabel = `${ghConfig.owner}/${ghConfig.repo}`;
 
         if (ghSyncState === "connected") {
-          if (authStatus) authStatus.innerHTML = `<span class="sync-dot connected"></span>Sync Active (${escapeHTML(repoLabel)})`;
+          if (authStatus) authStatus.innerHTML = `<span class="sync-dot connected"></span>Sync Active`;
           if (headerPill) headerPill.textContent = "🔒 Sync Active";
-          if (modalStatus) modalStatus.textContent = `Connected to ${repoLabel} (${ghConfig.branch}/${ghConfig.path})`;
+          if (modalStatus) modalStatus.textContent = editable
+            ? `Connected to ${repoLabel} (${ghConfig.branch}/${ghConfig.path})`
+            : "Connected and locked by Owner.";
         } else if (ghSyncState === "error") {
-          if (authStatus) authStatus.innerHTML = `<span class="sync-dot error"></span>Sync Error (${escapeHTML(repoLabel)})`;
+          if (authStatus) authStatus.innerHTML = `<span class="sync-dot error"></span>Sync Error`;
           if (headerPill) headerPill.textContent = "🔒 Sync Error";
-          if (modalStatus) modalStatus.textContent = `Sync error on ${repoLabel}`;
+          if (modalStatus) modalStatus.textContent = editable
+            ? `Sync error on ${repoLabel}`
+            : "Sync error (locked by Owner).";
         } else if (ghSyncState === "connecting") {
-          if (authStatus) authStatus.innerHTML = `<span class="sync-dot"></span>Syncing ${escapeHTML(repoLabel)}...`;
+          if (authStatus) authStatus.innerHTML = `<span class="sync-dot"></span>Syncing...`;
           if (headerPill) headerPill.textContent = "🔒 Syncing...";
-          if (modalStatus) modalStatus.textContent = `Connecting to ${repoLabel}...`;
+          if (modalStatus) modalStatus.textContent = editable
+            ? `Connecting to ${repoLabel}...`
+            : "Syncing (locked by Owner)...";
         } else {
-          if (authStatus) authStatus.innerHTML = `<span class="sync-dot"></span>Locked (${escapeHTML(repoLabel)})`;
+          if (authStatus) authStatus.innerHTML = `<span class="sync-dot"></span>Sync Locked`;
           if (headerPill) headerPill.textContent = "🔒 Sync Locked";
-          if (modalStatus) modalStatus.textContent = `Target: ${repoLabel} (${ghConfig.branch}/${ghConfig.path}) — Owner token required to write`;
+          if (modalStatus) modalStatus.textContent = editable
+            ? `Target: ${repoLabel} (${ghConfig.branch}/${ghConfig.path}) — Owner token required to write`
+            : "Sync is locked by Owner.";
         }
       }
 
@@ -1338,7 +1346,7 @@
           if (lower.includes(term)) return `Blocked: Banned brainrot term ("${term}") is not allowed.`;
         }
         for (const term of RACIST_TERMS) {
-          const re = new RegExp(`\\b${term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i");
+          const re = new RegExp(`\b${term.replace(/[.*+?^${}()|[\]\]/g, "\$&")}\b`, "i");
           if (re.test(lower)) return "Blocked: Racism and hate speech are not allowed.";
         }
         if (pendingAttachment && !isDM && RANK_LEVEL[user.rank] < RANK_LEVEL.VIP) {
@@ -1413,7 +1421,9 @@
           case "/cmds":
           case "/help": {
             const allowed = COMMANDS.filter(c => RANK_LEVEL[me.rank] >= RANK_LEVEL[c.minRank]);
-            appendSystemMessage(activeChatId, `Commands for ${me.rank}:\n` + allowed.map(c => `${c.syntax} [${c.minRank}] — ${c.desc}`).join("\n"));
+            appendSystemMessage(activeChatId, `Commands for ${me.rank}:
+` + allowed.map(c => `${c.syntax} [${c.minRank}] — ${c.desc}`).join("
+"));
             break;
           }
           case "/whois": {
@@ -1514,7 +1524,9 @@
           }
           case "/modlog": {
             const entries = state.modLog.slice(0, 8).map(l => `[${formatTime(l.timestamp)}] ${l.text}`);
-            appendSystemMessage(activeChatId, `Recent Mod Log:\n${entries.join("\n") || "No entries."}`);
+            appendSystemMessage(activeChatId, `Recent Mod Log:
+${entries.join("
+") || "No entries."}`);
             break;
           }
           case "/setrank": {
@@ -1606,6 +1618,7 @@
 
       function renderAll() {
         updateGhStatusUI();
+        document.getElementById("btn-auth-gh").classList.toggle("hidden", LOCK_SYNC_FOR_OTHERS);
         const me = getMe();
         if (!me) {
           document.getElementById("auth-gate").classList.remove("hidden");
@@ -1844,33 +1857,38 @@
       function openGithubModal() {
         updateGhStatusUI();
         const editable = canCurrentUserEditSync();
+        const formEl = document.getElementById("gh-config-form");
         const ownerInput = document.getElementById("gh-owner");
         const repoInput = document.getElementById("gh-repo");
         const branchInput = document.getElementById("gh-branch");
         const pathInput = document.getElementById("gh-path");
         const tokenInput = document.getElementById("gh-token");
-        const saveBtn = document.getElementById("btn-gh-save");
-        const disconnectBtn = document.getElementById("btn-gh-disconnect");
         const lockNote = document.getElementById("gh-lock-note");
 
+        if (!editable) {
+          formEl.classList.add("hidden");
+          ownerInput.value = "";
+          repoInput.value = "";
+          branchInput.value = "";
+          pathInput.value = "";
+          tokenInput.value = "";
+          lockNote.textContent = "Sync configuration is hidden for non-owners.";
+          openModal("modal-github");
+          return;
+        }
+
+        formEl.classList.remove("hidden");
         ownerInput.value = ghConfig.owner;
         repoInput.value = ghConfig.repo;
         branchInput.value = ghConfig.branch;
         pathInput.value = ghConfig.path;
-        tokenInput.value = editable ? ghConfig.token : "••••••••••••••••";
-
-        ownerInput.disabled = !editable;
-        repoInput.disabled = !editable;
-        branchInput.disabled = !editable;
-        pathInput.disabled = !editable;
-        tokenInput.disabled = !editable;
-        saveBtn.classList.toggle("hidden", !editable);
-        disconnectBtn.classList.toggle("hidden", !editable);
-
-        lockNote.textContent = editable
-          ? "Owner unlocked: you can update or disconnect sync settings."
-          : "Sync settings are locked. Only an Owner can edit or disconnect sync.";
-
+        tokenInput.value = ghConfig.token;
+        ownerInput.disabled = false;
+        repoInput.disabled = false;
+        branchInput.disabled = false;
+        pathInput.disabled = false;
+        tokenInput.disabled = false;
+        lockNote.textContent = "Owner unlocked: you can view, update, or disconnect sync settings.";
         openModal("modal-github");
       }
 

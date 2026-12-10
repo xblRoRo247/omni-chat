@@ -1346,7 +1346,7 @@
           if (lower.includes(term)) return `Blocked: Banned brainrot term ("${term}") is not allowed.`;
         }
         for (const term of RACIST_TERMS) {
-          const re = new RegExp(`\b${term.replace(/[.*+?^${}()|[\]\]/g, "\$&")}\b`, "i");
+          const re = new RegExp(`\\b${term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i");
           if (re.test(lower)) return "Blocked: Racism and hate speech are not allowed.";
         }
         if (pendingAttachment && !isDM && RANK_LEVEL[user.rank] < RANK_LEVEL.VIP) {
@@ -1421,9 +1421,7 @@
           case "/cmds":
           case "/help": {
             const allowed = COMMANDS.filter(c => RANK_LEVEL[me.rank] >= RANK_LEVEL[c.minRank]);
-            appendSystemMessage(activeChatId, `Commands for ${me.rank}:
-` + allowed.map(c => `${c.syntax} [${c.minRank}] — ${c.desc}`).join("
-"));
+            appendSystemMessage(activeChatId, `Commands for ${me.rank}:\n` + allowed.map(c => `${c.syntax} [${c.minRank}] — ${c.desc}`).join("\n"));
             break;
           }
           case "/whois": {
@@ -1524,9 +1522,7 @@
           }
           case "/modlog": {
             const entries = state.modLog.slice(0, 8).map(l => `[${formatTime(l.timestamp)}] ${l.text}`);
-            appendSystemMessage(activeChatId, `Recent Mod Log:
-${entries.join("
-") || "No entries."}`);
+            appendSystemMessage(activeChatId, `Recent Mod Log:\n${entries.join("\n") || "No entries."}`);
             break;
           }
           case "/setrank": {
@@ -1948,9 +1944,8 @@ ${entries.join("
         document.getElementById("login-form").classList.add("hidden");
       });
 
-      document.getElementById("login-form").addEventListener("submit", async e => {
+      document.getElementById("login-form").addEventListener("submit", e => {
         e.preventDefault();
-        await pullFromGitHub(true);
         const uname = document.getElementById("login-username").value.trim();
         const pass = document.getElementById("login-password").value;
         const user = getUser(uname);

@@ -15,7 +15,7 @@
     "limegreen": {
       "username": "limegreen",
       "passHash": "h_fdc422fd",
-      "rank": "Member",
+      "rank": "Owner",
       "online": false,
       "lastActive": 1796860011672,
       "createdAt": 1796860011672,
@@ -77,12 +77,24 @@
         "type": "system",
         "text": "👑 __wolfie__ set limegreen's rank: Owner → Member.",
         "timestamp": 1796861335524
+      },
+      {
+        "id": "m_81luv62",
+        "type": "system",
+        "text": "👑 __wolfie__ set limegreen's rank: Member → Owner.",
+        "timestamp": 1796861338127
       }
     ],
     "ch_vip-lounge": [],
     "ch_staff-bridge": []
   },
   "modLog": [
+    {
+      "id": "log_vq2dkx1",
+      "actor": "__wolfie__",
+      "text": "Set limegreen rank Member → Owner",
+      "timestamp": 1796861338127
+    },
     {
       "id": "log_1l27zwk",
       "actor": "__wolfie__",

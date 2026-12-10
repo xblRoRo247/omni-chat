@@ -17,14 +17,9 @@
       --accent-2: #c084fc;
       --danger: #f87171;
       --success: #34d399;
-      --warning: #fbbf24;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     html, body {
       height: 100%;
@@ -43,11 +38,8 @@
       pointer-events: none;
     }
 
-    .hidden {
-      display: none !important;
-    }
+    .hidden { display: none !important; }
 
-    /* Auth Gate */
     .auth-gate {
       position: relative;
       z-index: 2;
@@ -69,11 +61,7 @@
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
     }
 
-    .auth-brand, .brand-logo {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .auth-brand, .brand-logo { display: flex; align-items: center; gap: 12px; }
 
     .planet-orb {
       width: 38px;
@@ -84,16 +72,8 @@
       flex-shrink: 0;
     }
 
-    .auth-brand h1, .brand-logo h1 {
-      font-size: 1.25rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-
-    .brand-sub {
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
+    .auth-brand h1, .brand-logo h1 { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; }
+    .brand-sub { font-size: 0.78rem; color: var(--muted); }
 
     .first-owner-notice {
       margin-top: 16px;
@@ -129,14 +109,8 @@
       margin-right: 6px;
     }
 
-    .sync-dot.connected {
-      background: var(--success);
-      box-shadow: 0 0 8px rgba(52, 211, 153, 0.75);
-    }
-
-    .sync-dot.error {
-      background: var(--danger);
-    }
+    .sync-dot.connected { background: var(--success); box-shadow: 0 0 8px rgba(52, 211, 153, 0.75); }
+    .sync-dot.error { background: var(--danger); }
 
     .auth-tabs {
       display: grid;
@@ -158,7 +132,6 @@
       font-weight: 600;
       font-size: 0.88rem;
       cursor: pointer;
-      transition: 0.15s ease;
     }
 
     .auth-tab.active {
@@ -166,25 +139,10 @@
       color: #fff;
     }
 
-    .stack-form {
-      display: flex;
-      flex-direction: column;
-      gap: 13px;
-      margin-top: 16px;
-    }
+    .stack-form { display: flex; flex-direction: column; gap: 13px; margin-top: 16px; }
+    .stack-form label { display: flex; flex-direction: column; gap: 6px; font-size: 0.82rem; color: #cbd5e1; font-weight: 500; }
 
-    .stack-form label {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      font-size: 0.82rem;
-      color: #cbd5e1;
-      font-weight: 500;
-    }
-
-    input[type="text"],
-    input[type="password"],
-    select {
+    input[type="text"], input[type="password"], select {
       width: 100%;
       padding: 10px 12px;
       border-radius: 10px;
@@ -195,19 +153,10 @@
       outline: none;
     }
 
-    input:focus, select:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.2);
-    }
+    input[disabled], select[disabled] { opacity: 0.65; cursor: not-allowed; }
 
-    .auth-footer {
-      margin-top: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+    .auth-footer { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
 
-    /* Buttons & Badges */
     .btn-nebula {
       background: linear-gradient(135deg, #6366f1, #a855f7);
       color: #fff;
@@ -217,12 +166,6 @@
       font-weight: 600;
       font-size: 0.9rem;
       cursor: pointer;
-      transition: transform 0.12s ease, opacity 0.15s ease;
-    }
-
-    .btn-nebula:hover {
-      opacity: 0.94;
-      transform: translateY(-1px);
     }
 
     .btn-glass {
@@ -234,11 +177,6 @@
       font-weight: 500;
       font-size: 0.85rem;
       cursor: pointer;
-      transition: background 0.15s ease;
-    }
-
-    .btn-glass:hover {
-      background: rgba(255, 255, 255, 0.12);
     }
 
     .btn-danger {
@@ -252,18 +190,8 @@
       cursor: pointer;
     }
 
-    .btn-sm {
-      padding: 6px 10px;
-      font-size: 0.78rem;
-      border-radius: 8px;
-    }
-
-    .btn-xs {
-      padding: 4px 8px;
-      font-size: 0.74rem;
-      border-radius: 7px;
-    }
-
+    .btn-sm { padding: 6px 10px; font-size: 0.78rem; border-radius: 8px; }
+    .btn-xs { padding: 4px 8px; font-size: 0.74rem; border-radius: 7px; }
     .btn-mini {
       background: rgba(129, 140, 248, 0.18);
       color: #c7d2fe;
@@ -275,9 +203,7 @@
       cursor: pointer;
     }
 
-    .full-width {
-      width: 100%;
-    }
+    .full-width { width: 100%; }
 
     .icon-btn {
       background: rgba(255, 255, 255, 0.06);
@@ -293,10 +219,6 @@
       flex-shrink: 0;
     }
 
-    .icon-btn:hover {
-      background: rgba(255, 255, 255, 0.13);
-    }
-
     .rank-badge {
       display: inline-flex;
       align-items: center;
@@ -304,7 +226,6 @@
       border-radius: 999px;
       font-size: 0.7rem;
       font-weight: 700;
-      letter-spacing: 0.02em;
       text-transform: uppercase;
     }
 
@@ -315,7 +236,6 @@
     .rank-admin { background: rgba(192, 132, 252, 0.2); color: #e9d5ff; border: 1px solid rgba(192, 132, 252, 0.45); }
     .rank-owner { background: rgba(251, 113, 133, 0.22); color: #fda4af; border: 1px solid rgba(251, 113, 133, 0.5); }
 
-    /* App Layout */
     .app-shell {
       position: relative;
       z-index: 1;
@@ -324,9 +244,7 @@
       grid-template-columns: 270px minmax(0, 1fr) 245px;
     }
 
-    .app-shell.roster-hidden {
-      grid-template-columns: 270px minmax(0, 1fr);
-    }
+    .app-shell.roster-hidden { grid-template-columns: 270px minmax(0, 1fr); }
 
     .sidebar-left, .sidebar-right {
       background: var(--bg-panel);
@@ -338,10 +256,7 @@
       overflow: hidden;
     }
 
-    .sidebar-right {
-      border-right: none;
-      border-left: 1px solid var(--border);
-    }
+    .sidebar-right { border-right: none; border-left: 1px solid var(--border); }
 
     .brand-header {
       padding: 16px;
@@ -360,11 +275,7 @@
       border: 1px solid var(--border);
     }
 
-    .account-top {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .account-top { display: flex; align-items: center; gap: 10px; }
 
     .avatar-wrap {
       width: 40px;
@@ -390,53 +301,15 @@
       border: 2px solid #0e1326;
     }
 
-    .status-dot.offline {
-      background: #64748b;
-    }
+    .status-dot.offline { background: #64748b; }
+    .account-meta { min-width: 0; flex: 1; }
+    .account-name-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .account-name { font-weight: 700; font-size: 0.92rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .account-perks { font-size: 0.74rem; color: var(--muted); margin-top: 3px; }
+    .account-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 10px; }
 
-    .account-meta {
-      min-width: 0;
-      flex: 1;
-    }
-
-    .account-name-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .account-name {
-      font-weight: 700;
-      font-size: 0.92rem;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .account-perks {
-      font-size: 0.74rem;
-      color: var(--muted);
-      margin-top: 3px;
-    }
-
-    .account-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      margin-top: 10px;
-    }
-
-    .nav-scroll {
-      flex: 1;
-      overflow-y: auto;
-      padding: 6px 12px 14px;
-    }
-
-    .nav-section {
-      margin-bottom: 18px;
-    }
-
+    .nav-scroll { flex: 1; overflow-y: auto; padding: 6px 12px 14px; }
+    .nav-section { margin-bottom: 18px; }
     .nav-section-header {
       display: flex;
       align-items: center;
@@ -456,12 +329,7 @@
       border-radius: 999px;
     }
 
-    .nav-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
+    .nav-list { list-style: none; display: flex; flex-direction: column; gap: 3px; }
 
     .nav-item {
       display: flex;
@@ -473,14 +341,9 @@
       cursor: pointer;
       color: #cbd5e1;
       font-size: 0.88rem;
-      transition: background 0.12s ease;
     }
 
-    .nav-item:hover {
-      background: var(--bg-hover);
-      color: #fff;
-    }
-
+    .nav-item:hover { background: var(--bg-hover); color: #fff; }
     .nav-item.active {
       background: linear-gradient(90deg, rgba(99, 102, 241, 0.28), rgba(168, 85, 247, 0.18));
       color: #fff;
@@ -488,25 +351,10 @@
       border: 1px solid rgba(129, 140, 248, 0.35);
     }
 
-    .nav-item-main {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-    }
+    .nav-item-main { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .nav-item-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .owner-dock { padding: 12px; border-top: 1px solid var(--border); }
 
-    .nav-item-label {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .owner-dock {
-      padding: 12px;
-      border-top: 1px solid var(--border);
-    }
-
-    /* Center Chat */
     .chat-main {
       display: flex;
       flex-direction: column;
@@ -527,31 +375,10 @@
       gap: 12px;
     }
 
-    .chat-header-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .chat-title-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .chat-icon {
-      font-weight: 700;
-      color: var(--accent);
-      font-size: 1.05rem;
-    }
-
-    .chat-title-row h2 {
-      font-size: 1.05rem;
-      font-weight: 700;
-    }
-
+    .chat-header-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .chat-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .chat-icon { font-weight: 700; color: var(--accent); font-size: 1.05rem; }
+    .chat-title-row h2 { font-size: 1.05rem; font-weight: 700; }
     .chat-type-badge {
       font-size: 0.7rem;
       padding: 2px 8px;
@@ -561,21 +388,8 @@
       border: 1px solid rgba(129, 140, 248, 0.3);
     }
 
-    .chat-topic {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-top: 2px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .chat-header-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
+    .chat-topic { font-size: 0.8rem; color: var(--muted); margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .chat-header-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 
     .perm-pill {
       font-size: 0.74rem;
@@ -602,106 +416,23 @@
       color: #fecaca;
     }
 
-    .message-feed {
-      flex: 1;
-      overflow-y: auto;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
+    .message-feed { flex: 1; overflow-y: auto; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
 
-    .msg-row {
-      display: flex;
-      gap: 11px;
-      align-items: flex-start;
-      padding: 8px 10px;
-      border-radius: 12px;
-      transition: background 0.12s ease;
-    }
+    .msg-row { display: flex; gap: 11px; align-items: flex-start; padding: 8px 10px; border-radius: 12px; }
+    .msg-row:hover { background: rgba(255, 255, 255, 0.03); }
+    .msg-row.system-msg { background: rgba(129, 140, 248, 0.09); border: 1px solid rgba(129, 140, 248, 0.2); padding: 9px 12px; font-size: 0.84rem; color: #dbeafe; }
+    .msg-row.action-msg { background: rgba(56, 189, 248, 0.08); border-left: 3px solid #38bdf8; padding: 8px 12px; font-style: italic; color: #bae6fd; }
 
-    .msg-row:hover {
-      background: rgba(255, 255, 255, 0.03);
-    }
+    .msg-content { flex: 1; min-width: 0; }
+    .msg-meta { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-bottom: 3px; }
+    .msg-author { font-weight: 700; font-size: 0.88rem; cursor: pointer; }
+    .msg-author:hover { text-decoration: underline; }
+    .msg-time { font-size: 0.72rem; color: var(--muted); }
+    .msg-del-btn { margin-left: auto; background: transparent; border: none; color: var(--muted); cursor: pointer; font-size: 0.78rem; }
+    .msg-del-btn:hover { color: var(--danger); }
+    .msg-text { font-size: 0.92rem; line-height: 1.45; color: #f1f5f9; word-break: break-word; white-space: pre-wrap; }
+    .msg-img { margin-top: 7px; max-width: 300px; max-height: 220px; border-radius: 12px; border: 1px solid var(--border); cursor: pointer; display: block; }
 
-    .msg-row.system-msg {
-      background: rgba(129, 140, 248, 0.09);
-      border: 1px solid rgba(129, 140, 248, 0.2);
-      padding: 9px 12px;
-      font-size: 0.84rem;
-      color: #dbeafe;
-    }
-
-    .msg-row.action-msg {
-      background: rgba(56, 189, 248, 0.08);
-      border-left: 3px solid #38bdf8;
-      padding: 8px 12px;
-      font-style: italic;
-      color: #bae6fd;
-    }
-
-    .msg-content {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .msg-meta {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      flex-wrap: wrap;
-      margin-bottom: 3px;
-    }
-
-    .msg-author {
-      font-weight: 700;
-      font-size: 0.88rem;
-      cursor: pointer;
-    }
-
-    .msg-author:hover {
-      text-decoration: underline;
-    }
-
-    .msg-time {
-      font-size: 0.72rem;
-      color: var(--muted);
-    }
-
-    .msg-del-btn {
-      margin-left: auto;
-      background: transparent;
-      border: none;
-      color: var(--muted);
-      cursor: pointer;
-      font-size: 0.78rem;
-      opacity: 0.65;
-    }
-
-    .msg-del-btn:hover {
-      opacity: 1;
-      color: var(--danger);
-    }
-
-    .msg-text {
-      font-size: 0.92rem;
-      line-height: 1.45;
-      color: #f1f5f9;
-      word-break: break-word;
-      white-space: pre-wrap;
-    }
-
-    .msg-img {
-      margin-top: 7px;
-      max-width: 300px;
-      max-height: 220px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      cursor: pointer;
-      display: block;
-    }
-
-    /* Attachment Preview */
     .attachment-preview {
       margin: 0 18px 8px;
       padding: 8px 12px;
@@ -714,22 +445,9 @@
       gap: 10px;
     }
 
-    .attachment-preview img {
-      width: 48px;
-      height: 48px;
-      object-fit: cover;
-      border-radius: 8px;
-    }
+    .attachment-preview img { width: 48px; height: 48px; object-fit: cover; border-radius: 8px; }
+    .attachment-preview-info { display: flex; align-items: center; gap: 10px; flex: 1; font-size: 0.84rem; }
 
-    .attachment-preview-info {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex: 1;
-      font-size: 0.84rem;
-    }
-
-    /* Composer & Command Autocomplete */
     .composer-wrap {
       position: relative;
       padding: 10px 18px 16px;
@@ -750,65 +468,19 @@
       border: 1px solid rgba(129, 140, 248, 0.45);
       border-radius: 14px;
       padding: 6px;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6);
       z-index: 20;
     }
 
-    .cmd-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 8px 10px;
-      border-radius: 9px;
-      cursor: pointer;
-      font-size: 0.84rem;
-    }
+    .cmd-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 10px; border-radius: 9px; cursor: pointer; font-size: 0.84rem; }
+    .cmd-item:hover, .cmd-item.selected { background: rgba(129, 140, 248, 0.22); }
+    .cmd-syntax { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; color: #c4b5fd; font-weight: 600; }
+    .cmd-desc { color: var(--muted); font-size: 0.78rem; text-align: right; }
 
-    .cmd-item:hover, .cmd-item.selected {
-      background: rgba(129, 140, 248, 0.22);
-    }
-
-    .cmd-syntax {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      color: #c4b5fd;
-      font-weight: 600;
-    }
-
-    .cmd-desc {
-      color: var(--muted);
-      font-size: 0.78rem;
-      text-align: right;
-    }
-
-    .composer-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 8px;
-      font-size: 0.75rem;
-      flex-wrap: wrap;
-    }
-
-    .cooldown-indicator {
-      color: #6ee7b7;
-      font-weight: 600;
-    }
-
-    .cooldown-indicator.waiting {
-      color: #fbbf24;
-    }
-
-    .composer-hint {
-      color: var(--muted);
-    }
-
-    .composer-bar {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .composer-meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; font-size: 0.75rem; flex-wrap: wrap; }
+    .cooldown-indicator { color: #6ee7b7; font-weight: 600; }
+    .cooldown-indicator.waiting { color: #fbbf24; }
+    .composer-hint { color: var(--muted); }
+    .composer-bar { display: flex; align-items: center; gap: 8px; }
 
     .composer-input {
       flex: 1;
@@ -821,262 +493,47 @@
       outline: none;
     }
 
-    .composer-input:focus {
-      border-color: var(--accent);
-    }
+    .send-btn { padding: 11px 18px; border-radius: 12px; }
 
-    .send-btn {
-      padding: 11px 18px;
-      border-radius: 12px;
-    }
+    .members-header { padding: 16px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+    .members-header h3 { font-size: 0.78rem; letter-spacing: 0.06em; color: var(--muted); }
+    .count-pill { background: rgba(255, 255, 255, 0.08); padding: 2px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
+    .members-roster { flex: 1; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 4px; }
+    .member-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 9px; border-radius: 10px; cursor: pointer; }
+    .member-row:hover { background: var(--bg-hover); }
+    .member-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .member-name { font-size: 0.86rem; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-    /* Right Roster */
-    .members-header {
-      padding: 16px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
+    .toast-container { position: fixed; right: 18px; bottom: 18px; z-index: 60; display: flex; flex-direction: column; gap: 8px; max-width: 340px; }
+    .toast { background: rgba(16, 22, 46, 0.96); border: 1px solid rgba(129, 140, 248, 0.4); color: var(--text); padding: 10px 14px; border-radius: 12px; font-size: 0.84rem; }
 
-    .members-header h3 {
-      font-size: 0.78rem;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-    }
+    .modal-backdrop { position: fixed; inset: 0; z-index: 50; background: rgba(3, 6, 15, 0.72); backdrop-filter: blur(6px); display: grid; place-items: center; padding: 18px; }
+    .modal { width: 100%; max-width: 520px; max-height: 86vh; display: flex; flex-direction: column; background: rgba(15, 20, 41, 0.97); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; }
+    .modal-wide { max-width: 820px; }
+    .modal-header { padding: 14px 18px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .modal-header h3 { font-size: 1rem; }
+    .modal-body { padding: 18px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
 
-    .count-pill {
-      background: rgba(255, 255, 255, 0.08);
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 700;
-    }
+    .rules-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .rule-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
+    .rule-card h4 { margin-bottom: 10px; font-size: 0.92rem; }
+    .rule-card ul { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 0.82rem; line-height: 1.4; color: #cbd5e1; }
 
-    .members-roster {
-      flex: 1;
-      overflow-y: auto;
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
+    code { background: rgba(9, 13, 26, 0.9); border: 1px solid var(--border); padding: 1px 5px; border-radius: 5px; font-size: 0.78rem; color: #e9d5ff; }
 
-    .member-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 7px 9px;
-      border-radius: 10px;
-      cursor: pointer;
-      transition: background 0.12s ease;
-    }
+    .sticker-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(135px, 1fr)); gap: 10px; }
+    .sticker-btn { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 8px; cursor: pointer; color: var(--text); font-size: 0.78rem; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .sticker-btn img { width: 100%; height: 78px; object-fit: cover; border-radius: 8px; }
+    .lightbox-img { max-width: 100%; max-height: 68vh; border-radius: 12px; }
+    .center-body { align-items: center; }
 
-    .member-row:hover {
-      background: var(--bg-hover);
-    }
-
-    .member-left {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      min-width: 0;
-    }
-
-    .member-name {
-      font-size: 0.86rem;
-      font-weight: 600;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    /* Toasts */
-    .toast-container {
-      position: fixed;
-      right: 18px;
-      bottom: 18px;
-      z-index: 60;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      max-width: 340px;
-    }
-
-    .toast {
-      background: rgba(16, 22, 46, 0.96);
-      border: 1px solid rgba(129, 140, 248, 0.4);
-      color: var(--text);
-      padding: 10px 14px;
-      border-radius: 12px;
-      font-size: 0.84rem;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
-    }
-
-    /* Modals */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 50;
-      background: rgba(3, 6, 15, 0.72);
-      backdrop-filter: blur(6px);
-      display: grid;
-      place-items: center;
-      padding: 18px;
-    }
-
-    .modal {
-      width: 100%;
-      max-width: 520px;
-      max-height: 86vh;
-      display: flex;
-      flex-direction: column;
-      background: rgba(15, 20, 41, 0.97);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
-      overflow: hidden;
-    }
-
-    .modal-wide {
-      max-width: 820px;
-    }
-
-    .modal-header {
-      padding: 14px 18px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .modal-header h3 {
-      font-size: 1rem;
-    }
-
-    .modal-body {
-      padding: 18px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .rules-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-    }
-
-    .rule-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-    }
-
-    .rule-card h4 {
-      margin-bottom: 10px;
-      font-size: 0.92rem;
-    }
-
-    .rule-card ul {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      font-size: 0.82rem;
-      line-height: 1.4;
-      color: #cbd5e1;
-    }
-
-    code {
-      background: rgba(9, 13, 26, 0.9);
-      border: 1px solid var(--border);
-      padding: 1px 5px;
-      border-radius: 5px;
-      font-size: 0.78rem;
-      color: #e9d5ff;
-    }
-
-    .sticker-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
-      gap: 10px;
-    }
-
-    .sticker-btn {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 8px;
-      cursor: pointer;
-      color: var(--text);
-      font-size: 0.78rem;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .sticker-btn:hover {
-      border-color: var(--accent);
-    }
-
-    .sticker-btn img {
-      width: 100%;
-      height: 78px;
-      object-fit: cover;
-      border-radius: 8px;
-    }
-
-    .lightbox-img {
-      max-width: 100%;
-      max-height: 68vh;
-      border-radius: 12px;
-    }
-
-    .center-body {
-      align-items: center;
-    }
-
-    .owner-section {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .owner-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-      font-size: 0.84rem;
-    }
-
-    .helper-note {
-      font-size: 0.8rem;
-      line-height: 1.45;
-      color: var(--muted);
-    }
-
-    .mobile-only {
-      display: none;
-    }
+    .owner-section { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+    .owner-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 0.84rem; }
+    .helper-note { font-size: 0.8rem; line-height: 1.45; color: var(--muted); }
+    .mobile-only { display: none; }
 
     @media (max-width: 900px) {
-      .app-shell,
-      .app-shell.roster-hidden {
-        grid-template-columns: 1fr;
-      }
-
+      .app-shell, .app-shell.roster-hidden { grid-template-columns: 1fr; }
       .sidebar-left, .sidebar-right {
         position: fixed;
         top: 0;
@@ -1086,38 +543,23 @@
         transform: translateX(-100%);
         transition: transform 0.2s ease;
       }
-
-      .sidebar-right {
-        right: 0;
-        left: auto;
-        transform: translateX(100%);
-      }
-
-      .sidebar-left.open, .sidebar-right.open {
-        transform: translateX(0);
-      }
-
-      .mobile-only {
-        display: inline-grid;
-      }
-
-      .perm-pill {
-        display: none;
-      }
+      .sidebar-right { right: 0; left: auto; transform: translateX(100%); }
+      .sidebar-left.open, .sidebar-right.open { transform: translateX(0); }
+      .mobile-only { display: inline-grid; }
+      .perm-pill { display: none; }
     }
   </style>
 </head>
 <body>
   <canvas id="nebula-bg" aria-hidden="true"></canvas>
 
-  <!-- Authentication Gate -->
   <div id="auth-gate" class="auth-gate">
     <div class="auth-card">
       <div class="auth-brand">
         <span class="planet-orb"></span>
         <div>
           <h1>Omni Chat</h1>
-          <span class="brand-sub">GitHub-Synced Cosmic Chat</span>
+          <span class="brand-sub">Locked GitHub Sync</span>
         </div>
       </div>
 
@@ -1126,8 +568,8 @@
       </div>
 
       <div class="gh-status-bar">
-        <span id="auth-gh-status"><span class="sync-dot" id="auth-sync-dot"></span>Local Storage Mode</span>
-        <button type="button" id="btn-auth-gh" class="btn-mini">☁️ GitHub Sync</button>
+        <span id="auth-gh-status"><span class="sync-dot" id="auth-sync-dot"></span>Locked Sync</span>
+        <button type="button" id="btn-auth-gh" class="btn-mini">🔒 Sync Info</button>
       </div>
 
       <div class="auth-tabs">
@@ -1169,7 +611,6 @@
     </div>
   </div>
 
-  <!-- Main App Shell -->
   <div id="app" class="app-shell hidden">
     <aside class="sidebar-left" id="sidebar-left">
       <div class="brand-header">
@@ -1177,11 +618,11 @@
           <span class="planet-orb"></span>
           <div>
             <h1>Omni Chat</h1>
-            <span class="brand-sub">GitHub Pages Network</span>
+            <span class="brand-sub">Shared Sync Network</span>
           </div>
         </div>
         <div style="display:flex;gap:6px;">
-          <button id="btn-gh-sync" class="icon-btn" type="button" title="GitHub Repository Sync">☁️</button>
+          <button id="btn-gh-sync" class="icon-btn" type="button" title="Sync Status">🔒</button>
           <button id="btn-rules" class="icon-btn" type="button" title="Rules, Ranks &amp; Commands">📜</button>
         </div>
       </div>
@@ -1215,7 +656,7 @@
         <div class="nav-section">
           <div class="nav-section-header">
             <span>DIRECT MESSAGES</span>
-            <span class="dm-pic-pill" title="Everyone can send pictures in DMs!">📷 All Ranks</span>
+            <span class="dm-pic-pill">📷 All Ranks</span>
           </div>
           <ul id="dm-list" class="nav-list"></ul>
         </div>
@@ -1240,7 +681,7 @@
           </div>
         </div>
         <div class="chat-header-right">
-          <div id="gh-header-pill" class="perm-pill" title="Click to configure GitHub Sync">☁️ Local</div>
+          <div id="gh-header-pill" class="perm-pill">🔒 Sync Locked</div>
           <div id="pic-permission-pill" class="perm-pill"></div>
           <div id="speed-permission-pill" class="perm-pill"></div>
           <button id="btn-toggle-members" class="icon-btn" type="button" title="Toggle Members">👥</button>
@@ -1248,7 +689,6 @@
       </header>
 
       <div id="status-banner" class="status-banner hidden"></div>
-
       <div id="message-feed" class="message-feed" aria-live="polite"></div>
 
       <div id="attachment-preview" class="attachment-preview hidden">
@@ -1261,26 +701,15 @@
 
       <footer class="composer-wrap">
         <div id="cmd-suggestions" class="cmd-suggestions hidden"></div>
-
         <div class="composer-meta">
           <span id="cooldown-indicator" class="cooldown-indicator">Ready to transmit</span>
           <span id="composer-hint" class="composer-hint">Type <code>/</code> for rank commands · Rules enforced</span>
         </div>
-
         <form id="message-form" class="composer-bar">
           <input type="file" id="image-file-input" accept="image/*" hidden />
           <button type="button" id="btn-attach-image" class="icon-btn composer-btn" title="Attach Picture">📷</button>
           <button type="button" id="btn-cosmic-stickers" class="icon-btn composer-btn" title="Send Cosmic Picture">🌌</button>
-
-          <input
-            type="text"
-            id="message-input"
-            class="composer-input"
-            placeholder="Transmit a message or /command..."
-            autocomplete="off"
-            maxlength="500"
-          />
-
+          <input type="text" id="message-input" class="composer-input" placeholder="Transmit a message or /command..." autocomplete="off" maxlength="500" />
           <button type="submit" id="btn-send" class="btn-nebula send-btn">Send</button>
         </form>
       </footer>
@@ -1297,34 +726,31 @@
 
   <div id="toast-container" class="toast-container"></div>
 
-  <!-- Modal Backdrop -->
   <div id="modal-backdrop" class="modal-backdrop hidden">
-    <!-- GitHub Sync Modal -->
     <div id="modal-github" class="modal hidden" role="dialog" aria-modal="true">
       <div class="modal-header">
-        <h3>☁️ GitHub Pages Live Database Sync</h3>
+        <h3>🔒 Sync Configuration</h3>
         <button class="icon-btn modal-close" type="button">✕</button>
       </div>
       <div class="modal-body">
         <div class="owner-section">
           <div class="owner-row">
-            <strong>Connection Status:</strong>
-            <span id="gh-modal-status">Not connected (using browser localStorage)</span>
+            <strong>Status:</strong>
+            <span id="gh-modal-status">Checking sync...</span>
           </div>
-          <p class="helper-note">
-            Connect a GitHub repository so all players on your GitHub Pages site share real-time accounts, ranks, channels, and messages via a JSON file in your repo.
-            Create a <strong>Fine-Grained Personal Access Token</strong> with <strong>Contents: Read &amp; Write</strong> on your repo.
+          <p id="gh-lock-note" class="helper-note">
+            Sync settings are locked so other users cannot edit or disconnect your repository connection. Only an Owner can unlock and edit them.
           </p>
         </div>
 
         <form id="gh-config-form" class="stack-form">
           <label>
             GitHub Username / Owner
-            <input type="text" id="gh-owner" placeholder="e.g. xblroro247" required />
+            <input type="text" id="gh-owner" required />
           </label>
           <label>
             Repository Name
-            <input type="text" id="gh-repo" placeholder="e.g. omni-chat" required />
+            <input type="text" id="gh-repo" required />
           </label>
           <label>
             Branch
@@ -1335,11 +761,11 @@
             <input type="text" id="gh-path" value="db.json" required />
           </label>
           <label>
-            GitHub Personal Access Token (stored in your browser only)
+            GitHub Personal Access Token
             <input type="password" id="gh-token" placeholder="github_pat_..." required />
           </label>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="submit" class="btn-nebula" style="flex:1;">Connect &amp; Sync Now</button>
+            <button type="submit" id="btn-gh-save" class="btn-nebula" style="flex:1;">Save &amp; Sync</button>
             <button type="button" id="btn-gh-pull" class="btn-glass">Pull Latest</button>
             <button type="button" id="btn-gh-disconnect" class="btn-danger">Disconnect</button>
           </div>
@@ -1347,7 +773,6 @@
       </div>
     </div>
 
-    <!-- Rules Modal -->
     <div id="modal-rules" class="modal modal-wide hidden" role="dialog" aria-modal="true">
       <div class="modal-header">
         <h3>📜 Omni Chat Rules, Ranks &amp; Commands</h3>
@@ -1367,22 +792,22 @@
             </ul>
           </div>
           <div class="rule-card">
-            <h4>⚡ Commands (All Ranks Above VIP)</h4>
+            <h4>⚡ Commands</h4>
             <ul>
               <li><span class="rank-badge rank-rips">RIPs+</span> <code>/cmds</code>, <code>/help</code>, <code>/whois &lt;user&gt;</code>, <code>/me &lt;action&gt;</code>, <code>/legacy</code>, <code>/staff</code></li>
-              <li><span class="rank-badge rank-moderator">Moderator+</span> <code>/promote &lt;user&gt;</code> (Member→VIP), <code>/demote &lt;user&gt;</code> (VIP→Member), <code>/modlist</code></li>
-              <li><span class="rank-badge rank-admin">Admin+</span> <code>/promote &lt;user&gt; [VIP|Moderator]</code>, <code>/demote &lt;user&gt; [Member|VIP]</code>, <code>/warn &lt;user&gt; [reason]</code>, <code>/modlog</code></li>
-              <li><span class="rank-badge rank-owner">Owner</span> <code>/setrank &lt;user&gt; &lt;rank&gt;</code>, <code>/newchat &lt;name&gt; [topic]</code>, <code>/delchat &lt;name&gt;</code>, <code>/mute &lt;user&gt; [5m|1h|24h|forever]</code>, <code>/unmute &lt;user&gt;</code>, <code>/ban &lt;user&gt; [reason]</code>, <code>/unban &lt;user&gt;</code>, <code>/clear</code>, <code>/checkinactive</code></li>
+              <li><span class="rank-badge rank-moderator">Moderator+</span> <code>/promote &lt;user&gt;</code>, <code>/demote &lt;user&gt;</code>, <code>/modlist</code></li>
+              <li><span class="rank-badge rank-admin">Admin+</span> <code>/warn &lt;user&gt; [reason]</code>, <code>/modlog</code></li>
+              <li><span class="rank-badge rank-owner">Owner</span> <code>/setrank</code>, <code>/newchat</code>, <code>/delchat</code>, <code>/mute</code>, <code>/unmute</code>, <code>/ban</code>, <code>/unban</code>, <code>/clear</code>, <code>/checkinactive</code></li>
             </ul>
           </div>
           <div class="rule-card">
-            <h4>🛡️ Strictly Enforced Rules</h4>
+            <h4>🛡️ Rules</h4>
             <ul>
-              <li><strong>One account per name:</strong> Unique usernames (case-insensitive); new accounts start as <strong>Member</strong>.</li>
-              <li><strong>No racism:</strong> Racist slurs &amp; hate speech are blocked automatically.</li>
-              <li><strong>No chocolate meme:</strong> <em>"chocolate chunker wunker bunkers now with even bigger chunks of chocolate chunks"</em> is blocked.</li>
-              <li><strong>Picture rules:</strong> Public chats require <strong>VIP+</strong>; DMs allow all ranks.</li>
-              <li><strong>30-day inactivity:</strong> Inactive accounts are demoted after 30 days, except <strong>Owner</strong> and <strong>RIPs</strong>.</li>
+              <li><strong>One account per name:</strong> Unique usernames; new accounts start as <strong>Member</strong>.</li>
+              <li><strong>No racism or hate speech.</strong></li>
+              <li><strong>No chocolate chunker meme.</strong></li>
+              <li><strong>Pictures:</strong> Public chats require <strong>VIP+</strong>; DMs allow all ranks.</li>
+              <li><strong>30-day inactivity demotion</strong> (except <strong>Owner</strong> and <strong>RIPs</strong>).</li>
               <li><strong>No banned brainrot:</strong> <code>triple t</code>, <code>bombordini</code>, <code>balerini</code>, <code>tralaleo</code>, <code>bananini</code>.</li>
             </ul>
           </div>
@@ -1459,40 +884,27 @@
 
   <script>
     (() => {
+      // Set LOCK_SYNC_FOR_OTHERS = true so only an Owner can edit or disconnect sync settings.
+      const LOCK_SYNC_FOR_OTHERS = true;
+
+      // Default shared sync config applied automatically on load (including inside iframes).
+      // Keep token blank in public source files and set it once via Owner login on your site.
+      const DEFAULT_GH_CONFIG = {
+        owner: "xblRoRo247",
+        repo: "omni-chat",
+        branch: "main",
+        path: "db.json",
+        token: ""
+      };
+
       const STORAGE_KEY = "omni_chat_singlefile_v1";
       const SESSION_KEY = "omni_chat_session_v1";
       const GH_CONFIG_KEY = "omni_chat_github_cfg_v1";
 
-      const RANK_LEVEL = {
-        Member: 0,
-        VIP: 1,
-        RIPs: 2,
-        Moderator: 3,
-        Admin: 4,
-        Owner: 5
-      };
-
+      const RANK_LEVEL = { Member: 0, VIP: 1, RIPs: 2, Moderator: 3, Admin: 4, Owner: 5 };
       const ALL_RANKS = ["Member", "VIP", "RIPs", "Moderator", "Admin", "Owner"];
-
-      const BANNED_BRAINROT = [
-        "triple t",
-        "bombordini",
-        "balerini",
-        "tralaleo",
-        "bananini"
-      ];
-
-      const RACIST_TERMS = [
-        "nigger",
-        "nigga",
-        "chink",
-        "spic",
-        "kike",
-        "wetback",
-        "coon",
-        "gook",
-        "raghead"
-      ];
+      const BANNED_BRAINROT = ["triple t", "bombordini", "balerini", "tralaleo", "bananini"];
+      const RACIST_TERMS = ["nigger", "nigga", "chink", "spic", "kike", "wetback", "coon", "gook", "raghead"];
 
       const COSMIC_STICKERS = [
         {
@@ -1593,9 +1005,7 @@
         if (!data.channels) data.channels = defaultState().channels;
         if (!data.messages) data.messages = {};
         if (!data.modLog) data.modLog = [];
-        if (data.users.nova_owner) {
-          delete data.users.nova_owner;
-        }
+        if (data.users.nova_owner) delete data.users.nova_owner;
         const owners = createConfiguredOwners(now);
         for (const [uname, def] of Object.entries(owners)) {
           const existingKey = Object.keys(data.users).find(k => k.toLowerCase() === uname.toLowerCase());
@@ -1608,37 +1018,38 @@
         return data;
       }
 
-      // GitHub Sync Engine
-      let ghConfig = loadGhConfig();
-      let ghFileSha = null;
-      let ghSyncState = ghConfig ? "connecting" : "local";
-      let ghIsPushing = false;
-      let ghPendingPush = false;
-
       function loadGhConfig() {
         try {
           const raw = localStorage.getItem(GH_CONFIG_KEY);
-          if (!raw) return null;
-          const cfg = JSON.parse(raw);
-          if (!cfg.owner || !cfg.repo || !cfg.token) return null;
+          const saved = raw ? JSON.parse(raw) : {};
           return {
-            owner: cfg.owner.trim(),
-            repo: cfg.repo.trim(),
-            branch: (cfg.branch || "main").trim(),
-            path: (cfg.path || "db.json").trim().replace(/^\/+/, ""),
-            token: cfg.token.trim()
+            owner: (saved.owner || DEFAULT_GH_CONFIG.owner).trim(),
+            repo: (saved.repo || DEFAULT_GH_CONFIG.repo).trim(),
+            branch: (saved.branch || DEFAULT_GH_CONFIG.branch).trim() || "main",
+            path: (saved.path || DEFAULT_GH_CONFIG.path).trim().replace(/^\/+/, "") || "db.json",
+            token: (saved.token || DEFAULT_GH_CONFIG.token).trim()
           };
         } catch {
-          return null;
+          return { ...DEFAULT_GH_CONFIG };
         }
+      }
+
+      let ghConfig = loadGhConfig();
+      let ghFileSha = null;
+      let ghSyncState = (ghConfig.owner && ghConfig.repo && ghConfig.token) ? "connecting" : "locked";
+      let ghIsPushing = false;
+      let ghPendingPush = false;
+
+      function canCurrentUserEditSync() {
+        if (!LOCK_SYNC_FOR_OTHERS) return true;
+        const me = getMe();
+        return Boolean(me && me.rank === "Owner");
       }
 
       function encodeBase64Utf8(str) {
         const bytes = new TextEncoder().encode(str);
         let bin = "";
-        for (let i = 0; i < bytes.length; i++) {
-          bin += String.fromCharCode(bytes[i]);
-        }
+        for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
         return btoa(bin);
       }
 
@@ -1646,9 +1057,7 @@
         const clean = b64.replace(/\s+/g, "");
         const bin = atob(clean);
         const bytes = new Uint8Array(bin.length);
-        for (let i = 0; i < bin.length; i++) {
-          bytes[i] = bin.charCodeAt(i);
-        }
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
         return new TextDecoder().decode(bytes);
       }
 
@@ -1658,12 +1067,13 @@
       }
 
       function ghHeaders() {
-        return {
+        const headers = {
           "Accept": "application/vnd.github+json",
-          "Authorization": `Bearer ${ghConfig.token}`,
           "X-GitHub-Api-Version": "2022-11-28",
           "Content-Type": "application/json"
         };
+        if (ghConfig.token) headers["Authorization"] = `Bearer ${ghConfig.token}`;
+        return headers;
       }
 
       function updateGhStatusUI() {
@@ -1671,34 +1081,29 @@
         const authDot = document.getElementById("auth-sync-dot");
         const headerPill = document.getElementById("gh-header-pill");
         const modalStatus = document.getElementById("gh-modal-status");
-
-        if (!ghConfig) {
-          if (authDot) authDot.className = "sync-dot";
-          if (authStatus) authStatus.innerHTML = `<span class="sync-dot"></span>Local Storage Mode`;
-          if (headerPill) headerPill.textContent = "☁️ Local Mode";
-          if (modalStatus) modalStatus.textContent = "Not connected (using browser localStorage)";
-          return;
-        }
-
         const repoLabel = `${ghConfig.owner}/${ghConfig.repo}`;
+
         if (ghSyncState === "connected") {
-          if (authStatus) authStatus.innerHTML = `<span class="sync-dot connected"></span>GitHub: ${escapeHTML(repoLabel)}`;
-          if (headerPill) headerPill.textContent = `☁️ GitHub Live`;
+          if (authStatus) authStatus.innerHTML = `<span class="sync-dot connected"></span>Sync Active (${escapeHTML(repoLabel)})`;
+          if (headerPill) headerPill.textContent = "🔒 Sync Active";
           if (modalStatus) modalStatus.textContent = `Connected to ${repoLabel} (${ghConfig.branch}/${ghConfig.path})`;
         } else if (ghSyncState === "error") {
-          if (authStatus) authStatus.innerHTML = `<span class="sync-dot error"></span>GitHub Error (${escapeHTML(repoLabel)})`;
-          if (headerPill) headerPill.textContent = "⚠️ Sync Error";
-          if (modalStatus) modalStatus.textContent = `Sync error on ${repoLabel} — check repo name & token permissions`;
-        } else {
-          if (authStatus) authStatus.innerHTML = `<span class="sync-dot"></span>Connecting ${escapeHTML(repoLabel)}...`;
-          if (headerPill) headerPill.textContent = "☁️ Syncing...";
+          if (authStatus) authStatus.innerHTML = `<span class="sync-dot error"></span>Sync Error (${escapeHTML(repoLabel)})`;
+          if (headerPill) headerPill.textContent = "🔒 Sync Error";
+          if (modalStatus) modalStatus.textContent = `Sync error on ${repoLabel}`;
+        } else if (ghSyncState === "connecting") {
+          if (authStatus) authStatus.innerHTML = `<span class="sync-dot"></span>Syncing ${escapeHTML(repoLabel)}...`;
+          if (headerPill) headerPill.textContent = "🔒 Syncing...";
           if (modalStatus) modalStatus.textContent = `Connecting to ${repoLabel}...`;
+        } else {
+          if (authStatus) authStatus.innerHTML = `<span class="sync-dot"></span>Locked (${escapeHTML(repoLabel)})`;
+          if (headerPill) headerPill.textContent = "🔒 Sync Locked";
+          if (modalStatus) modalStatus.textContent = `Target: ${repoLabel} (${ghConfig.branch}/${ghConfig.path}) — Owner token required to write`;
         }
       }
 
       function mergeStates(remote, local) {
         const merged = ensureOwners(JSON.parse(JSON.stringify(remote)));
-        // Preserve local user online/lastActive updates and any newly created local records
         for (const [uname, uObj] of Object.entries(local.users || {})) {
           if (!merged.users[uname]) {
             merged.users[uname] = uObj;
@@ -1711,21 +1116,23 @@
       }
 
       async function pullFromGitHub(silent = true) {
-        if (!ghConfig) return false;
+        if (!ghConfig.owner || !ghConfig.repo) return false;
         try {
           const url = `${ghApiUrl()}?ref=${encodeURIComponent(ghConfig.branch)}&_t=${Date.now()}`;
           const res = await fetch(url, { headers: ghHeaders() });
 
           if (res.status === 404) {
             ghFileSha = null;
-            await pushToGitHub(true);
+            if (ghConfig.token) await pushToGitHub(true);
             return true;
           }
 
           if (!res.ok) {
-            ghSyncState = "error";
-            updateGhStatusUI();
-            if (!silent) toast(`GitHub pull failed (${res.status}). Check repo & token.`);
+            if (ghConfig.token) {
+              ghSyncState = "error";
+              updateGhStatusUI();
+            }
+            if (!silent) toast(`GitHub pull failed (${res.status}).`);
             return false;
           }
 
@@ -1734,21 +1141,23 @@
           const decoded = JSON.parse(decodeBase64Utf8(payload.content));
           state = mergeStates(decoded, state);
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-          ghSyncState = "connected";
+          ghSyncState = ghConfig.token ? "connected" : "locked";
           updateGhStatusUI();
           renderAll();
-          if (!silent) toast("Synced latest data from GitHub!");
+          if (!silent) toast("Synced latest data!");
           return true;
-        } catch (err) {
-          ghSyncState = "error";
-          updateGhStatusUI();
-          if (!silent) toast("Network error reaching GitHub API.");
+        } catch {
+          if (ghConfig.token) {
+            ghSyncState = "error";
+            updateGhStatusUI();
+          }
+          if (!silent) toast("Network error reaching GitHub.");
           return false;
         }
       }
 
       async function pushToGitHub(isRetry = false) {
-        if (!ghConfig) return;
+        if (!ghConfig.owner || !ghConfig.repo || !ghConfig.token) return;
         if (ghIsPushing && !isRetry) {
           ghPendingPush = true;
           return;
@@ -1770,7 +1179,6 @@
           });
 
           if (res.status === 409 && !isRetry) {
-            // SHA conflict: fetch latest remote SHA, merge, and retry once
             const latestRes = await fetch(`${ghApiUrl()}?ref=${encodeURIComponent(ghConfig.branch)}&_t=${Date.now()}`, {
               headers: ghHeaders()
             });
@@ -1778,7 +1186,6 @@
               const latestPayload = await latestRes.json();
               ghFileSha = latestPayload.sha;
               const remoteData = JSON.parse(decodeBase64Utf8(latestPayload.content));
-              // Merge messages by ID so neither message is lost
               for (const [cid, msgs] of Object.entries(remoteData.messages || {})) {
                 const localMsgs = state.messages[cid] || [];
                 const seen = new Set(localMsgs.map(m => m.id));
@@ -1802,9 +1209,7 @@
           }
 
           const result = await res.json();
-          if (result.content && result.content.sha) {
-            ghFileSha = result.content.sha;
-          }
+          if (result.content && result.content.sha) ghFileSha = result.content.sha;
           ghSyncState = "connected";
           updateGhStatusUI();
         } catch {
@@ -1841,7 +1246,7 @@
 
       function saveState(syncRemote = true) {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        if (syncRemote && ghConfig) {
+        if (syncRemote && ghConfig.token) {
           pushToGitHub(false);
         }
       }
@@ -1930,15 +1335,11 @@
           return "Blocked: Chocolate chunker meme is not allowed.";
         }
         for (const term of BANNED_BRAINROT) {
-          if (lower.includes(term)) {
-            return `Blocked: Banned brainrot term ("${term}") is not allowed.`;
-          }
+          if (lower.includes(term)) return `Blocked: Banned brainrot term ("${term}") is not allowed.`;
         }
         for (const term of RACIST_TERMS) {
           const re = new RegExp(`\\b${term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i");
-          if (re.test(lower)) {
-            return "Blocked: Racism and hate speech are not allowed.";
-          }
+          if (re.test(lower)) return "Blocked: Racism and hate speech are not allowed.";
         }
         if (pendingAttachment && !isDM && RANK_LEVEL[user.rank] < RANK_LEVEL.VIP) {
           return "Only VIP and above can send pictures in public chats. You can still send pictures in DMs!";
@@ -1953,15 +1354,12 @@
         { cmd: "/me", syntax: "/me <action>", minRank: "RIPs", desc: "Perform an action message" },
         { cmd: "/legacy", syntax: "/legacy", minRank: "RIPs", desc: "View RIPs & inactivity immunity info" },
         { cmd: "/staff", syntax: "/staff", minRank: "RIPs", desc: "List VIP+, RIPs, Moderators, Admins & Owner" },
-
         { cmd: "/promote", syntax: "/promote <user> [VIP|Moderator]", minRank: "Moderator", desc: "Promote Member→VIP (Mod) or up to Mod (Admin)" },
         { cmd: "/demote", syntax: "/demote <user> [Member|VIP]", minRank: "Moderator", desc: "Demote VIP→Member (Mod) or Mod/VIP (Admin)" },
         { cmd: "/modlist", syntax: "/modlist", minRank: "Moderator", desc: "List active Moderators & Admins" },
-
         { cmd: "/warn", syntax: "/warn <user> [reason]", minRank: "Admin", desc: "Issue a warning to a user" },
         { cmd: "/modlog", syntax: "/modlog", minRank: "Admin", desc: "View recent moderation actions" },
-
-        { cmd: "/setrank", syntax: "/setrank <user> <Member|VIP|RIPs|Moderator|Admin|Owner>", minRank: "Owner", desc: "Set any user's rank directly" },
+        { cmd: "/setrank", syntax: "/setrank <user> <rank>", minRank: "Owner", desc: "Set any user's rank directly" },
         { cmd: "/newchat", syntax: "/newchat <name> [topic]", minRank: "Owner", desc: "Create a permanent chat channel" },
         { cmd: "/delchat", syntax: "/delchat <name>", minRank: "Owner", desc: "Delete a custom permanent chat" },
         { cmd: "/mute", syntax: "/mute <user> [5m|1h|24h|forever]", minRank: "Owner", desc: "Mute a user" },
@@ -1996,7 +1394,6 @@
         const parts = rawInput.trim().split(/\s+/);
         const cmdName = parts[0].toLowerCase();
         const args = parts.slice(1);
-
         const def = COMMANDS.find(c => c.cmd === cmdName);
         if (!def) {
           appendSystemMessage(activeChatId, `Unknown command "${cmdName}". Type /cmds to see available commands.`);
@@ -2004,127 +1401,71 @@
           renderMessages(me);
           return;
         }
-
         if (RANK_LEVEL[me.rank] < RANK_LEVEL[def.minRank]) {
-          appendSystemMessage(
-            activeChatId,
-            `Permission denied: ${cmdName} requires ${def.minRank} or higher (your rank is ${me.rank}).`
-          );
+          appendSystemMessage(activeChatId, `Permission denied: ${cmdName} requires ${def.minRank} or higher (your rank is ${me.rank}).`);
           saveState(true);
           renderMessages(me);
           return;
         }
 
         const now = Date.now();
-
         switch (cmdName) {
           case "/cmds":
           case "/help": {
             const allowed = COMMANDS.filter(c => RANK_LEVEL[me.rank] >= RANK_LEVEL[c.minRank]);
-            const lines = allowed.map(c => `${c.syntax} [${c.minRank}] — ${c.desc}`).join("\n");
-            appendSystemMessage(activeChatId, `Commands for ${me.rank}:\n${lines}`);
+            appendSystemMessage(activeChatId, `Commands for ${me.rank}:\n` + allowed.map(c => `${c.syntax} [${c.minRank}] — ${c.desc}`).join("\n"));
             break;
           }
-
           case "/whois": {
             const target = getUser(args[0]);
-            if (!target) {
-              appendSystemMessage(activeChatId, `User "${args[0] || ""}" not found.`);
-              break;
-            }
+            if (!target) { appendSystemMessage(activeChatId, `User "${args[0] || ""}" not found.`); break; }
             const muted = target.mutedUntil && target.mutedUntil > now ? `Muted until ${formatTime(target.mutedUntil)}` : "Not muted";
             const status = target.banned ? `Banned (${target.banReason || "no reason"})` : muted;
-            appendSystemMessage(
-              activeChatId,
-              `Whois ${target.username}: Rank=${target.rank}, Online=${target.online ? "Yes" : "No"}, Status=${status}, Warnings=${(target.warnings || []).length}`
-            );
+            appendSystemMessage(activeChatId, `Whois ${target.username}: Rank=${target.rank}, Online=${target.online ? "Yes" : "No"}, Status=${status}, Warnings=${(target.warnings || []).length}`);
             break;
           }
-
           case "/me": {
             const actionText = args.join(" ").trim();
-            if (!actionText) {
-              appendSystemMessage(activeChatId, "Usage: /me <action>");
-              break;
-            }
+            if (!actionText) { appendSystemMessage(activeChatId, "Usage: /me <action>"); break; }
             if (!state.messages[activeChatId]) state.messages[activeChatId] = [];
-            state.messages[activeChatId].push({
-              id: "m_" + Math.random().toString(36).slice(2, 9),
-              type: "action",
-              author: me.username,
-              rank: me.rank,
-              text: `* ${me.username} ${actionText}`,
-              timestamp: now
-            });
+            state.messages[activeChatId].push({ id: "m_" + Math.random().toString(36).slice(2, 9), type: "action", author: me.username, rank: me.rank, text: `* ${me.username} ${actionText}`, timestamp: now });
             break;
           }
-
           case "/legacy": {
             const ripsUsers = Object.values(state.users).filter(u => u.rank === "RIPs").map(u => u.username);
-            appendSystemMessage(
-              activeChatId,
-              `Legacy / RIPs info: RIPs and Owner are immune to 30-day inactivity demotion. Current RIPs: ${ripsUsers.length ? ripsUsers.join(", ") : "None yet"}.`
-            );
+            appendSystemMessage(activeChatId, `Legacy / RIPs info: RIPs and Owner are immune to 30-day inactivity demotion. Current RIPs: ${ripsUsers.length ? ripsUsers.join(", ") : "None yet"}.`);
             break;
           }
-
           case "/staff": {
-            const staff = Object.values(state.users)
-              .filter(u => RANK_LEVEL[u.rank] >= RANK_LEVEL.VIP)
-              .sort((a, b) => RANK_LEVEL[b.rank] - RANK_LEVEL[a.rank])
-              .map(u => `${u.username} (${u.rank})`);
+            const staff = Object.values(state.users).filter(u => RANK_LEVEL[u.rank] >= RANK_LEVEL.VIP).sort((a, b) => RANK_LEVEL[b.rank] - RANK_LEVEL[a.rank]).map(u => `${u.username} (${u.rank})`);
             appendSystemMessage(activeChatId, `VIP & Above (${staff.length}): ${staff.join(", ") || "None"}`);
             break;
           }
-
           case "/modlist": {
-            const mods = Object.values(state.users)
-              .filter(u => RANK_LEVEL[u.rank] >= RANK_LEVEL.Moderator)
-              .sort((a, b) => RANK_LEVEL[b.rank] - RANK_LEVEL[a.rank])
-              .map(u => `${u.username} [${u.rank}]`);
+            const mods = Object.values(state.users).filter(u => RANK_LEVEL[u.rank] >= RANK_LEVEL.Moderator).sort((a, b) => RANK_LEVEL[b.rank] - RANK_LEVEL[a.rank]).map(u => `${u.username} [${u.rank}]`);
             appendSystemMessage(activeChatId, `Moderators & Above: ${mods.join(", ") || "None"}`);
             break;
           }
-
           case "/promote": {
             const target = getUser(args[0]);
-            if (!target) {
-              appendSystemMessage(activeChatId, "Usage: /promote <username> [rank]");
-              break;
-            }
-            if (target.username === me.username) {
-              appendSystemMessage(activeChatId, "You cannot promote yourself.");
-              break;
-            }
-
+            if (!target || target.username === me.username) { appendSystemMessage(activeChatId, "Invalid target user."); break; }
             if (me.rank === "Moderator") {
-              if (target.rank !== "Member") {
-                appendSystemMessage(activeChatId, "Moderators can only promote Members to VIP.");
-                break;
-              }
+              if (target.rank !== "Member") { appendSystemMessage(activeChatId, "Moderators can only promote Members to VIP."); break; }
               target.rank = "VIP";
               appendSystemMessage(activeChatId, `${me.username} promoted ${target.username} from Member to VIP.`);
               logModAction(me.username, `Promoted ${target.username} to VIP`);
             } else if (me.rank === "Admin") {
               const requested = args[1] ? ALL_RANKS.find(r => r.toLowerCase() === args[1].toLowerCase()) : null;
               const desiredRank = requested || (target.rank === "Member" ? "VIP" : "Moderator");
-              if (!["VIP", "Moderator"].includes(desiredRank) || RANK_LEVEL[target.rank] >= RANK_LEVEL.Moderator) {
-                appendSystemMessage(activeChatId, "Admins can promote up to Moderator (VIP or Moderator only).");
-                break;
-              }
+              if (!["VIP", "Moderator"].includes(desiredRank) || RANK_LEVEL[target.rank] >= RANK_LEVEL.Moderator) { appendSystemMessage(activeChatId, "Admins can promote up to Moderator."); break; }
               const prev = target.rank;
               target.rank = desiredRank;
               appendSystemMessage(activeChatId, `${me.username} promoted ${target.username} (${prev} → ${desiredRank}).`);
               logModAction(me.username, `Promoted ${target.username} from ${prev} to ${desiredRank}`);
             } else if (me.rank === "Owner") {
               const idx = ALL_RANKS.indexOf(target.rank);
-              const nextRank = args[1]
-                ? ALL_RANKS.find(r => r.toLowerCase() === args[1].toLowerCase())
-                : ALL_RANKS[Math.min(idx + 1, ALL_RANKS.length - 1)];
-              if (!nextRank || RANK_LEVEL[nextRank] <= RANK_LEVEL[target.rank]) {
-                appendSystemMessage(activeChatId, "Specify a higher rank or leave blank to step up one rank.");
-                break;
-              }
+              const nextRank = args[1] ? ALL_RANKS.find(r => r.toLowerCase() === args[1].toLowerCase()) : ALL_RANKS[Math.min(idx + 1, ALL_RANKS.length - 1)];
+              if (!nextRank || RANK_LEVEL[nextRank] <= RANK_LEVEL[target.rank]) { appendSystemMessage(activeChatId, "Specify a higher rank."); break; }
               const prev = target.rank;
               target.rank = nextRank;
               appendSystemMessage(activeChatId, `👑 ${me.username} promoted ${target.username} (${prev} → ${nextRank}).`);
@@ -2132,54 +1473,28 @@
             }
             break;
           }
-
           case "/demote": {
             const target = getUser(args[0]);
-            if (!target) {
-              appendSystemMessage(activeChatId, "Usage: /demote <username> [rank]");
-              break;
-            }
-            if (target.username === me.username) {
-              appendSystemMessage(activeChatId, "You cannot demote yourself.");
-              break;
-            }
-            if (target.rank === "Owner" && me.rank !== "Owner") {
-              appendSystemMessage(activeChatId, "Cannot demote Owner.");
-              break;
-            }
-
+            if (!target || target.username === me.username) { appendSystemMessage(activeChatId, "Invalid target user."); break; }
+            if (target.rank === "Owner" && me.rank !== "Owner") { appendSystemMessage(activeChatId, "Cannot demote Owner."); break; }
             if (me.rank === "Moderator") {
-              if (target.rank !== "VIP") {
-                appendSystemMessage(activeChatId, "Moderators can only demote VIPs to Member.");
-                break;
-              }
+              if (target.rank !== "VIP") { appendSystemMessage(activeChatId, "Moderators can only demote VIPs to Member."); break; }
               target.rank = "Member";
               appendSystemMessage(activeChatId, `${me.username} demoted ${target.username} from VIP to Member.`);
               logModAction(me.username, `Demoted ${target.username} from VIP to Member`);
             } else if (me.rank === "Admin") {
-              if (!["VIP", "Moderator"].includes(target.rank)) {
-                appendSystemMessage(activeChatId, "Admins can only demote Moderators or VIPs.");
-                break;
-              }
+              if (!["VIP", "Moderator"].includes(target.rank)) { appendSystemMessage(activeChatId, "Admins can only demote Moderators or VIPs."); break; }
               const requested = args[1] ? ALL_RANKS.find(r => r.toLowerCase() === args[1].toLowerCase()) : null;
               const nextRank = requested || (target.rank === "Moderator" ? "VIP" : "Member");
-              if (!["VIP", "Member"].includes(nextRank) || RANK_LEVEL[nextRank] >= RANK_LEVEL[target.rank]) {
-                appendSystemMessage(activeChatId, "Choose a lower rank (VIP or Member).");
-                break;
-              }
+              if (!["VIP", "Member"].includes(nextRank) || RANK_LEVEL[nextRank] >= RANK_LEVEL[target.rank]) { appendSystemMessage(activeChatId, "Choose a lower rank."); break; }
               const prev = target.rank;
               target.rank = nextRank;
               appendSystemMessage(activeChatId, `${me.username} demoted ${target.username} (${prev} → ${nextRank}).`);
               logModAction(me.username, `Demoted ${target.username} from ${prev} to ${nextRank}`);
             } else if (me.rank === "Owner") {
               const idx = ALL_RANKS.indexOf(target.rank);
-              const nextRank = args[1]
-                ? ALL_RANKS.find(r => r.toLowerCase() === args[1].toLowerCase())
-                : ALL_RANKS[Math.max(idx - 1, 0)];
-              if (!nextRank || RANK_LEVEL[nextRank] >= RANK_LEVEL[target.rank]) {
-                appendSystemMessage(activeChatId, "Specify a lower rank or leave blank to step down one rank.");
-                break;
-              }
+              const nextRank = args[1] ? ALL_RANKS.find(r => r.toLowerCase() === args[1].toLowerCase()) : ALL_RANKS[Math.max(idx - 1, 0)];
+              if (!nextRank || RANK_LEVEL[nextRank] >= RANK_LEVEL[target.rank]) { appendSystemMessage(activeChatId, "Specify a lower rank."); break; }
               const prev = target.rank;
               target.rank = nextRank;
               appendSystemMessage(activeChatId, `👑 ${me.username} demoted ${target.username} (${prev} → ${nextRank}).`);
@@ -2187,13 +1502,9 @@
             }
             break;
           }
-
           case "/warn": {
             const target = getUser(args[0]);
-            if (!target) {
-              appendSystemMessage(activeChatId, "Usage: /warn <username> [reason]");
-              break;
-            }
+            if (!target) { appendSystemMessage(activeChatId, "Usage: /warn <username> [reason]"); break; }
             const reason = args.slice(1).join(" ").trim() || "Rule violation";
             target.warnings = target.warnings || [];
             target.warnings.push({ by: me.username, reason, at: now });
@@ -2201,37 +1512,24 @@
             logModAction(me.username, `Warned ${target.username}: ${reason}`);
             break;
           }
-
           case "/modlog": {
             const entries = state.modLog.slice(0, 8).map(l => `[${formatTime(l.timestamp)}] ${l.text}`);
             appendSystemMessage(activeChatId, `Recent Mod Log:\n${entries.join("\n") || "No entries."}`);
             break;
           }
-
           case "/setrank": {
             const target = getUser(args[0]);
             const newRank = args[1] ? ALL_RANKS.find(r => r.toLowerCase() === args[1].toLowerCase()) : null;
-            if (!target || !newRank) {
-              appendSystemMessage(activeChatId, `Usage: /setrank <user> <${ALL_RANKS.join("|")}>`);
-              break;
-            }
+            if (!target || !newRank) { appendSystemMessage(activeChatId, `Usage: /setrank <user> <${ALL_RANKS.join("|")}>`); break; }
             const prev = target.rank;
             target.rank = newRank;
             appendSystemMessage(activeChatId, `👑 ${me.username} set ${target.username}'s rank: ${prev} → ${newRank}.`);
             logModAction(me.username, `Set ${target.username} rank ${prev} → ${newRank}`);
             break;
           }
-
           case "/newchat": {
             const rawName = (args[0] || "").toLowerCase().replace(/[^a-z0-9-_]/g, "");
-            if (!rawName) {
-              appendSystemMessage(activeChatId, "Usage: /newchat <channel-name> [topic]");
-              break;
-            }
-            if (state.channels.some(c => c.id === rawName)) {
-              appendSystemMessage(activeChatId, `Channel #${rawName} already exists.`);
-              break;
-            }
+            if (!rawName || state.channels.some(c => c.id === rawName)) { appendSystemMessage(activeChatId, "Invalid or duplicate channel name."); break; }
             const topic = args.slice(1).join(" ").trim() || "Permanent chat created by Owner.";
             state.channels.push({ id: rawName, name: rawName, icon: "✨", topic, permanent: true });
             state.messages["ch_" + rawName] = [];
@@ -2239,18 +1537,11 @@
             logModAction(me.username, `Created channel #${rawName}`);
             break;
           }
-
           case "/delchat": {
             const targetName = (args[0] || "").toLowerCase().replace(/^#/, "");
-            if (!targetName || targetName === "general") {
-              appendSystemMessage(activeChatId, "Specify a custom channel to delete (#general cannot be deleted).");
-              break;
-            }
+            if (!targetName || targetName === "general") { appendSystemMessage(activeChatId, "Cannot delete #general."); break; }
             const idx = state.channels.findIndex(c => c.id === targetName);
-            if (idx === -1) {
-              appendSystemMessage(activeChatId, `Channel #${targetName} not found.`);
-              break;
-            }
+            if (idx === -1) { appendSystemMessage(activeChatId, `Channel #${targetName} not found.`); break; }
             state.channels.splice(idx, 1);
             delete state.messages["ch_" + targetName];
             if (activeChatId === "ch_" + targetName) activeChatId = "ch_general";
@@ -2258,50 +1549,27 @@
             logModAction(me.username, `Deleted channel #${targetName}`);
             break;
           }
-
           case "/mute": {
             const target = getUser(args[0]);
-            if (!target) {
-              appendSystemMessage(activeChatId, "Usage: /mute <user> [5m|1h|24h|forever]");
-              break;
-            }
-            if (target.username === me.username) {
-              appendSystemMessage(activeChatId, "You cannot mute yourself.");
-              break;
-            }
+            if (!target || target.username === me.username) { appendSystemMessage(activeChatId, "Invalid mute target."); break; }
             const parsed = parseMuteDuration(args[1], now);
-            if (!parsed.valid) {
-              appendSystemMessage(activeChatId, "Invalid mute duration. Use e.g. 5m, 1h, 24h, or forever.");
-              break;
-            }
+            if (!parsed.valid) { appendSystemMessage(activeChatId, "Invalid duration."); break; }
             target.mutedUntil = parsed.until;
             appendSystemMessage(activeChatId, `🔇 ${target.username} muted (${parsed.label}) by ${me.username}.`);
             logModAction(me.username, `Muted ${target.username} (${parsed.label})`);
             break;
           }
-
           case "/unmute": {
             const target = getUser(args[0]);
-            if (!target) {
-              appendSystemMessage(activeChatId, "Usage: /unmute <user>");
-              break;
-            }
+            if (!target) { appendSystemMessage(activeChatId, "Usage: /unmute <user>"); break; }
             target.mutedUntil = null;
             appendSystemMessage(activeChatId, `🔊 ${target.username} unmuted by ${me.username}.`);
             logModAction(me.username, `Unmuted ${target.username}`);
             break;
           }
-
           case "/ban": {
             const target = getUser(args[0]);
-            if (!target) {
-              appendSystemMessage(activeChatId, "Usage: /ban <user> [reason]");
-              break;
-            }
-            if (target.username === me.username) {
-              appendSystemMessage(activeChatId, "You cannot ban yourself.");
-              break;
-            }
+            if (!target || target.username === me.username) { appendSystemMessage(activeChatId, "Invalid ban target."); break; }
             const reason = args.slice(1).join(" ").trim() || "Banned by Owner";
             target.banned = true;
             target.banReason = reason;
@@ -2310,27 +1578,21 @@
             logModAction(me.username, `Banned ${target.username}: ${reason}`);
             break;
           }
-
           case "/unban": {
             const target = getUser(args[0]);
-            if (!target) {
-              appendSystemMessage(activeChatId, "Usage: /unban <user>");
-              break;
-            }
+            if (!target) { appendSystemMessage(activeChatId, "Usage: /unban <user>"); break; }
             target.banned = false;
             target.banReason = "";
             appendSystemMessage(activeChatId, `✅ ${target.username} was unbanned by ${me.username}.`);
             logModAction(me.username, `Unbanned ${target.username}`);
             break;
           }
-
           case "/clear": {
             state.messages[activeChatId] = [];
             appendSystemMessage(activeChatId, `🧹 Chat cleared by ${me.username}.`);
             logModAction(me.username, `Cleared chat ${activeChatId}`);
             break;
           }
-
           case "/checkinactive": {
             const count = runInactivityCheck(false);
             appendSystemMessage(activeChatId, `Checked 30-day inactivity (${count} demoted).`);
@@ -2387,12 +1649,7 @@
           const cid = "ch_" + ch.id;
           const li = document.createElement("li");
           li.className = "nav-item" + (activeChatId === cid ? " active" : "");
-          li.innerHTML = `
-            <span class="nav-item-main">
-              <span>${escapeHTML(ch.icon)}</span>
-              <span class="nav-item-label">${escapeHTML(ch.name)}</span>
-            </span>
-          `;
+          li.innerHTML = `<span class="nav-item-main"><span>${escapeHTML(ch.icon)}</span><span class="nav-item-label">${escapeHTML(ch.name)}</span></span>`;
           li.addEventListener("click", () => {
             activeChatId = cid;
             closeMobileDrawers();
@@ -2423,13 +1680,7 @@
           const did = dmIdFor(me.username, u.username);
           const li = document.createElement("li");
           li.className = "nav-item" + (activeChatId === did ? " active" : "");
-          li.innerHTML = `
-            <span class="nav-item-main">
-              <span>💬</span>
-              <span class="nav-item-label">${escapeHTML(u.username)}</span>
-            </span>
-            ${rankBadgeHTML(u.rank)}
-          `;
+          li.innerHTML = `<span class="nav-item-main"><span>💬</span><span class="nav-item-label">${escapeHTML(u.username)}</span></span>${rankBadgeHTML(u.rank)}`;
           li.addEventListener("click", () => {
             activeChatId = did;
             closeMobileDrawers();
@@ -2447,9 +1698,8 @@
         if (isDM) {
           const partnerSlug = activeChatId.replace("dm_", "").split("__").find(n => n !== me.username.toLowerCase()) || "";
           const partnerUser = getUser(partnerSlug);
-          const partnerLabel = partnerUser ? partnerUser.username : (partnerSlug || "DM");
           document.getElementById("active-chat-icon").textContent = "💬";
-          document.getElementById("active-chat-name").textContent = partnerLabel;
+          document.getElementById("active-chat-name").textContent = partnerUser ? partnerUser.username : (partnerSlug || "DM");
           document.getElementById("active-chat-badge").textContent = "Direct Message";
           document.getElementById("active-chat-topic").textContent = "Private DM — all ranks can send pictures here.";
           picPill.textContent = "📷 Pics Allowed";
@@ -2463,12 +1713,10 @@
             document.getElementById("active-chat-badge").textContent = "Permanent Chat";
             document.getElementById("active-chat-topic").textContent = ch.topic;
           }
-          const canPic = RANK_LEVEL[me.rank] >= RANK_LEVEL.VIP;
-          picPill.textContent = canPic ? "📷 Pics Allowed" : "🔒 Pics: VIP+";
+          picPill.textContent = RANK_LEVEL[me.rank] >= RANK_LEVEL.VIP ? "📷 Pics Allowed" : "🔒 Pics: VIP+";
         }
 
-        const fast = RANK_LEVEL[me.rank] >= RANK_LEVEL.VIP;
-        speedPill.textContent = fast ? "⚡ 1s Cooldown" : "🐢 5s Cooldown";
+        speedPill.textContent = RANK_LEVEL[me.rank] >= RANK_LEVEL.VIP ? "⚡ 1s Cooldown" : "🐢 5s Cooldown";
       }
 
       function renderStatusBanner(me) {
@@ -2534,19 +1782,13 @@
 
           const meta = document.createElement("div");
           meta.className = "msg-meta";
-          meta.innerHTML = `
-            <span class="msg-author">${escapeHTML(m.author)}</span>
-            ${rankBadgeHTML(displayRank)}
-            <span class="msg-time">${formatTime(m.timestamp)}</span>
-          `;
-
+          meta.innerHTML = `<span class="msg-author">${escapeHTML(m.author)}</span>${rankBadgeHTML(displayRank)}<span class="msg-time">${formatTime(m.timestamp)}</span>`;
           meta.querySelector(".msg-author").addEventListener("click", () => openUserModal(m.author));
 
           if (canDeleteAny || (me && me.username === m.author)) {
             const del = document.createElement("button");
             del.className = "msg-del-btn";
             del.type = "button";
-            del.title = "Delete message";
             del.textContent = "✕";
             del.addEventListener("click", () => {
               state.messages[activeChatId] = (state.messages[activeChatId] || []).filter(item => item.id !== m.id);
@@ -2579,50 +1821,56 @@
           feed.appendChild(row);
         });
 
-        if (wasAtBottom) {
-          feed.scrollTop = feed.scrollHeight;
-        }
+        if (wasAtBottom) feed.scrollTop = feed.scrollHeight;
       }
 
       function renderRoster() {
         const roster = document.getElementById("members-roster");
         const all = Object.values(state.users).sort((a, b) => {
           const rDiff = RANK_LEVEL[b.rank] - RANK_LEVEL[a.rank];
-          if (rDiff !== 0) return rDiff;
-          return a.username.localeCompare(b.username);
+          return rDiff !== 0 ? rDiff : a.username.localeCompare(b.username);
         });
-
         document.getElementById("member-count").textContent = String(all.length);
         roster.innerHTML = "";
-
         all.forEach(u => {
           const row = document.createElement("div");
           row.className = "member-row";
-          row.innerHTML = `
-            <div class="member-left">
-              <div class="avatar-wrap" style="width:32px;height:32px;font-size:0.78rem;background:${colorForName(u.username)}">
-                ${escapeHTML(u.username.slice(0, 2).toUpperCase())}
-                <span class="status-dot ${u.online ? "" : "offline"}"></span>
-              </div>
-              <span class="member-name">${escapeHTML(u.username)}</span>
-            </div>
-            ${rankBadgeHTML(u.rank)}
-          `;
+          row.innerHTML = `<div class="member-left"><div class="avatar-wrap" style="width:32px;height:32px;font-size:0.78rem;background:${colorForName(u.username)}">${escapeHTML(u.username.slice(0, 2).toUpperCase())}<span class="status-dot ${u.online ? "" : "offline"}"></span></div><span class="member-name">${escapeHTML(u.username)}</span></div>${rankBadgeHTML(u.rank)}`;
           row.addEventListener("click", () => openUserModal(u.username));
           roster.appendChild(row);
         });
       }
 
-      // GitHub Modal Handlers
       function openGithubModal() {
         updateGhStatusUI();
-        if (ghConfig) {
-          document.getElementById("gh-owner").value = ghConfig.owner;
-          document.getElementById("gh-repo").value = ghConfig.repo;
-          document.getElementById("gh-branch").value = ghConfig.branch;
-          document.getElementById("gh-path").value = ghConfig.path;
-          document.getElementById("gh-token").value = ghConfig.token;
-        }
+        const editable = canCurrentUserEditSync();
+        const ownerInput = document.getElementById("gh-owner");
+        const repoInput = document.getElementById("gh-repo");
+        const branchInput = document.getElementById("gh-branch");
+        const pathInput = document.getElementById("gh-path");
+        const tokenInput = document.getElementById("gh-token");
+        const saveBtn = document.getElementById("btn-gh-save");
+        const disconnectBtn = document.getElementById("btn-gh-disconnect");
+        const lockNote = document.getElementById("gh-lock-note");
+
+        ownerInput.value = ghConfig.owner;
+        repoInput.value = ghConfig.repo;
+        branchInput.value = ghConfig.branch;
+        pathInput.value = ghConfig.path;
+        tokenInput.value = editable ? ghConfig.token : "••••••••••••••••";
+
+        ownerInput.disabled = !editable;
+        repoInput.disabled = !editable;
+        branchInput.disabled = !editable;
+        pathInput.disabled = !editable;
+        tokenInput.disabled = !editable;
+        saveBtn.classList.toggle("hidden", !editable);
+        disconnectBtn.classList.toggle("hidden", !editable);
+
+        lockNote.textContent = editable
+          ? "Owner unlocked: you can update or disconnect sync settings."
+          : "Sync settings are locked. Only an Owner can edit or disconnect sync.";
+
         openModal("modal-github");
       }
 
@@ -2632,6 +1880,10 @@
 
       document.getElementById("gh-config-form").addEventListener("submit", async e => {
         e.preventDefault();
+        if (!canCurrentUserEditSync()) {
+          toast("Sync settings are locked to Owners only.");
+          return;
+        }
         ghConfig = {
           owner: document.getElementById("gh-owner").value.trim(),
           repo: document.getElementById("gh-repo").value.trim(),
@@ -2647,24 +1899,23 @@
       });
 
       document.getElementById("btn-gh-pull").addEventListener("click", async () => {
-        if (!ghConfig) {
-          toast("Save your GitHub settings first.");
-          return;
-        }
         await pullFromGitHub(false);
       });
 
       document.getElementById("btn-gh-disconnect").addEventListener("click", () => {
-        ghConfig = null;
+        if (!canCurrentUserEditSync()) {
+          toast("Sync settings are locked to Owners only.");
+          return;
+        }
+        ghConfig = { ...DEFAULT_GH_CONFIG, token: "" };
         ghFileSha = null;
-        ghSyncState = "local";
+        ghSyncState = "locked";
         localStorage.removeItem(GH_CONFIG_KEY);
         updateGhStatusUI();
-        toast("Disconnected from GitHub. Using local browser storage.");
+        toast("Sync token cleared.");
         closeModals();
       });
 
-      // Auth Handlers
       document.getElementById("tab-login").addEventListener("click", () => {
         document.getElementById("tab-login").classList.add("active");
         document.getElementById("tab-register").classList.remove("active");
@@ -2681,7 +1932,7 @@
 
       document.getElementById("login-form").addEventListener("submit", async e => {
         e.preventDefault();
-        if (ghConfig) await pullFromGitHub(true);
+        await pullFromGitHub(true);
         const uname = document.getElementById("login-username").value.trim();
         const pass = document.getElementById("login-password").value;
         const user = getUser(uname);
@@ -2701,7 +1952,7 @@
 
       document.getElementById("register-form").addEventListener("submit", async e => {
         e.preventDefault();
-        if (ghConfig) await pullFromGitHub(true);
+        await pullFromGitHub(true);
         const uname = document.getElementById("reg-username").value.trim();
         const pass = document.getElementById("reg-password").value;
         const confirmPass = document.getElementById("reg-password-confirm").value;
@@ -2711,15 +1962,11 @@
           return;
         }
         if (getUser(uname)) {
-          toast("That username is already taken. Only one account per username is allowed.");
+          toast("That username is already taken.");
           return;
         }
-        if (pass.length < 4) {
-          toast("Password must be at least 4 characters.");
-          return;
-        }
-        if (pass !== confirmPass) {
-          toast("Passwords do not match.");
+        if (pass.length < 4 || pass !== confirmPass) {
+          toast("Check password length (min 4) and confirmation match.");
           return;
         }
 
@@ -2752,7 +1999,6 @@
         renderAll();
       });
 
-      // Message Sending & Slash Command Autocomplete
       const msgInput = document.getElementById("message-input");
       const cmdBox = document.getElementById("cmd-suggestions");
 
@@ -2765,22 +2011,14 @@
           return;
         }
         const token = val.split(/\s+/)[0].toLowerCase();
-        filteredCmds = COMMANDS.filter(
-          c => RANK_LEVEL[me.rank] >= RANK_LEVEL[c.minRank] && c.cmd.startsWith(token)
-        );
-        if (!filteredCmds.length) {
-          cmdBox.classList.add("hidden");
-          return;
-        }
+        filteredCmds = COMMANDS.filter(c => RANK_LEVEL[me.rank] >= RANK_LEVEL[c.minRank] && c.cmd.startsWith(token));
+        if (!filteredCmds.length) { cmdBox.classList.add("hidden"); return; }
         cmdIndex = Math.min(cmdIndex, filteredCmds.length - 1);
         cmdBox.innerHTML = "";
         filteredCmds.forEach((c, idx) => {
           const item = document.createElement("div");
           item.className = "cmd-item" + (idx === cmdIndex ? " selected" : "");
-          item.innerHTML = `
-            <span><span class="cmd-syntax">${escapeHTML(c.syntax)}</span> ${rankBadgeHTML(c.minRank)}</span>
-            <span class="cmd-desc">${escapeHTML(c.desc)}</span>
-          `;
+          item.innerHTML = `<span><span class="cmd-syntax">${escapeHTML(c.syntax)}</span> ${rankBadgeHTML(c.minRank)}</span><span class="cmd-desc">${escapeHTML(c.desc)}</span>`;
           item.addEventListener("mousedown", e => {
             e.preventDefault();
             msgInput.value = c.cmd + " ";
@@ -2792,49 +2030,24 @@
         cmdBox.classList.remove("hidden");
       }
 
-      msgInput.addEventListener("input", () => {
-        cmdIndex = 0;
-        updateCmdSuggestions();
-      });
-
+      msgInput.addEventListener("input", () => { cmdIndex = 0; updateCmdSuggestions(); });
       msgInput.addEventListener("keydown", e => {
         if (cmdBox.classList.contains("hidden")) return;
-        if (e.key === "ArrowDown") {
-          e.preventDefault();
-          cmdIndex = (cmdIndex + 1) % filteredCmds.length;
-          updateCmdSuggestions();
-        } else if (e.key === "ArrowUp") {
-          e.preventDefault();
-          cmdIndex = (cmdIndex - 1 + filteredCmds.length) % filteredCmds.length;
-          updateCmdSuggestions();
-        } else if (e.key === "Tab" && filteredCmds[cmdIndex]) {
-          e.preventDefault();
-          msgInput.value = filteredCmds[cmdIndex].cmd + " ";
-          cmdBox.classList.add("hidden");
-        }
+        if (e.key === "ArrowDown") { e.preventDefault(); cmdIndex = (cmdIndex + 1) % filteredCmds.length; updateCmdSuggestions(); }
+        else if (e.key === "ArrowUp") { e.preventDefault(); cmdIndex = (cmdIndex - 1 + filteredCmds.length) % filteredCmds.length; updateCmdSuggestions(); }
+        else if (e.key === "Tab" && filteredCmds[cmdIndex]) { e.preventDefault(); msgInput.value = filteredCmds[cmdIndex].cmd + " "; cmdBox.classList.add("hidden"); }
       });
-
-      msgInput.addEventListener("blur", () => {
-        setTimeout(() => cmdBox.classList.add("hidden"), 120);
-      });
+      msgInput.addEventListener("blur", () => setTimeout(() => cmdBox.classList.add("hidden"), 120));
 
       document.getElementById("message-form").addEventListener("submit", e => {
         e.preventDefault();
         const me = getMe();
         if (!me) return;
-
         const now = Date.now();
         me.lastActive = now;
         me.online = true;
-
-        if (me.banned) {
-          toast("Your account is banned.");
-          return;
-        }
-        if (me.mutedUntil && me.mutedUntil > now) {
-          toast(`You are muted until ${formatTime(me.mutedUntil)}.`);
-          return;
-        }
+        if (me.banned) { toast("Your account is banned."); return; }
+        if (me.mutedUntil && me.mutedUntil > now) { toast(`You are muted until ${formatTime(me.mutedUntil)}.`); return; }
 
         const text = msgInput.value.trim();
         if (!text && !pendingAttachment) return;
@@ -2847,19 +2060,13 @@
         }
 
         const cooldownMs = RANK_LEVEL[me.rank] >= RANK_LEVEL.VIP ? 1000 : 5000;
-        const elapsed = now - lastMessageAt;
-        if (elapsed < cooldownMs) {
-          const waitSec = ((cooldownMs - elapsed) / 1000).toFixed(1);
-          toast(`Slow down! Wait ${waitSec}s before sending another message.`);
+        if (now - lastMessageAt < cooldownMs) {
+          toast(`Slow down! Wait ${((cooldownMs - (now - lastMessageAt)) / 1000).toFixed(1)}s.`);
           return;
         }
 
-        const isDM = activeChatId.startsWith("dm_");
-        const ruleErr = checkMessageRules(text, isDM, me);
-        if (ruleErr) {
-          toast(ruleErr);
-          return;
-        }
+        const ruleErr = checkMessageRules(text, activeChatId.startsWith("dm_"), me);
+        if (ruleErr) { toast(ruleErr); return; }
 
         if (!state.messages[activeChatId]) state.messages[activeChatId] = [];
         state.messages[activeChatId].push({
@@ -2878,8 +2085,7 @@
         clearAttachment();
         saveState(true);
         renderMessages(me);
-        const feed = document.getElementById("message-feed");
-        feed.scrollTop = feed.scrollHeight;
+        document.getElementById("message-feed").scrollTop = document.getElementById("message-feed").scrollHeight;
       });
 
       setInterval(() => {
@@ -2897,14 +2103,10 @@
         }
       }, 150);
 
-      // Background GitHub Polling (every 4s when connected)
       setInterval(() => {
-        if (ghConfig && !ghIsPushing && !document.hidden) {
-          pullFromGitHub(true);
-        }
+        if (!ghIsPushing && !document.hidden) pullFromGitHub(true);
       }, 4000);
 
-      // Attachments & Stickers
       function clearAttachment() {
         pendingAttachment = null;
         document.getElementById("image-file-input").value = "";
@@ -2965,25 +2167,12 @@
         openModal("modal-stickers");
       });
 
-      // Modals
       const backdrop = document.getElementById("modal-backdrop");
       const allModals = Array.from(document.querySelectorAll(".modal"));
-
-      function openModal(id) {
-        allModals.forEach(m => m.classList.add("hidden"));
-        document.getElementById(id).classList.remove("hidden");
-        backdrop.classList.remove("hidden");
-      }
-
-      function closeModals() {
-        backdrop.classList.add("hidden");
-        allModals.forEach(m => m.classList.add("hidden"));
-      }
-
+      function openModal(id) { allModals.forEach(m => m.classList.add("hidden")); document.getElementById(id).classList.remove("hidden"); backdrop.classList.remove("hidden"); }
+      function closeModals() { backdrop.classList.add("hidden"); allModals.forEach(m => m.classList.add("hidden")); }
       document.querySelectorAll(".modal-close").forEach(btn => btn.addEventListener("click", closeModals));
-      backdrop.addEventListener("click", e => {
-        if (e.target === backdrop) closeModals();
-      });
+      backdrop.addEventListener("click", e => { if (e.target === backdrop) closeModals(); });
 
       document.getElementById("btn-rules").addEventListener("click", () => openModal("modal-rules"));
       document.getElementById("btn-auth-rules").addEventListener("click", () => openModal("modal-rules"));
@@ -2999,17 +2188,13 @@
             <div class="owner-row"><strong>Warnings:</strong> <span>${(me.warnings || []).length}</span></div>
           </div>
           <form id="change-pass-form" class="stack-form">
-            <label>
-              New Password (min 4 chars)
-              <input type="password" id="new-pass-input" minlength="4" required />
-            </label>
+            <label>New Password (min 4 chars)<input type="password" id="new-pass-input" minlength="4" required /></label>
             <button type="submit" class="btn-nebula">Update Password</button>
           </form>
         `;
         body.querySelector("#change-pass-form").addEventListener("submit", ev => {
           ev.preventDefault();
-          const p = document.getElementById("new-pass-input").value;
-          me.passHash = hashPass(p);
+          me.passHash = hashPass(document.getElementById("new-pass-input").value);
           saveState(true);
           toast("Password updated.");
           closeModals();
@@ -3023,55 +2208,34 @@
         if (!target || !me) return;
         document.getElementById("modal-user-title").textContent = target.username;
         const body = document.getElementById("modal-user-body");
-        body.innerHTML = `
-          <div class="owner-section">
-            <div class="owner-row"><strong>Rank:</strong> ${rankBadgeHTML(target.rank)}</div>
-            <div class="owner-row"><strong>Status:</strong> <span>${target.banned ? "Banned" : (target.online ? "Online" : "Offline")}</span></div>
-            <div class="owner-row"><strong>Warnings:</strong> <span>${(target.warnings || []).length}</span></div>
-          </div>
-        `;
-
+        body.innerHTML = `<div class="owner-section"><div class="owner-row"><strong>Rank:</strong> ${rankBadgeHTML(target.rank)}</div><div class="owner-row"><strong>Status:</strong> <span>${target.banned ? "Banned" : (target.online ? "Online" : "Offline")}</span></div><div class="owner-row"><strong>Warnings:</strong> <span>${(target.warnings || []).length}</span></div></div>`;
         if (target.username !== me.username) {
           const dmBtn = document.createElement("button");
           dmBtn.type = "button";
           dmBtn.className = "btn-glass full-width";
           dmBtn.textContent = `💬 Open Direct Message with ${target.username}`;
-          dmBtn.addEventListener("click", () => {
-            activeChatId = dmIdFor(me.username, target.username);
-            closeModals();
-            renderAll();
-          });
+          dmBtn.addEventListener("click", () => { activeChatId = dmIdFor(me.username, target.username); closeModals(); renderAll(); });
           body.appendChild(dmBtn);
         }
-
         if (me.rank === "Owner") {
           const rankBox = document.createElement("div");
           rankBox.className = "owner-section";
-          rankBox.innerHTML = `
-            <label>Set Rank (Owner)
-              <select id="owner-user-rank-select">
-                ${ALL_RANKS.map(r => `<option value="${r}" ${target.rank === r ? "selected" : ""}>${r}</option>`).join("")}
-              </select>
-            </label>
-          `;
+          rankBox.innerHTML = `<label>Set Rank (Owner)<select id="owner-user-rank-select">${ALL_RANKS.map(r => `<option value="${r}" ${target.rank === r ? "selected" : ""}>${r}</option>`).join("")}</select></label>`;
           const applyBtn = document.createElement("button");
           applyBtn.type = "button";
           applyBtn.className = "btn-nebula btn-sm";
           applyBtn.textContent = "Save Rank";
           applyBtn.addEventListener("click", () => {
-            const next = document.getElementById("owner-user-rank-select").value;
-            handleSlashCommand(`/setrank ${target.username} ${next}`, me);
+            handleSlashCommand(`/setrank ${target.username} ${document.getElementById("owner-user-rank-select").value}`, me);
             openUserModal(target.username);
           });
           rankBox.appendChild(applyBtn);
           body.appendChild(rankBox);
         }
-
         openModal("modal-user");
       }
 
       document.getElementById("btn-new-chat").addEventListener("click", () => openModal("modal-new-chat"));
-
       document.getElementById("new-chat-form").addEventListener("submit", e => {
         e.preventDefault();
         const me = getMe();
@@ -3079,11 +2243,7 @@
         const name = document.getElementById("new-chat-name").value.trim().toLowerCase().replace(/[^a-z0-9-_]/g, "");
         const icon = document.getElementById("new-chat-icon").value.trim() || "✨";
         const topic = document.getElementById("new-chat-topic").value.trim() || "Permanent chat.";
-        if (!name) return;
-        if (state.channels.some(c => c.id === name)) {
-          toast("That channel already exists.");
-          return;
-        }
+        if (!name || state.channels.some(c => c.id === name)) return;
         state.channels.push({ id: name, name, icon, topic, permanent: true });
         state.messages["ch_" + name] = [];
         logModAction(me.username, `Created permanent chat #${name}`);
@@ -3098,7 +2258,6 @@
         if (!me || me.rank !== "Owner") return;
         const body = document.getElementById("modal-owner-body");
         body.innerHTML = "";
-
         const quick = document.createElement("div");
         quick.className = "owner-section";
         quick.innerHTML = `<strong>Owner Tools</strong>`;
@@ -3109,19 +2268,13 @@
         inactiveBtn.type = "button";
         inactiveBtn.className = "btn-glass btn-sm";
         inactiveBtn.textContent = "Run 30d Inactivity Check";
-        inactiveBtn.addEventListener("click", () => {
-          handleSlashCommand("/checkinactive", me);
-          renderOwnerPanelBody();
-        });
+        inactiveBtn.addEventListener("click", () => { handleSlashCommand("/checkinactive", me); renderOwnerPanelBody(); });
 
         const clearBtn = document.createElement("button");
         clearBtn.type = "button";
         clearBtn.className = "btn-danger btn-sm";
         clearBtn.textContent = "Clear Active Chat";
-        clearBtn.addEventListener("click", () => {
-          handleSlashCommand("/clear", me);
-          closeModals();
-        });
+        clearBtn.addEventListener("click", () => { handleSlashCommand("/clear", me); closeModals(); });
 
         row.appendChild(inactiveBtn);
         row.appendChild(clearBtn);
@@ -3131,16 +2284,9 @@
         Object.values(state.users).forEach(u => {
           const box = document.createElement("div");
           box.className = "owner-section";
-          box.innerHTML = `
-            <div class="owner-row">
-              <strong>${escapeHTML(u.username)}</strong>
-              ${rankBadgeHTML(u.rank)}
-              <span>${u.banned ? "BANNED" : "Active"}</span>
-            </div>
-          `;
+          box.innerHTML = `<div class="owner-row"><strong>${escapeHTML(u.username)}</strong>${rankBadgeHTML(u.rank)}<span>${u.banned ? "BANNED" : "Active"}</span></div>`;
           const controls = document.createElement("div");
           controls.className = "owner-row";
-
           const sel = document.createElement("select");
           sel.style.maxWidth = "150px";
           ALL_RANKS.forEach(r => {
@@ -3150,34 +2296,22 @@
             if (u.rank === r) opt.selected = true;
             sel.appendChild(opt);
           });
-          sel.addEventListener("change", () => {
-            handleSlashCommand(`/setrank ${u.username} ${sel.value}`, me);
-            renderOwnerPanelBody();
-          });
-
+          sel.addEventListener("change", () => { handleSlashCommand(`/setrank ${u.username} ${sel.value}`, me); renderOwnerPanelBody(); });
           controls.appendChild(sel);
-
           if (u.username !== me.username) {
             const banBtn = document.createElement("button");
             banBtn.type = "button";
             banBtn.className = "btn-danger btn-xs";
             banBtn.textContent = u.banned ? "Unban" : "Ban";
-            banBtn.addEventListener("click", () => {
-              handleSlashCommand(u.banned ? `/unban ${u.username}` : `/ban ${u.username}`, me);
-              renderOwnerPanelBody();
-            });
+            banBtn.addEventListener("click", () => { handleSlashCommand(u.banned ? `/unban ${u.username}` : `/ban ${u.username}`, me); renderOwnerPanelBody(); });
             controls.appendChild(banBtn);
           }
-
           box.appendChild(controls);
           body.appendChild(box);
         });
       }
 
-      document.getElementById("btn-owner-panel").addEventListener("click", () => {
-        renderOwnerPanelBody();
-        openModal("modal-owner");
-      });
+      document.getElementById("btn-owner-panel").addEventListener("click", () => { renderOwnerPanelBody(); openModal("modal-owner"); });
 
       function openLightbox(src, caption) {
         document.getElementById("lightbox-img").src = src;
@@ -3185,7 +2319,6 @@
         openModal("modal-lightbox");
       }
 
-      // Mobile Drawers & Roster Toggle
       function closeMobileDrawers() {
         document.getElementById("sidebar-left").classList.remove("open");
         document.getElementById("sidebar-right").classList.remove("open");
@@ -3208,11 +2341,9 @@
         }
       });
 
-      // Nebula Background Canvas
       const canvas = document.getElementById("nebula-bg");
       const ctx = canvas.getContext("2d");
       let stars = [];
-
       function initStars() {
         canvas.width = window.innerWidth;
         canvas.height = window.innerHeight;
@@ -3224,29 +2355,17 @@
           a: Math.random() * 0.7 + 0.2
         }));
       }
-
       function drawStars() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
-        const grad = ctx.createRadialGradient(
-          canvas.width * 0.25,
-          canvas.height * 0.2,
-          20,
-          canvas.width * 0.5,
-          canvas.height * 0.5,
-          Math.max(canvas.width, canvas.height)
-        );
+        const grad = ctx.createRadialGradient(canvas.width * 0.25, canvas.height * 0.2, 20, canvas.width * 0.5, canvas.height * 0.5, Math.max(canvas.width, canvas.height));
         grad.addColorStop(0, "rgba(99, 102, 241, 0.16)");
         grad.addColorStop(0.5, "rgba(168, 85, 247, 0.07)");
         grad.addColorStop(1, "rgba(7, 9, 19, 0)");
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, canvas.width, canvas.height);
-
         stars.forEach(s => {
           s.y -= s.v;
-          if (s.y < 0) {
-            s.y = canvas.height;
-            s.x = Math.random() * canvas.width;
-          }
+          if (s.y < 0) { s.y = canvas.height; s.x = Math.random() * canvas.width; }
           ctx.fillStyle = `rgba(241, 245, 249, ${s.a})`;
           ctx.beginPath();
           ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
@@ -3255,20 +2374,12 @@
         requestAnimationFrame(drawStars);
       }
 
-      window.addEventListener("resize", () => {
-        initStars();
-        if (window.innerWidth > 900) {
-          closeMobileDrawers();
-        }
-      });
-
+      window.addEventListener("resize", () => { initStars(); if (window.innerWidth > 900) closeMobileDrawers(); });
       initStars();
       drawStars();
       runInactivityCheck(true);
       renderAll();
-      if (ghConfig) {
-        pullFromGitHub(true);
-      }
+      pullFromGitHub(true);
     })();
   </script>
 </body>

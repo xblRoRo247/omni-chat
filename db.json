@@ -15,7 +15,7 @@
     "limegreen": {
       "username": "limegreen",
       "passHash": "h_fdc422fd",
-      "rank": "Owner",
+      "rank": "Member",
       "online": false,
       "lastActive": 1796860011672,
       "createdAt": 1796860011672,
@@ -71,12 +71,24 @@
         "type": "system",
         "text": "Commands for Owner:\n/cmds [RIPs] — List commands available to your rank\n/help [RIPs] — Show rank & command summary\n/whois <user> [RIPs] — Inspect a member's rank & status\n/me <action> [RIPs] — Perform an action message\n/legacy [RIPs] — View RIPs & inactivity immunity info\n/staff [RIPs] — List VIP+, RIPs, Moderators, Admins & Owner\n/promote <user> [VIP|Moderator] [Moderator] — Promote Member→VIP (Mod) or up to Mod (Admin)\n/demote <user> [Member|VIP] [Moderator] — Demote VIP→Member (Mod) or Mod/VIP (Admin)\n/modlist [Moderator] — List active Moderators & Admins\n/warn <user> [reason] [Admin] — Issue a warning to a user\n/modlog [Admin] — View recent moderation actions\n/setrank <user> <Member|VIP|RIPs|Moderator|Admin|Owner> [Owner] — Set any user's rank directly\n/newchat <name> [topic] [Owner] — Create a permanent chat channel\n/delchat <name> [Owner] — Delete a custom permanent chat\n/mute <user> [5m|1h|24h|forever] [Owner] — Mute a user\n/unmute <user> [Owner] — Unmute a user\n/ban <user> [reason] [Owner] — Ban a user from Omni Chat\n/unban <user> [Owner] — Unban a user\n/clear [Owner] — Clear messages in the active chat\n/checkinactive [Owner] — Run 30-day inactivity demotion check",
         "timestamp": 1796860246475
+      },
+      {
+        "id": "m_axfybyl",
+        "type": "system",
+        "text": "👑 __wolfie__ set limegreen's rank: Owner → Member.",
+        "timestamp": 1796861335524
       }
     ],
     "ch_vip-lounge": [],
     "ch_staff-bridge": []
   },
   "modLog": [
+    {
+      "id": "log_1l27zwk",
+      "actor": "__wolfie__",
+      "text": "Set limegreen rank Owner → Member",
+      "timestamp": 1796861335524
+    },
     {
       "id": "log_init",
       "actor": "system",

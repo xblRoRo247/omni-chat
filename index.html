@@ -153,8 +153,6 @@
       outline: none;
     }
 
-    input[disabled], select[disabled] { opacity: 0.65; cursor: not-allowed; }
-
     .auth-footer { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
 
     .btn-nebula {
@@ -559,7 +557,7 @@
         <span class="planet-orb"></span>
         <div>
           <h1>Omni Chat</h1>
-          <span class="brand-sub">Locked GitHub Sync</span>
+          <span class="brand-sub">Cloud Auto-Sync</span>
         </div>
       </div>
 
@@ -568,8 +566,8 @@
       </div>
 
       <div class="gh-status-bar">
-        <span id="auth-gh-status"><span class="sync-dot" id="auth-sync-dot"></span>Locked Sync</span>
-        <button type="button" id="btn-auth-gh" class="btn-mini">🔒 Sync Info</button>
+        <span id="auth-gh-status"><span class="sync-dot" id="auth-sync-dot"></span>Connecting to Cloud Sync...</span>
+        <button type="button" id="btn-auth-gh" class="btn-mini">🔄 Sync Now</button>
       </div>
 
       <div class="auth-tabs">
@@ -622,7 +620,7 @@
           </div>
         </div>
         <div style="display:flex;gap:6px;">
-          <button id="btn-gh-sync" class="icon-btn" type="button" title="Sync Status">🔒</button>
+          <button id="btn-gh-sync" class="icon-btn" type="button" title="Sync Now">🔄</button>
           <button id="btn-rules" class="icon-btn" type="button" title="Rules, Ranks &amp; Commands">📜</button>
         </div>
       </div>
@@ -681,7 +679,7 @@
           </div>
         </div>
         <div class="chat-header-right">
-          <div id="gh-header-pill" class="perm-pill">🔒 Sync Locked</div>
+          <div id="gh-header-pill" class="perm-pill">☁️ Syncing...</div>
           <div id="pic-permission-pill" class="perm-pill"></div>
           <div id="speed-permission-pill" class="perm-pill"></div>
           <button id="btn-toggle-members" class="icon-btn" type="button" title="Toggle Members">👥</button>
@@ -727,52 +725,6 @@
   <div id="toast-container" class="toast-container"></div>
 
   <div id="modal-backdrop" class="modal-backdrop hidden">
-    <div id="modal-github" class="modal hidden" role="dialog" aria-modal="true">
-      <div class="modal-header">
-        <h3>🔒 Sync Configuration</h3>
-        <button class="icon-btn modal-close" type="button">✕</button>
-      </div>
-      <div class="modal-body">
-        <div class="owner-section">
-          <div class="owner-row">
-            <strong>Status:</strong>
-            <span id="gh-modal-status">Checking sync...</span>
-          </div>
-          <p id="gh-lock-note" class="helper-note">
-            Sync settings are hidden and locked for non-owners. Only an Owner can view or edit them.
-          </p>
-        </div>
-
-        <form id="gh-config-form" class="stack-form hidden">
-          <label>
-            GitHub Username / Owner
-            <input type="text" id="gh-owner" required />
-          </label>
-          <label>
-            Repository Name
-            <input type="text" id="gh-repo" required />
-          </label>
-          <label>
-            Branch
-            <input type="text" id="gh-branch" value="main" required />
-          </label>
-          <label>
-            Database File Path
-            <input type="text" id="gh-path" value="db.json" required />
-          </label>
-          <label>
-            GitHub Personal Access Token
-            <input type="password" id="gh-token" placeholder="github_pat_..." required />
-          </label>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="submit" id="btn-gh-save" class="btn-nebula" style="flex:1;">Save &amp; Sync</button>
-            <button type="button" id="btn-gh-pull" class="btn-glass">Pull Latest</button>
-            <button type="button" id="btn-gh-disconnect" class="btn-danger">Disconnect</button>
-          </div>
-        </form>
-      </div>
-    </div>
-
     <div id="modal-rules" class="modal modal-wide hidden" role="dialog" aria-modal="true">
       <div class="modal-header">
         <h3>📜 Omni Chat Rules, Ranks &amp; Commands</h3>
@@ -884,22 +836,9 @@
 
   <script>
     (() => {
-      // Set LOCK_SYNC_FOR_OTHERS = true so only an Owner can view, edit, or disconnect sync settings.
-      const LOCK_SYNC_FOR_OTHERS = true;
-
-      // Default shared sync config applied automatically on load (including inside iframes).
-      // Keep token blank in public source files and set it once via Owner login on your site.
-      const DEFAULT_GH_CONFIG = {
-        owner: "xblRoRo247",
-        repo: "omni-chat",
-        branch: "main",
-        path: "db.json",
-        token: ""
-      };
-
+      const FIREBASE_DB_URL = "https://omni-chat-74287-default-rtdb.firebaseio.com/omni-chat.json";
       const STORAGE_KEY = "omni_chat_singlefile_v1";
       const SESSION_KEY = "omni_chat_session_v1";
-      const GH_CONFIG_KEY = "omni_chat_github_cfg_v1";
 
       const RANK_LEVEL = { Member: 0, VIP: 1, RIPs: 2, Moderator: 3, Admin: 4, Owner: 5 };
       const ALL_RANKS = ["Member", "VIP", "RIPs", "Moderator", "Admin", "Owner"];
@@ -1001,10 +940,11 @@
 
       function ensureOwners(data) {
         const now = Date.now();
+        if (!data || typeof data !== "object") data = defaultState();
         if (!data.users) data.users = {};
-        if (!data.channels) data.channels = defaultState().channels;
+        if (!data.channels || !Array.isArray(data.channels)) data.channels = defaultState().channels;
         if (!data.messages) data.messages = {};
-        if (!data.modLog) data.modLog = [];
+        if (!data.modLog || !Array.isArray(data.modLog)) data.modLog = [];
         if (data.users.nova_owner) delete data.users.nova_owner;
         const owners = createConfiguredOwners(now);
         for (const [uname, def] of Object.entries(owners)) {
@@ -1018,95 +958,22 @@
         return data;
       }
 
-      function loadGhConfig() {
-        try {
-          const raw = localStorage.getItem(GH_CONFIG_KEY);
-          const saved = raw ? JSON.parse(raw) : {};
-          return {
-            owner: (saved.owner || DEFAULT_GH_CONFIG.owner).trim(),
-            repo: (saved.repo || DEFAULT_GH_CONFIG.repo).trim(),
-            branch: (saved.branch || DEFAULT_GH_CONFIG.branch).trim() || "main",
-            path: (saved.path || DEFAULT_GH_CONFIG.path).trim().replace(/^\/+/, "") || "db.json",
-            token: (saved.token || DEFAULT_GH_CONFIG.token).trim()
-          };
-        } catch {
-          return { ...DEFAULT_GH_CONFIG };
-        }
-      }
+      let syncStatus = "connecting";
+      let isPushing = false;
+      let pendingPush = false;
 
-      let ghConfig = loadGhConfig();
-      let ghFileSha = null;
-      let ghSyncState = (ghConfig.owner && ghConfig.repo && ghConfig.token) ? "connecting" : "locked";
-      let ghIsPushing = false;
-      let ghPendingPush = false;
-
-      function canCurrentUserEditSync() {
-        if (!LOCK_SYNC_FOR_OTHERS) return true;
-        const me = getMe();
-        return Boolean(me && me.rank === "Owner");
-      }
-
-      function encodeBase64Utf8(str) {
-        const bytes = new TextEncoder().encode(str);
-        let bin = "";
-        for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
-        return btoa(bin);
-      }
-
-      function decodeBase64Utf8(b64) {
-        const clean = b64.replace(/\s+/g, "");
-        const bin = atob(clean);
-        const bytes = new Uint8Array(bin.length);
-        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-        return new TextDecoder().decode(bytes);
-      }
-
-      function ghApiUrl() {
-        const encodedPath = ghConfig.path.split("/").map(encodeURIComponent).join("/");
-        return `https://api.github.com/repos/${encodeURIComponent(ghConfig.owner)}/${encodeURIComponent(ghConfig.repo)}/contents/${encodedPath}`;
-      }
-
-      function ghHeaders() {
-        const headers = {
-          "Accept": "application/vnd.github+json",
-          "X-GitHub-Api-Version": "2022-11-28",
-          "Content-Type": "application/json"
-        };
-        if (ghConfig.token) headers["Authorization"] = `Bearer ${ghConfig.token}`;
-        return headers;
-      }
-
-      function updateGhStatusUI() {
+      function updateSyncUI() {
         const authStatus = document.getElementById("auth-gh-status");
         const headerPill = document.getElementById("gh-header-pill");
-        const modalStatus = document.getElementById("gh-modal-status");
-        const editable = canCurrentUserEditSync();
-        const repoLabel = `${ghConfig.owner}/${ghConfig.repo}`;
-
-        if (ghSyncState === "connected") {
-          if (authStatus) authStatus.innerHTML = `<span class="sync-dot connected"></span>Sync Active`;
-          if (headerPill) headerPill.textContent = "🔒 Sync Active";
-          if (modalStatus) modalStatus.textContent = editable
-            ? `Connected to ${repoLabel} (${ghConfig.branch}/${ghConfig.path})`
-            : "Connected and locked by Owner.";
-        } else if (ghSyncState === "error") {
-          if (authStatus) authStatus.innerHTML = `<span class="sync-dot error"></span>Sync Error`;
-          if (headerPill) headerPill.textContent = "🔒 Sync Error";
-          if (modalStatus) modalStatus.textContent = editable
-            ? `Sync error on ${repoLabel}`
-            : "Sync error (locked by Owner).";
-        } else if (ghSyncState === "connecting") {
-          if (authStatus) authStatus.innerHTML = `<span class="sync-dot"></span>Syncing...`;
-          if (headerPill) headerPill.textContent = "🔒 Syncing...";
-          if (modalStatus) modalStatus.textContent = editable
-            ? `Connecting to ${repoLabel}...`
-            : "Syncing (locked by Owner)...";
+        if (syncStatus === "connected") {
+          if (authStatus) authStatus.innerHTML = `<span class="sync-dot connected"></span>Cloud Sync Active`;
+          if (headerPill) headerPill.textContent = "☁️ Sync Active";
+        } else if (syncStatus === "error") {
+          if (authStatus) authStatus.innerHTML = `<span class="sync-dot error"></span>Sync Offline (Retrying)`;
+          if (headerPill) headerPill.textContent = "⚠️ Sync Offline";
         } else {
-          if (authStatus) authStatus.innerHTML = `<span class="sync-dot"></span>Sync Locked`;
-          if (headerPill) headerPill.textContent = "🔒 Sync Locked";
-          if (modalStatus) modalStatus.textContent = editable
-            ? `Target: ${repoLabel} (${ghConfig.branch}/${ghConfig.path}) — Owner token required to write`
-            : "Sync is locked by Owner.";
+          if (authStatus) authStatus.innerHTML = `<span class="sync-dot"></span>Connecting to Cloud Sync...`;
+          if (headerPill) headerPill.textContent = "☁️ Syncing...";
         }
       }
 
@@ -1120,114 +987,68 @@
             merged.users[uname].lastActive = Math.max(merged.users[uname].lastActive || 0, uObj.lastActive || 0);
           }
         }
+        for (const [cid, localMsgs] of Object.entries(local.messages || {})) {
+          const remoteMsgs = Array.isArray(merged.messages[cid]) ? merged.messages[cid] : [];
+          const seen = new Set(remoteMsgs.map(m => m.id));
+          const combined = [...remoteMsgs];
+          (localMsgs || []).forEach(m => {
+            if (!seen.has(m.id)) combined.push(m);
+          });
+          combined.sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
+          merged.messages[cid] = combined;
+        }
         return merged;
       }
 
-      async function pullFromGitHub(silent = true) {
-        if (!ghConfig.owner || !ghConfig.repo) return false;
+      async function pullFromFirebase(silent = true) {
         try {
-          const url = `${ghApiUrl()}?ref=${encodeURIComponent(ghConfig.branch)}&_t=${Date.now()}`;
-          const res = await fetch(url, { headers: ghHeaders() });
-
-          if (res.status === 404) {
-            ghFileSha = null;
-            if (ghConfig.token) await pushToGitHub(true);
-            return true;
+          const res = await fetch(`${FIREBASE_DB_URL}?_t=${Date.now()}`);
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          const remote = await res.json();
+          if (remote && typeof remote === "object") {
+            state = mergeStates(remote, state);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          } else {
+            await pushToFirebase();
           }
-
-          if (!res.ok) {
-            if (ghConfig.token) {
-              ghSyncState = "error";
-              updateGhStatusUI();
-            }
-            if (!silent) toast(`GitHub pull failed (${res.status}).`);
-            return false;
-          }
-
-          const payload = await res.json();
-          ghFileSha = payload.sha;
-          const decoded = JSON.parse(decodeBase64Utf8(payload.content));
-          state = mergeStates(decoded, state);
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-          ghSyncState = ghConfig.token ? "connected" : "locked";
-          updateGhStatusUI();
+          syncStatus = "connected";
+          updateSyncUI();
           renderAll();
-          if (!silent) toast("Synced latest data!");
+          if (!silent) toast("Synced accounts & chats!");
           return true;
         } catch {
-          if (ghConfig.token) {
-            ghSyncState = "error";
-            updateGhStatusUI();
-          }
-          if (!silent) toast("Network error reaching GitHub.");
+          syncStatus = "error";
+          updateSyncUI();
+          if (!silent) toast("Could not reach Firebase right now.");
           return false;
         }
       }
 
-      async function pushToGitHub(isRetry = false) {
-        if (!ghConfig.owner || !ghConfig.repo || !ghConfig.token) return;
-        if (ghIsPushing && !isRetry) {
-          ghPendingPush = true;
-          return;
+      async function pushToFirebase() {
+        if (isPushing) {
+          pendingPush = true;
+          return false;
         }
-        ghIsPushing = true;
-
+        isPushing = true;
         try {
-          const body = {
-            message: `Omni Chat sync (${new Date().toISOString()})`,
-            content: encodeBase64Utf8(JSON.stringify(state, null, 2)),
-            branch: ghConfig.branch
-          };
-          if (ghFileSha) body.sha = ghFileSha;
-
-          const res = await fetch(ghApiUrl(), {
+          const res = await fetch(FIREBASE_DB_URL, {
             method: "PUT",
-            headers: ghHeaders(),
-            body: JSON.stringify(body)
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(state)
           });
-
-          if (res.status === 409 && !isRetry) {
-            const latestRes = await fetch(`${ghApiUrl()}?ref=${encodeURIComponent(ghConfig.branch)}&_t=${Date.now()}`, {
-              headers: ghHeaders()
-            });
-            if (latestRes.ok) {
-              const latestPayload = await latestRes.json();
-              ghFileSha = latestPayload.sha;
-              const remoteData = JSON.parse(decodeBase64Utf8(latestPayload.content));
-              for (const [cid, msgs] of Object.entries(remoteData.messages || {})) {
-                const localMsgs = state.messages[cid] || [];
-                const seen = new Set(localMsgs.map(m => m.id));
-                const combined = [...localMsgs];
-                msgs.forEach(m => {
-                  if (!seen.has(m.id)) combined.push(m);
-                });
-                combined.sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
-                state.messages[cid] = combined;
-              }
-              ghIsPushing = false;
-              await pushToGitHub(true);
-              return;
-            }
-          }
-
-          if (!res.ok) {
-            ghSyncState = "error";
-            updateGhStatusUI();
-            return;
-          }
-
-          const result = await res.json();
-          if (result.content && result.content.sha) ghFileSha = result.content.sha;
-          ghSyncState = "connected";
-          updateGhStatusUI();
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          syncStatus = "connected";
+          updateSyncUI();
+          return true;
         } catch {
-          ghSyncState = "error";
-          updateGhStatusUI();
+          syncStatus = "error";
+          updateSyncUI();
+          return false;
         } finally {
-          ghIsPushing = false;
-          if (ghPendingPush) {
-            ghPendingPush = false;
-            pushToGitHub(false);
+          isPushing = false;
+          if (pendingPush) {
+            pendingPush = false;
+            pushToFirebase();
           }
         }
       }
@@ -1254,8 +1075,8 @@
 
       function saveState(syncRemote = true) {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        if (syncRemote && ghConfig.token) {
-          pushToGitHub(false);
+        if (syncRemote) {
+          pushToFirebase();
         }
       }
 
@@ -1613,8 +1434,7 @@
       }
 
       function renderAll() {
-        updateGhStatusUI();
-        document.getElementById("btn-auth-gh").classList.toggle("hidden", LOCK_SYNC_FOR_OTHERS);
+        updateSyncUI();
         const me = getMe();
         if (!me) {
           document.getElementById("auth-gate").classList.remove("hidden");
@@ -1850,85 +1670,9 @@
         });
       }
 
-      function openGithubModal() {
-        updateGhStatusUI();
-        const editable = canCurrentUserEditSync();
-        const formEl = document.getElementById("gh-config-form");
-        const ownerInput = document.getElementById("gh-owner");
-        const repoInput = document.getElementById("gh-repo");
-        const branchInput = document.getElementById("gh-branch");
-        const pathInput = document.getElementById("gh-path");
-        const tokenInput = document.getElementById("gh-token");
-        const lockNote = document.getElementById("gh-lock-note");
-
-        if (!editable) {
-          formEl.classList.add("hidden");
-          ownerInput.value = "";
-          repoInput.value = "";
-          branchInput.value = "";
-          pathInput.value = "";
-          tokenInput.value = "";
-          lockNote.textContent = "Sync configuration is hidden for non-owners.";
-          openModal("modal-github");
-          return;
-        }
-
-        formEl.classList.remove("hidden");
-        ownerInput.value = ghConfig.owner;
-        repoInput.value = ghConfig.repo;
-        branchInput.value = ghConfig.branch;
-        pathInput.value = ghConfig.path;
-        tokenInput.value = ghConfig.token;
-        ownerInput.disabled = false;
-        repoInput.disabled = false;
-        branchInput.disabled = false;
-        pathInput.disabled = false;
-        tokenInput.disabled = false;
-        lockNote.textContent = "Owner unlocked: you can view, update, or disconnect sync settings.";
-        openModal("modal-github");
-      }
-
-      document.getElementById("btn-auth-gh").addEventListener("click", openGithubModal);
-      document.getElementById("btn-gh-sync").addEventListener("click", openGithubModal);
-      document.getElementById("gh-header-pill").addEventListener("click", openGithubModal);
-
-      document.getElementById("gh-config-form").addEventListener("submit", async e => {
-        e.preventDefault();
-        if (!canCurrentUserEditSync()) {
-          toast("Sync settings are locked to Owners only.");
-          return;
-        }
-        ghConfig = {
-          owner: document.getElementById("gh-owner").value.trim(),
-          repo: document.getElementById("gh-repo").value.trim(),
-          branch: document.getElementById("gh-branch").value.trim() || "main",
-          path: document.getElementById("gh-path").value.trim().replace(/^\/+/, "") || "db.json",
-          token: document.getElementById("gh-token").value.trim()
-        };
-        localStorage.setItem(GH_CONFIG_KEY, JSON.stringify(ghConfig));
-        ghSyncState = "connecting";
-        updateGhStatusUI();
-        const ok = await pullFromGitHub(false);
-        if (ok) closeModals();
-      });
-
-      document.getElementById("btn-gh-pull").addEventListener("click", async () => {
-        await pullFromGitHub(false);
-      });
-
-      document.getElementById("btn-gh-disconnect").addEventListener("click", () => {
-        if (!canCurrentUserEditSync()) {
-          toast("Sync settings are locked to Owners only.");
-          return;
-        }
-        ghConfig = { ...DEFAULT_GH_CONFIG, token: "" };
-        ghFileSha = null;
-        ghSyncState = "locked";
-        localStorage.removeItem(GH_CONFIG_KEY);
-        updateGhStatusUI();
-        toast("Sync token cleared.");
-        closeModals();
-      });
+      document.getElementById("btn-auth-gh").addEventListener("click", () => pullFromFirebase(false));
+      document.getElementById("btn-gh-sync").addEventListener("click", () => pullFromFirebase(false));
+      document.getElementById("gh-header-pill").addEventListener("click", () => pullFromFirebase(false));
 
       document.getElementById("tab-login").addEventListener("click", () => {
         document.getElementById("tab-login").classList.add("active");
@@ -1944,11 +1688,15 @@
         document.getElementById("login-form").classList.add("hidden");
       });
 
-      document.getElementById("login-form").addEventListener("submit", e => {
+      document.getElementById("login-form").addEventListener("submit", async e => {
         e.preventDefault();
         const uname = document.getElementById("login-username").value.trim();
         const pass = document.getElementById("login-password").value;
-        const user = getUser(uname);
+        let user = getUser(uname);
+        if (!user) {
+          await pullFromFirebase(true);
+          user = getUser(uname);
+        }
         if (!user || user.passHash !== hashPass(pass)) {
           toast("Invalid username or password.");
           return;
@@ -1965,7 +1713,7 @@
 
       document.getElementById("register-form").addEventListener("submit", async e => {
         e.preventDefault();
-        await pullFromGitHub(true);
+        await pullFromFirebase(true);
         const uname = document.getElementById("reg-username").value.trim();
         const pass = document.getElementById("reg-password").value;
         const confirmPass = document.getElementById("reg-password-confirm").value;
@@ -2117,8 +1865,8 @@
       }, 150);
 
       setInterval(() => {
-        if (!ghIsPushing && !document.hidden) pullFromGitHub(true);
-      }, 4000);
+        if (!isPushing && !document.hidden) pullFromFirebase(true);
+      }, 3000);
 
       function clearAttachment() {
         pendingAttachment = null;
@@ -2392,7 +2140,7 @@
       drawStars();
       runInactivityCheck(true);
       renderAll();
-      pullFromGitHub(true);
+      pullFromFirebase(true);
     })();
   </script>
 </body>

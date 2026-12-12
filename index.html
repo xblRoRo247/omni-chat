@@ -1175,6 +1175,10 @@
         }
       ];
 
+      function escapeRegex(str) {
+        return String(str).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      }
+
       function hashPass(str) {
         let h = 2166136261;
         for (let i = 0; i < str.length; i++) {
@@ -1433,7 +1437,6 @@
         return data;
       }
 
-      // Custom Notification Ping Settings
       function loadNotifPrefs() {
         try {
           const raw = localStorage.getItem(NOTIF_PREFS_KEY);
@@ -1505,7 +1508,6 @@
         }
       }
 
-      // Targeted Firebase RTDB Path Helpers
       let syncStatus = "connecting";
       let activeWriteCount = 0;
       let sseSource = null;
@@ -1596,6 +1598,7 @@
         const me = getMe();
         if (!me || !initialSyncDone) return;
         const myLower = me.username.toLowerCase();
+        const mentionRe = new RegExp(`@${escapeRegex(me.username)}\\b`, "i");
         let shouldPing = false;
 
         for (const [cid, list] of Object.entries(nextMessages || {})) {
@@ -1612,7 +1615,7 @@
 
           brandNew.forEach(m => {
             const isDM = cid.startsWith("dm_") && cid.toLowerCase().includes(myLower);
-            const isMentioned = m.text && new RegExp(`@${me.username.replace(/[.*+?^${}()|[\]\]/g, "\$&")}\b`, "i").test(m.text);
+            const isMentioned = Boolean(m.text && mentionRe.test(m.text));
             if (notifPrefs.mentionsOnly) {
               if (isDM || isMentioned) shouldPing = true;
             } else if (cid !== activeChatId || isDM || isMentioned || document.hidden) {
@@ -1888,7 +1891,7 @@
           if (lower.includes(term)) return `Blocked: Banned brainrot term ("${term}") is not allowed.`;
         }
         for (const term of RACIST_TERMS) {
-          const re = new RegExp(`\b${term.replace(/[.*+?^${}()|[\]\]/g, "\$&")}\b`, "i");
+          const re = new RegExp(`\\b${escapeRegex(term)}\\b`, "i");
           if (re.test(lower)) return "Blocked: Racism and hate speech are not allowed.";
         }
         if (pendingAttachment && !isDM && getEffectiveLevel(user) < RANK_LEVEL.VIP) {
@@ -1988,9 +1991,7 @@
           case "/cmds":
           case "/help": {
             const allowed = COMMANDS.filter(c => myLvl >= RANK_LEVEL[c.minRank]);
-            appendSystemMessage(activeChatId, `Commands for ${getPrimaryRank(me)}:
-` + allowed.map(c => `${c.syntax} [${c.minRank}] — ${c.desc}`).join("
-"));
+            appendSystemMessage(activeChatId, `Commands for ${getPrimaryRank(me)}:\n` + allowed.map(c => `${c.syntax} [${c.minRank}] — ${c.desc}`).join("\n"));
             break;
           }
           case "/whois": {
@@ -2163,9 +2164,7 @@
           }
           case "/modlog": {
             const entries = state.modLog.slice(0, 8).map(l => `[${formatTime(l.timestamp)}] ${l.text}`);
-            appendSystemMessage(activeChatId, `Recent Mod Log:
-${entries.join("
-") || "No entries."}`);
+            appendSystemMessage(activeChatId, `Recent Mod Log:\n${entries.join("\n") || "No entries."}`);
             break;
           }
           case "/setrank": {
@@ -2677,6 +2676,7 @@ ${entries.join("
 
         const myLvl = me ? getEffectiveLevel(me) : -99;
         const myUsername = me ? me.username : "";
+        const mentionRe = me ? new RegExp(`@${escapeRegex(me.username)}\\b`, "i") : null;
 
         list.forEach(m => {
           const row = document.createElement("div");
@@ -2699,7 +2699,7 @@ ${entries.join("
             ? userBadgesHTML(liveAuthor)
             : userBadgesHTML(m.roles || [m.rank || "Member"]);
 
-          const mentionsMe = me && m.text && new RegExp(`@${me.username.replace(/[.*+?^${}()|[\]\]/g, "\$&")}\b`, "i").test(m.text);
+          const mentionsMe = Boolean(mentionRe && m.text && mentionRe.test(m.text));
           row.className = "msg-row" + (mentionsMe ? " mentioned-me" : "") + (m.pinned ? " pinned-msg" : "");
           row.id = "msg_" + m.id;
 
@@ -3250,7 +3250,6 @@ ${entries.join("
         renderTypingBar(me);
       }, 150);
 
-      // Backup poll runs every 5s (or 1.5s if SSE is disconnected) so live SSE handles instant updates without redundant full-DB pulls
       setInterval(() => {
         if (activeWriteCount === 0 && !document.hidden && !sseConnected) {
           pullFromFirebase(true);
